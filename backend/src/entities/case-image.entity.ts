@@ -9,7 +9,6 @@ export enum ImageKind {
   OTHER = 'other',
 }
 
-/** Ảnh / tài liệu bệnh nhân tải lên. Tệp nằm ở object storage, DB chỉ giữ khóa. */
 @Entity('case_images')
 @Index('IDX_case_images_case', ['caseId'])
 export class CaseImage {
@@ -26,7 +25,6 @@ export class CaseImage {
   @Column({ type: 'enum', enum: ImageKind, default: ImageKind.ENDOSCOPY })
   kind: ImageKind;
 
-  /** Khóa trong S3/MinIO. Trả cho client bằng signed URL ngắn hạn */
   @Column({ type: 'varchar', length: 500, name: 'storage_key' })
   storageKey: string;
 

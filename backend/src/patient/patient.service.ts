@@ -1,7 +1,7 @@
 import 'multer';
 import { randomUUID } from 'crypto';
 import { BadRequestException, ConflictException, Injectable, NotFoundException } from '@nestjs/common';
-import { DataSource, EntityManager } from 'typeorm';
+import { DataSource, EntityManager, In } from 'typeorm';
 import { AiAnalysis, AnalysisStatus } from '../entities/ai-analysis.entity.js';
 import { Appointment, AppointmentStatus } from '../entities/appointment.entity.js';
 import { CaseImage } from '../entities/case-image.entity.js';
@@ -20,12 +20,7 @@ const isActive = (a: Appointment) => a.status === AppointmentStatus.SCHEDULED ||
 const byNewest = <T extends { createdAt: Date }>(list: T[]) => [...list].sort((a, b) => b.createdAt.getTime() - a.createdAt.getTime());
 
 const toQuotaCases = (cases: MedicalCase[]): QuotaCase[] =>
-  cases.map((c) => ({
-    id: c.id,
-    status: c.status,
-    createdAt: c.createdAt,
-    hasActiveAppointment: (c.appointments ?? []).some(isActive),
-  }));
+  cases.map((c) => ({ id: c.id, createdAt: c.createdAt }));
 
 @Injectable()
 export class PatientService {
@@ -35,9 +30,6 @@ export class PatientService {
     private readonly ai: AiAnalysisService,
     private readonly audit: AuditService,
   ) {}
-
-  // ------------------------------------------------------------ lịch sử + hạn mức
-
   async getHistory(userId: string) {
     const cases = await this.ds.getRepository(MedicalCase).find({
       where: { patient: { userId } },
@@ -57,7 +49,6 @@ export class PatientService {
       const referral = c.status === CaseStatus.ESCALATED ? byNewest(c.referrals)[0] : undefined;
       const active = c.appointments.filter(isActive).sort((a, b) => a.scheduledAt.getTime() - b.scheduledAt.getTime());
       const appt = active.find((a) => a.scheduledAt.getTime() >= now) ?? active[active.length - 1];
-      // Ca chuyển tuyến: bác sĩ cũ không còn liên kết với ca nên không trả tên/bệnh viện của họ
       const showDoctor = c.status !== CaseStatus.ESCALATED;
 
       return {
@@ -112,8 +103,6 @@ export class PatientService {
     return { items, quota: buildQuota(toQuotaCases(cases)) };
   }
 
-  // ------------------------------------------------------------ gửi hồ sơ
-
   async createPatientRecord(userId: string, files: Express.Multer.File[], body: Record<string, unknown>) {
     const def = typeof body.specialty === 'string' ? INTAKE[body.specialty] : undefined;
     if (!def) throw new BadRequestException('Chuyên khoa không hợp lệ');
@@ -121,7 +110,6 @@ export class PatientService {
     if (def.requiresImages && files.length === 0) throw new BadRequestException('Cần tải lên ít nhất 1 ảnh');
 
     const caseId = randomUUID();
-    // Loại ảnh lấy từ nội dung thật, không tin mimetype client khai
     const uploads = files.map((file) => {
       const mime = sniffImageMime(file.buffer);
       if (!mime) throw new BadRequestException(`Tệp "${file.originalname.slice(0, 80)}" không phải ảnh JPEG, PNG hoặc WebP hợp lệ`);
@@ -129,7 +117,6 @@ export class PatientService {
     });
 
     try {
-      // Ảnh phải nằm trong bucket trước khi tạo ca vì FastAPI tự đọc theo khóa
       await Promise.all(uploads.map((u) => this.storage.put(u.key, u.file.buffer, u.mime)));
 
       const out = await this.ds.transaction(async (m) => {
@@ -140,18 +127,9 @@ export class PatientService {
         const quota = buildQuota(toQuotaCases(existing));
         if (quota.blocked) {
           throw new ConflictException({
-            message: 'Bạn đã dùng hết lượt gửi. Hãy xác nhận chuyển tuyến hoặc chờ hoàn tất lịch hẹn để giải phóng lượt.',
+            message: 'Bạn đã dùng hết 4 lượt gửi. Hãy xóa một hồ sơ cũ ở trang Lịch khám để gửi hồ sơ mới.',
             code: 'QUOTA_BLOCKED',
           });
-        }
-
-        let evictedKeys: string[] = [];
-        if (quota.eviction) {
-          evictedKeys = await this.deleteCase(m, quota.eviction.caseId);
-          await this.audit.log(
-            { actorUserId: userId, action: 'case.evicted', entityType: 'case', entityId: quota.eviction.caseId, metadata: { reason: quota.eviction.reason } },
-            m,
-          );
         }
 
         await m.save(m.create(MedicalCase, { id: caseId, patientId: profile.id, specialtyId: specialty.id, intakeData: intake }));
@@ -182,30 +160,22 @@ export class PatientService {
 
         return {
           profileId: profile.id,
-          quota,
-          evictedKeys,
           jobs: analyses.map((a, i) => ({ analysisId: a.id, caseId, imageKey: images[i].storageKey, mimeType: images[i].mimeType })),
         };
       });
 
       this.ai.submit(out.jobs);
-      void this.storage.removeMany(out.evictedKeys);
 
       return {
         profileId: out.profileId,
         diagnosisId: caseId,
         message: 'Gửi hồ sơ thành công!',
-        evictedCaseId: out.quota.eviction?.caseId ?? null,
-        evictedReason: out.quota.eviction?.reason ?? null,
       };
     } catch (err) {
       await this.storage.removeMany(uploads.map((u) => u.key));
       throw err;
     }
   }
-
-  // ------------------------------------------------------------ xác nhận chuyển tuyến = xóa ca
-
   async confirmReferral(userId: string, caseId: string) {
     const keys = await this.ds.transaction(async (m) => {
       const c = await m.findOne(MedicalCase, { where: { id: caseId, patient: { userId } } });
@@ -220,10 +190,58 @@ export class PatientService {
     void this.storage.removeMany(keys);
     return { deletedCaseId: caseId };
   }
+  async deleteOwnCase(userId: string, caseId: string, confirmName?: string, tokenName?: string) {
+    const keys = await this.ds.transaction(async (m) => {
+      const c = await m.findOne(MedicalCase, {
+        where: { id: caseId, patient: { userId } },
+        relations: { patient: { user: true }, appointments: true },
+      });
+      if (!c) throw new NotFoundException('Không tìm thấy hồ sơ');
 
-  // ------------------------------------------------------------ nội bộ
+      const hasActiveAppointment = (c.appointments ?? []).some(isActive);
+      const sensitive =
+        c.status === CaseStatus.ESCALATED || (c.status === CaseStatus.REVIEWED && hasActiveAppointment);
 
-  /** Xóa ca (CASCADE ảnh, AI, kết luận, phiếu chuyển tuyến; lịch hẹn giữ lại với case_id = NULL). Trả về các khóa S3 cần dọn sau commit. */
+      if (sensitive) {
+        const expectedNames = [tokenName, c.patient?.user?.name]
+          .map((name) => (name ?? '').trim().toLocaleLowerCase())
+          .filter(Boolean);
+        const actual = (confirmName ?? '').trim().toLocaleLowerCase();
+        if (!actual || !expectedNames.includes(actual)) {
+          throw new BadRequestException({
+            message: 'Hồ sơ đã chuyển tuyến hoặc đã có lịch khám. Vui lòng nhập đúng họ tên của bạn để xác nhận xóa.',
+            code: 'CONFIRM_NAME_REQUIRED',
+          });
+        }
+      }
+
+      const activeIds = (c.appointments ?? []).filter(isActive).map((a) => a.id);
+      if (activeIds.length) {
+        await m.update(
+          Appointment,
+          { id: In(activeIds) },
+          { status: AppointmentStatus.CANCELLED, cancelledAt: new Date() },
+        );
+      }
+
+      const removed = await this.deleteCase(m, caseId);
+      await this.audit.log(
+        {
+          actorUserId: userId,
+          action: 'case.deleted_by_patient',
+          entityType: 'case',
+          entityId: caseId,
+          metadata: { sensitive, hadActiveAppointment: hasActiveAppointment },
+        },
+        m,
+      );
+      return removed;
+    });
+
+    void this.storage.removeMany(keys);
+    return { deletedCaseId: caseId };
+  }
+
   private async deleteCase(m: EntityManager, caseId: string): Promise<string[]> {
     const [images, analyses] = await Promise.all([
       m.find(CaseImage, { where: { caseId }, select: { storageKey: true } }),
@@ -232,8 +250,6 @@ export class PatientService {
     await m.delete(MedicalCase, { id: caseId });
     return [...images.map((i) => i.storageKey), ...analyses.map((a) => a.gradcamStorageKey)].filter((k): k is string => !!k);
   }
-
-  /** Khóa dòng hồ sơ bệnh nhân để hai lần gửi đồng thời không vượt hạn mức */
   private async lockOrCreateProfile(m: EntityManager, userId: string, gender: string): Promise<PatientProfile> {
     const found = await m
       .createQueryBuilder(PatientProfile, 'p')

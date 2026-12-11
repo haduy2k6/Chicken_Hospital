@@ -12,14 +12,11 @@ import {
 import { doctorLabel } from '../common/utils/doctor-label.util.js';
 import type { AvailableDoctorsQuery, BookAppointmentDto, SetAvailabilityDto } from './dto/scheduling.dto.js';
 
-/** Lịch đang chiếm khung giờ / chiếm hồ sơ (khớp partial unique index) */
 const ACTIVE = [AppointmentStatus.SCHEDULED, AppointmentStatus.CONFIRMED];
-/** Lịch tính vào trần số ca/ngày: mọi lịch chưa hủy, kể cả đã tự hoàn tất sau giờ hẹn */
 const COUNTED = Not(AppointmentStatus.CANCELLED);
 const BOOK_AHEAD_DAYS = 14;
 const FOLLOW_UP_MAX_DAYS = 90;
 const AVAILABILITY_MAX_DAYS = 60;
-/** Lịch quá giờ hẹn ngần này thì tự chuyển sang "hoàn tất" để giải phóng hạn mức của bệnh nhân */
 const AUTO_COMPLETE_AFTER_MS = 2 * 3600_000;
 const CASE_UNIQUE = 'uq_appt_case_active';
 
@@ -39,9 +36,7 @@ export class SchedulingService {
     private readonly audit: AuditService,
   ) {}
 
-  // ------------------------------------------------------------ dùng chung
 
-  /** Khóa dòng bác sĩ (kèm user để dựng nhãn). FOR UPDATE OF d: không khóa dòng user. */
   private async lockDoctor(m: EntityManager, doctorId: string): Promise<DoctorProfile> {
     const doctor = await m
       .createQueryBuilder(DoctorProfile, 'd')
@@ -53,10 +48,6 @@ export class SchedulingService {
     return doctor;
   }
 
-  /**
-   * Tạo lịch hẹn trong transaction của người gọi. Dòng bác sĩ được khóa để trần số ca/ngày không bị đua
-   * (người gọi đã khóa sẵn thì truyền `locked` vào); partial unique index chặn trùng giờ và trùng hồ sơ.
-   */
   async reserve(
     m: EntityManager,
     a: { doctorId: string; patientId: string; caseId: string | null; scheduledAt: Date; createdBy: AppointmentCreator; note?: string },
@@ -87,7 +78,6 @@ export class SchedulingService {
     }
   }
 
-  /** Giờ tái khám bác sĩ chỉ định: ở tương lai gần và trùng đúng một khung giờ làm việc */
   assertFollowUpTime(at: Date) {
     const now = Date.now();
     if (at.getTime() <= now) throw new BadRequestException('Ngày hẹn tái khám phải ở tương lai');
@@ -127,9 +117,7 @@ export class SchedulingService {
     return c;
   }
 
-  // ------------------------------------------------------------ vòng đời lịch hẹn
 
-  /** Lịch đã quá giờ thì hoàn tất; nếu không, ca đã duyệt có lịch sẽ giữ hạn mức vĩnh viễn. An toàn khi chạy nhiều instance. */
   @Cron(CronExpression.EVERY_HOUR)
   async autoComplete(): Promise<void> {
     try {
@@ -141,7 +129,6 @@ export class SchedulingService {
     }
   }
 
-  /** Bệnh nhân hủy lịch của chính mình (chỉ lịch còn hiệu lực và chưa đến giờ). Ca vẫn "đã duyệt", đặt lại được. */
   async cancel(userId: string, appointmentId: string) {
     const res = await this.ds
       .createQueryBuilder()
@@ -159,9 +146,7 @@ export class SchedulingService {
     return { success: true };
   }
 
-  // ------------------------------------------------------------ bệnh nhân
 
-  /** Bác sĩ đã xác minh, đúng khoa của hồ sơ, đang làm việc vào ngày đó và còn khung trống */
   async availableDoctors(userId: string, q: AvailableDoctorsQuery) {
     const c = await this.ownedReviewedCase(this.ds.manager, userId, q.caseId);
     this.assertBookableDate(q.date);
@@ -205,11 +190,9 @@ export class SchedulingService {
     this.assertBookableDate(dto.date);
 
     return this.ds.transaction(async (m) => {
-      // Khóa bác sĩ TRƯỚC khi đọc các slot đã đặt: hai người đặt đồng thời được xếp hàng, người sau thấy slot kế tiếp
       const doctor = await this.lockDoctor(m, dto.doctorId);
       const c = await this.ownedReviewedCase(m, userId, dto.caseId);
 
-      // Đường nhanh cho thông báo thân thiện; chặn đua thật sự là unique index uq_appt_case_active (bắt ở reserve)
       if (await m.count(Appointment, { where: { caseId: c.id, status: In(ACTIVE) } })) throw alreadyBooked();
 
       const works = await m.exists(DoctorAvailability, {
@@ -249,7 +232,6 @@ export class SchedulingService {
     });
   }
 
-  // ------------------------------------------------------------ bác sĩ
 
   async getAvailability(doctorId: string, weekStart: string) {
     if (!isIsoDate(weekStart)) throw new BadRequestException('Ngày không hợp lệ');
@@ -261,7 +243,6 @@ export class SchedulingService {
     return rows.map((r) => ({ date: r.workDate, session: r.session }));
   }
 
-  /** Ghi đè lịch làm việc của cả tuần (từ hôm nay trở đi) theo kiểu diff. Không cho bỏ buổi đang có lịch hẹn. */
   async setAvailability(doctorId: string, dto: SetAvailabilityDto) {
     if (!isIsoDate(dto.weekStart)) throw new BadRequestException('Ngày không hợp lệ');
     const today = toVnDate(new Date());

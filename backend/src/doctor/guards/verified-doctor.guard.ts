@@ -21,7 +21,6 @@ export class VerifiedDoctorGuard implements CanActivate {
     const user = request.user;
     if (!user) throw new UnauthorizedException('Chưa đăng nhập');
 
-    // Chỉ cache kết quả hợp lệ; loader ném Forbidden thì không bị cache.
     user.doctor = await this.redis.remember<DoctorCtx>(DOCTOR_CACHE.ctx(user.userId), DOCTOR_CACHE.ttlSeconds, async () => {
       const profile = await this.doctors.findOne({
         where: { userId: user.userId },

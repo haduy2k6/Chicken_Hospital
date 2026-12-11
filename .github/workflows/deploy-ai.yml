@@ -21,11 +21,7 @@ jobs:
         working-directory: ai-service
         run: pip install -r requirements.txt
 
-      # Model KHÔNG được tải ở CI — runtime sẽ tự download từ HF Hub
-      # khi khởi động, nhờ HF_MODEL_REPO + HF_MODEL_TOKEN trong env
 
-      # --- Thay phần dưới bằng lệnh deploy thực tế của bạn ---
-      # Ví dụ: rsync lên VPS, docker build/push, v.v.
       - name: Deploy (customize this step)
         env:
           AI_SERVICE_KEY: ${{ secrets.AI_SERVICE_KEY }}
@@ -42,4 +38,3 @@ jobs:
           AI_DEVICE: "cpu"
         run: |
           echo "Add your deploy command here"
-          # e.g. ssh deploy@server "cd /app && git pull && systemctl restart ai-service"

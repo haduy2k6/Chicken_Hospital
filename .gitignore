@@ -1,4 +1,3 @@
-# Local secrets
 .aider*
 .env
 .env.*
@@ -7,7 +6,6 @@
 **/.env.*
 !**/.env.example
 
-# Dependency directories
 node_modules/
 **/node_modules/
 venv/
@@ -15,7 +13,6 @@ venv/
 **/venv/
 **/.venv/
 
-# Build output and caches
 .next/
 **/.next/
 dist/
@@ -26,7 +23,6 @@ __pycache__/
 *.py[cod]
 web-.zip
 
-# Model weights (too large for git, stored on Hugging Face Hub)
 *.pth
 **/*.pth
 ai-service/A/*.pth

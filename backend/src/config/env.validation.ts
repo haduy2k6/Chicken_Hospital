@@ -5,7 +5,6 @@ const ALWAYS = [
   'S3_BUCKET', 'S3_ACCESS_KEY', 'S3_SECRET_KEY',
   'UPSTASH_REDIS_REST_URL', 'UPSTASH_REDIS_REST_TOKEN',
 ];
-/** FRONT = origin duy nhất được tin cậy; production: https://chicken-hospital-gamma.vercel.app */
 const PRODUCTION_ONLY = ['FRONT', 'AI_SERVICE_URL', 'AI_SERVICE_KEY', 'AI_CALLBACK_SECRET'];
 const GOOGLE_CALLBACK_PATH = '/api/auth/google/callback';
 const DEV_CALLBACK_PATHS = ['/auth/google/callback', GOOGLE_CALLBACK_PATH];
@@ -21,7 +20,6 @@ function parseHttpUrl(value: unknown): URL | null {
   }
 }
 
-/** Origin không được có path/query/hash; nếu không sẽ lệch giữa CORS và redirect. */
 function isOrigin(value: unknown): boolean {
   const url = parseHttpUrl(value);
   return !!url && url.pathname === '/' && !url.search && !url.hash;

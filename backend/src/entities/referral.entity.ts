@@ -4,10 +4,6 @@ import { MedicalCase } from './medical-case.entity.js';
 import { DoctorProfile } from './doctor.entity.js';
 import { Specialty } from './specialty.entity.js';
 
-/**
- * Phiếu chuyển tuyến: chỉ là thông tin cho BỆNH NHÂN biết nên đến bác sĩ/khoa nào.
- * Bác sĩ nhận không nhìn thấy ca. Bệnh nhân xác nhận thì cả ca bị xóa (CASCADE).
- */
 @Entity('referrals')
 @Index('idx_referral_case', ['caseId'])
 @Index('idx_referral_to_doctor', ['toDoctorId'], { where: '"to_doctor_id" IS NOT NULL' })

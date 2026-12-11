@@ -19,7 +19,6 @@ export class GoogleGuard extends AuthGuard('google') {
     const http = context.switchToHttp();
     const request = http.getRequest<OAuthRequest>();
 
-    // Kiểm tra state TRƯỚC khi để Passport đổi code với Google và gọi validate()
     if (isGoogleCallbackPath(request.path)) {
       this.checkState(request, http.getResponse<Response>());
     }
@@ -31,13 +30,11 @@ export class GoogleGuard extends AuthGuard('google') {
     const request = http.getRequest<OAuthRequest>();
     if (isGoogleCallbackPath(request.path)) return {};
 
-    // Đường đi: nonce vừa gửi cho Google (state), vừa lưu vào cookie cùng locale để đường về lấy lại
     const nonce = randomBytes(24).toString('base64url');
     http.getResponse<Response>().cookie(STATE_COOKIE, packState(nonce, request.oauthLocale), stateCookieOptions());
     return { state: nonce, prompt: 'select_account' };
   }
 
-  // Đường về: state Google trả lại phải khớp nonce trong cookie. Cookie bị xóa ngay nên chỉ dùng được một lần.
   private checkState(request: OAuthRequest, response: Response): void {
     const { nonce } = unpackState(request.cookies?.[STATE_COOKIE]);
     response.clearCookie(STATE_COOKIE, clearOptions(stateCookieOptions()));

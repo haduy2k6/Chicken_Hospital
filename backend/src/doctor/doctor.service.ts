@@ -278,7 +278,6 @@ export class DoctorService {
       );
     });
 
-    // Đặt lịch sau khi commit: lỗi khung giờ không làm mất kết luận.
     let followUp: 'booked' | 'failed' | undefined;
     if (followUpAt) {
       try {

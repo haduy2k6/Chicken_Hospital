@@ -32,7 +32,6 @@ export default registerAs(
       DoctorReview, MedicalCase, PatientProfile, Referral, Specialty, User,
     ],
     ssl: sslOption(),
-    // Chỉ tự đồng bộ schema ở development; production dùng migration (hoặc DB_SYNC=true rõ ràng)
     synchronize: process.env.DB_SYNC ? process.env.DB_SYNC === 'true' : process.env.NODE_ENV === 'development',
     extra: {
       max: 10,

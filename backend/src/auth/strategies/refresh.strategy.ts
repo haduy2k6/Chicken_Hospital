@@ -5,8 +5,11 @@ import type { Request } from 'express';
 import { Strategy } from 'passport-jwt';
 import { REFRESH_COOKIE } from '../../common/utils/auth-cookie.util.js';
 import refreshJwt from '../../config/refresh-jwt.config.js';
+import { JWT_ISSUER, REFRESH_AUDIENCE, REFRESH_TOKEN_TYP } from '../token.constants.js';
 
 const extractRefreshToken = (request: Request): string | null => request?.cookies?.[REFRESH_COOKIE] ?? null;
+
+type RefreshPayload = { sub: string; sid?: string; sat?: number; typ?: string };
 
 @Injectable()
 export class RefreshTokenStrategy extends PassportStrategy(Strategy, 'jwt-refresh') {
@@ -15,20 +18,23 @@ export class RefreshTokenStrategy extends PassportStrategy(Strategy, 'jwt-refres
       jwtFromRequest: extractRefreshToken,
       secretOrKey: config.secret!,
       algorithms: ['HS256'],
+      issuer: JWT_ISSUER,
+      audience: REFRESH_AUDIENCE,
       passReqToCallback: true,
     });
   }
 
-  async validate(request: Request, payload: { sub: string; sid?: string; sat?: number }) {
+  async validate(request: Request, payload: RefreshPayload) {
     const refreshToken = extractRefreshToken(request);
     if (!refreshToken) throw new UnauthorizedException('Refresh token missing');
-    if (!payload.sid) throw new UnauthorizedException('Phiên đăng nhập cũ, vui lòng đăng nhập lại');
+    if (!payload.sid || payload.typ !== REFRESH_TOKEN_TYP || !payload.sub) {
+      throw new UnauthorizedException('Phiên đăng nhập không hợp lệ');
+    }
 
     return {
       userId: payload.sub,
       sid: payload.sid,
       refreshToken,
-      // Phải chuyển tiếp `sat` để AuthService không coi mỗi lần refresh là bắt đầu phiên mới.
       sat: payload.sat,
     };
   }

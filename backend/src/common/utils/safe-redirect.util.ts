@@ -1,5 +1,3 @@
-// Đích redirect và Origin tin cậy: đúng một frontend. Không lấy URL từ request.
-// Phải là hàm (không phải hằng số) để đọc env sau khi ConfigModule/dotenv nạp xong.
 
 export const LOCALES = ['vi', 'en'] as const;
 export type Locale = (typeof LOCALES)[number];
@@ -9,7 +7,6 @@ export const toLocale = (value: unknown): Locale => (LOCALES.includes(value as L
 
 const DEV_FRONT_ORIGIN = 'http://localhost:3002';
 
-/** Production: bắt buộc là process.env.FRONT. Development: luôn là localhost. */
 export function frontOrigin(): string {
   if (process.env.NODE_ENV !== 'production') return DEV_FRONT_ORIGIN;
   const front = process.env.FRONT;
@@ -17,8 +14,22 @@ export function frontOrigin(): string {
   return new URL(front).origin;
 }
 
-/** CORS cho phép request không có Origin (curl/server-side); browser thì phải khớp chính xác FRONT. */
 export const isFrontOrigin = (origin: unknown): boolean => !origin || origin === frontOrigin();
 
-/** `${FRONT}/${locale}` hoặc `${FRONT}/${locale}/${role}`. Chỉ nhận locale đã whitelist và role do server quyết định. */
 export const frontUrl = (locale: Locale, role?: string): string => `${frontOrigin()}/${locale}${role ? `/${role}` : ''}`;
+
+export function safeFrontRedirect(input: unknown, locale: Locale, fallbackRole?: string): string {
+  const base = frontOrigin();
+  const fallback = frontUrl(locale, fallbackRole);
+  if (typeof input !== 'string') return fallback;
+  try {
+    const url = new URL(input, base);
+    if (url.origin !== base) return fallback;
+    const seg = url.pathname.split('/').filter(Boolean)[0];
+    if (seg !== 'vi' && seg !== 'en') return fallback;
+    return `${url.pathname}${url.search}`;
+  } catch {
+    return fallback;
+  }
+}
+

@@ -1,4 +1,3 @@
-// src/case-support/audit.service.ts
 import { Injectable, Logger } from '@nestjs/common';
 import { InjectRepository } from '@nestjs/typeorm';
 import { EntityManager, Repository } from 'typeorm';
@@ -6,7 +5,7 @@ import { AuditLog } from '../entities/audit-log.entity.js';
 
 export interface AuditEntry {
   actorUserId: string | null;
-  action: string; // 'case.created' | 'case.evicted' | 'review.created' | ...
+  action: string;
   entityType: string;
   entityId: string;
   metadata?: Record<string, unknown> | null;
@@ -18,7 +17,6 @@ export class AuditService {
 
   constructor(@InjectRepository(AuditLog) private readonly repo: Repository<AuditLog>) {}
 
-  /** Truyền `manager` để ghi CÙNG transaction với nghiệp vụ. Không truyền: ghi độc lập, lỗi chỉ cảnh báo. */
   async log(entry: AuditEntry, manager?: EntityManager): Promise<void> {
     if (manager) {
       const repo = manager.getRepository(AuditLog);

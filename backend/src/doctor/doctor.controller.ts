@@ -5,7 +5,6 @@ import { Roles } from '../auth/decorators/roles.decorator.js';
 import { AccessGuard } from '../auth/guards/access-token.guard.js';
 import { RolesGuard } from '../auth/guards/roles.guard.js';
 import { UserRole } from '../entities/user-role.enum.js';
-// DTO phải import giá trị (không dùng `import type`) để ValidationPipe đọc được metadata của decorator
 import { SetAvailabilityDto, WeekQuery } from '../scheduling/dto/scheduling.dto.js';
 import { QueueQueryDto, ReviewCaseDto } from './dto/doctor.dto.js';
 import type { DoctorCtx } from './doctor.types.js';

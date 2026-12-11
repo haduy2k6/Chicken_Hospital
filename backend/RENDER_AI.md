@@ -19,7 +19,7 @@ AI_CALLBACK_SECRET=<new shared callback secret, different from AI_SERVICE_KEY>
 Optional backpressure on NestJS (defaults shown; tune together with the AI service below):
 
 ```text
-AI_SUBMIT_TIMEOUT_MS=12000
+AI_SUBMIT_TIMEOUT_MS=20000
 AI_DISPATCH_PACING_MS=8000
 AI_DISPATCH_BATCH_PER_RUN=5
 AI_RESUBMIT_COOLDOWN_MS=600000
@@ -27,9 +27,11 @@ AI_MAX_RETRY=2
 AI_FAIL_AFTER_MS=2700000
 AI_CIRCUIT_BASE_OPEN_MS=60000
 AI_CIRCUIT_MAX_OPEN_MS=600000
-AI_HEALTH_TIMEOUT_MS=10000
+AI_HEALTH_TIMEOUT_MS=80000
 AI_DISPATCH_LOCK_TTL_SEC=300
 ```
+
+`AI_HEALTH_TIMEOUT_MS` must exceed the measured cold start (~60s on Render Free); 80000ms lets a HALF_OPEN probe wait for the model to load instead of tripping the circuit at 10s. The keep-alive job pings both services every 2 minutes.
 
 `<AI-INTERNAL-HOST>` is the Internal Address shown by Render for the private AI service. Do not use `localhost:8000` on Render.
 
@@ -51,7 +53,7 @@ AI_CALLBACK_SECRET=<same value as NestJS>
 
 ## Local development
 
-Run NestJS with `backend/.env` copied from `.env.example`. Run AI with `ai-service/.env` copied from its template. The local endpoints are `http://localhost:4002` and `http://localhost:8000` respectively.
+Run NestJS with `backend/.env` copied from `.env.example` (`NODE_ENV=development`, `AI_SERVICE_URL=http://127.0.0.1:8000`). Run the local AI with `aiForLocal/.env` copied from its template, via `pnpm dev:ai` from the repo root. The local endpoints are `http://127.0.0.1:4002` and `http://127.0.0.1:8000` respectively. Production keeps using the separately deployed `aiForWeb` service.
 
 ## Required secret rotation
 

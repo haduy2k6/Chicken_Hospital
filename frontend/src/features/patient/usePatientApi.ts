@@ -1,6 +1,6 @@
 "use client";
 
-import { queryKeys } from "@/src/query/queryKeys";
+import { queryKeys } from "@/src/shared/query/queryKeys";
 
 export {
   usePatientHistoryQuery,
@@ -9,8 +9,9 @@ export {
   useSubmitPatientMutation,
   useSubmitPatientData,
   useConfirmReferralMutation,
-} from "@/src/query/usePatientQueries";
+  useDeleteCaseMutation,
+} from "@/src/features/patient/model/usePatient.queries";
 
-export { queryKeys } from "@/src/query/queryKeys";
+export { queryKeys } from "@/src/shared/query/queryKeys";
 
 export const PATIENT_HISTORY_QUERY_KEY = queryKeys.patient.history();

@@ -1,7 +1,6 @@
 import { ArgumentsHost, Catch, ExceptionFilter, HttpException } from '@nestjs/common';
 import type { Response } from 'express';
 
-/** multer ném thông báo tiếng Anh; đổi sang tiếng Việt để UploadStep hiển thị trực tiếp */
 const MESSAGES: Record<string, string> = {
   'File too large': 'Mỗi ảnh tối đa 4MB. Hãy chọn ảnh nhỏ hơn.',
   'Too many files': 'Tối đa 10 ảnh mỗi lần gửi.',

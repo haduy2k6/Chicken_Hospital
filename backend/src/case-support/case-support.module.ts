@@ -8,7 +8,6 @@ import { AiCallbackGuard } from './guards/ai-callback.guard.js';
 import { AuditService } from './audit.service.js';
 import { StorageService } from './storage.service.js';
 
-/** Dịch vụ dùng chung cho patient và doctor: lưu ảnh, điều phối AI (client mỏng), nhật ký truy vết */
 @Module({
   imports: [TypeOrmModule.forFeature([AiAnalysis, AuditLog])],
   controllers: [AiCallbackController],

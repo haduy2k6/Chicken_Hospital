@@ -5,7 +5,6 @@ import { AppModule } from './app.module.js';
 import { frontOrigin, isFrontOrigin } from './common/utils/safe-redirect.util.js';
 
 async function bootstrap() {
-  // Fail-fast nếu FRONT thiếu/sai ngay từ lúc khởi động (chỉ áp dụng ở production).
   frontOrigin();
 
   const app = await NestFactory.create(AppModule);

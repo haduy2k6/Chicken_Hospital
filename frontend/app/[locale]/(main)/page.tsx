@@ -1,18 +1,19 @@
-import HeroSection from "@/components/HeroSection";
-import OncologySection from "@/components/OncologySection";
-import NephrologySection from "@/components/NephrologySection";
-import CardiologySection from "@/components/CardiologySection";
-import DoctorBoardSection from "@/components/DoctorBoardSection";
+import HeroSection from "@/src/widgets/HeroSection";
+import OncologySection from "@/src/widgets/OncologySection";
+import NephrologySection, { InsuranceBanner } from "@/src/widgets/NephrologySection";
+import CardiologySection from "@/src/widgets/CardiologySection";
+import DoctorBoardSection from "@/src/widgets/DoctorBoardSection";
+import WhyChoose from "@/src/widgets/WhyChoose";
 
 export default function Home() {
   return (
-    <main className="flex flex-col gap-8 sm:gap-14">
+    <main className="">
       <HeroSection />
-
+      <WhyChoose/>
       <OncologySection />
 
       <NephrologySection />
-
+      <InsuranceBanner />
       <CardiologySection />
 
       <DoctorBoardSection />

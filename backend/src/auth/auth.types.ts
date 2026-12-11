@@ -14,5 +14,4 @@ export interface AuthenticatedUser extends AuthUserDto {
   sid?: string;
 }
 
-/** Request qua các route Google: `oauthLocale` do oauthLocale middleware gắn sẵn. */
 export type OAuthRequest = Request & { oauthLocale: Locale };

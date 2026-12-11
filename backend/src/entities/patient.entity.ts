@@ -10,7 +10,6 @@ export enum Gender {
   OTHER = 'Other',
 }
 
-/** Chỉ giữ thông tin ổn định. Tuổi và yếu tố nguy cơ theo từng khoa nằm ở MedicalCase.intakeData */
 @Entity('patient_profiles')
 export class PatientProfile {
   @PrimaryGeneratedColumn('uuid')

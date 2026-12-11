@@ -1,7 +1,5 @@
 export type CaseStatus = "pending" | "reviewed" | "escalated";
 export type AppointmentStatus = "scheduled" | "confirmed" | "cancelled" | "completed" | "no_show";
-export type EvictionReason = "reviewed" | "newest_pending";
-
 export interface PatientSubmissionPayload {
   specialty: string;
   files: File[];
@@ -12,8 +10,6 @@ export interface PatientSubmissionResponse {
   profileId: string;
   diagnosisId: string;
   message?: string;
-  evictedCaseId?: string | null;
-  evictedReason?: EvictionReason | null;
 }
 
 export interface PatientHistoryReview {
@@ -57,12 +53,11 @@ export interface PatientHistoryItem {
   }>;
 }
 
-/** Hạn mức do backend tính (nguồn sự thật duy nhất) */
+
 export interface QuotaState {
   used: number;
   max: number;
   remaining: number;
-  eviction: { caseId: string; reason: EvictionReason } | null;
   blocked: boolean;
 }
 
@@ -72,5 +67,9 @@ export interface PatientHistoryResponse {
 }
 
 export interface ConfirmReferralResponse {
+  deletedCaseId: string;
+}
+
+export interface DeleteCaseResponse {
   deletedCaseId: string;
 }

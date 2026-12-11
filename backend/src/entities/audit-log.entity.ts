@@ -1,6 +1,5 @@
 import { Column, CreateDateColumn, Entity, Index, PrimaryGeneratedColumn } from 'typeorm';
 
-/** Nhật ký truy vết, chỉ thêm mới. Không dùng FK để log vẫn còn sau khi dữ liệu gốc bị xóa. */
 @Entity('audit_logs')
 @Index('IDX_audit_logs_entity', ['entityType', 'entityId', 'createdAt'])
 @Index('IDX_audit_logs_actor_created', ['actorUserId', 'createdAt'])
@@ -9,7 +8,7 @@ export class AuditLog {
   id: string;
 
   @Column({ type: 'uuid', name: 'actor_user_id', nullable: true })
-  actorUserId?: string | null; // null nếu do hệ thống/job thực hiện
+  actorUserId?: string | null;
 
   @Column({ type: 'varchar', length: 100 })
   action: string;

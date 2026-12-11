@@ -1,18 +1,15 @@
-// redis/redis.service.ts
 import { Inject, Injectable, Logger } from '@nestjs/common';
 import { Redis } from '@upstash/redis';
-import { createHash, randomUUID, timingSafeEqual } from 'crypto';
+import { createHash, randomUUID, timingSafeEqual } from 'node:crypto';
 import { UPSTASH_REDIS } from './redis.provider.js';
 
 export type RefreshCheck = 'current' | 'previous' | 'invalid';
 
 const GRACE_SECONDS = 30;
 const LOCK_SECONDS = 10;
-/** Cache cục bộ kết quả "phiên còn hiệu lực" để mỗi request không phải gọi Redis qua HTTP */
 const ACTIVE_CACHE_MS = 5_000;
 const ACTIVE_CACHE_MAX = 10_000;
 
-/** Xoay refresh token nguyên tử: current cũ -> prev (grace), current mới, đăng ký sid. 1 round trip. */
 const ROTATE_LUA = `
 local old = redis.call('GET', KEYS[1])
 if old then redis.call('SET', KEYS[2], old, 'EX', ARGV[2]) end
@@ -21,7 +18,6 @@ redis.call('SADD', KEYS[3], ARGV[4])
 redis.call('EXPIRE', KEYS[3], ARGV[3])
 return 1`;
 
-/** Chỉ xóa lock nếu vẫn là của mình */
 const UNLOCK_LUA = `
 if redis.call('GET', KEYS[1]) == ARGV[1] then return redis.call('DEL', KEYS[1]) end
 return 0`;
@@ -49,9 +45,6 @@ export class RedisUser {
   private setKey = (u: string) => `sessions:${u}`;
   private profileKey = (u: string) => `user:profile:${u}`;
 
-  // ------------------------------------------------------------ cache chung
-
-  /** Cache-aside. Redis lỗi thì đọc thẳng nguồn; loader ném lỗi thì không cache. */
   async remember<T>(key: string, ttlSeconds: number, load: () => Promise<T>): Promise<T> {
     try {
       const hit = await this.cacheUser.get<T>(key);
@@ -64,7 +57,6 @@ export class RedisUser {
     return value;
   }
 
-  /** Xóa cache khi dữ liệu nguồn thay đổi */
   async invalidate(...keys: string[]): Promise<void> {
     if (!keys.length) return;
     try {
@@ -73,8 +65,6 @@ export class RedisUser {
       this.log.error(`Redis invalidate lỗi: ${(err as Error).message}`);
     }
   }
-
-  // ------------------------------------------------------------ refresh token / phiên
 
   async saveRefresh(refreshToken: string, userId: string, sid: string, ttlSeconds: number): Promise<void> {
     await this.cacheUser.eval(
@@ -92,9 +82,12 @@ export class RedisUser {
     return 'invalid';
   }
 
-  /** Access token chỉ hợp lệ khi phiên (refresh token) còn tồn tại. Redis lỗi thì fail-open để tránh downtime. */
+  /**
+   * Fail-closed: nếu không kiểm tra được Redis thì coi như phiên không hợp lệ.
+   * Đánh đổi availability lấy bảo mật (tránh giữ session khi không xác minh được revoke state).
+   */
   async isSessionActive(userId: string, sid?: string): Promise<boolean> {
-    if (!sid) return true;
+    if (!sid) return false;
     const key = this.currentKey(userId, sid);
     if ((this.activeUntil.get(key) ?? 0) > Date.now()) return true;
     try {
@@ -107,8 +100,8 @@ export class RedisUser {
       }
       return ok;
     } catch (err) {
-      this.log.warn(`Redis không kiểm tra được phiên (fail-open): ${(err as Error).message}`);
-      return true;
+      this.log.warn(`Redis không kiểm tra được phiên (fail-closed): ${(err as Error).message}`);
+      return false;
     }
   }
 
@@ -124,7 +117,7 @@ export class RedisUser {
   async releaseRefreshLock(userId: string, sid: string): Promise<void> {
     const key = this.lockKey(userId, sid);
     const token = this.lockTokens.get(key);
-    if (!token) return; // lock không phải của instance này (hoặc đã hết hạn): để nó tự hết hạn
+    if (!token) return;
     this.lockTokens.delete(key);
     try {
       await this.cacheUser.eval(UNLOCK_LUA, [key], [token]);
@@ -133,7 +126,6 @@ export class RedisUser {
     }
   }
 
-  /** Thu hồi phải thành công mới được coi là đã đăng xuất, nên lỗi Redis được ném ra thay vì nuốt */
   async revokeSession(userId: string, sid: string): Promise<void> {
     this.activeUntil.delete(this.currentKey(userId, sid));
     await this.cacheUser
@@ -155,11 +147,9 @@ export class RedisUser {
     await this.cacheUser.del(...keys);
   }
 
-  // ------------------------------------------------------------ cache hồ sơ người dùng
-
   async cacheUserProfile(userId: string, profile: unknown, ttlSeconds = 300): Promise<void> {
     try {
-      await this.cacheUser.set(this.profileKey(userId), profile, { ex: ttlSeconds }); // Upstash tự serialize JSON
+      await this.cacheUser.set(this.profileKey(userId), profile, { ex: ttlSeconds });
     } catch (err) {
       this.log.warn(`Không cache được hồ sơ người dùng: ${(err as Error).message}`);
     }
@@ -169,7 +159,7 @@ export class RedisUser {
     try {
       const data = await this.cacheUser.get<unknown>(this.profileKey(userId));
       if (!data) return null;
-      return (typeof data === 'string' ? JSON.parse(data) : data) as T; // tương thích bản ghi cũ lưu dạng chuỗi
+      return (typeof data === 'string' ? JSON.parse(data) : data) as T;
     } catch (err) {
       this.log.warn(`Không đọc được cache hồ sơ người dùng: ${(err as Error).message}`);
       return null;

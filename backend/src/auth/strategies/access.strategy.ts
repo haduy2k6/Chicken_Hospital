@@ -5,6 +5,9 @@ import { ExtractJwt, Strategy } from 'passport-jwt';
 import { RedisUser } from '../../redis/redis.service.js';
 import jwtConfig from '../../config/jwt.config.js';
 import { AuthService } from '../auth.service.js';
+import { ACCESS_AUDIENCE, ACCESS_TOKEN_TYP, JWT_ISSUER } from '../token.constants.js';
+
+type AccessPayload = { sub: string; sid?: string; typ?: string };
 
 @Injectable()
 export class AccessTokenStrategy extends PassportStrategy(Strategy, 'jwt') {
@@ -17,11 +20,15 @@ export class AccessTokenStrategy extends PassportStrategy(Strategy, 'jwt') {
       jwtFromRequest: ExtractJwt.fromAuthHeaderAsBearerToken(),
       secretOrKey: config.secret!,
       algorithms: ['HS256'],
+      issuer: JWT_ISSUER,
+      audience: ACCESS_AUDIENCE,
     });
   }
 
-  async validate(payload: { sub: string; sid?: string }) {
-    // Token cũ không có sid vẫn hợp lệ; token có sid phải thuộc phiên chưa bị logout.
+  async validate(payload: AccessPayload) {
+    if (payload.typ !== ACCESS_TOKEN_TYP || !payload.sub) {
+      throw new UnauthorizedException('Token không hợp lệ');
+    }
     if (payload.sid && !(await this.redisCache.isSessionActive(payload.sub, payload.sid))) {
       throw new UnauthorizedException('Phiên đăng nhập đã kết thúc');
     }

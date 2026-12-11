@@ -9,10 +9,13 @@ import { User } from '../entities/user.entity.js';
 import { RedisModule } from '../redis/redis.module.js';
 import { AuthController } from './auth.controller.js';
 import { AuthService } from './auth.service.js';
+import { TokenService } from './token.service.js';
 import { oauthLocale } from '../common/middleware/oauth-locale.middleware.js';
 import { AccessTokenStrategy } from './strategies/access.strategy.js';
 import { GoogleStrategy } from './strategies/google.strategy.js';
 import { RefreshTokenStrategy } from './strategies/refresh.strategy.js';
+
+import { CaseSupportModule } from '../case-support/case-support.module.js';
 
 @Module({
   imports: [
@@ -22,9 +25,10 @@ import { RefreshTokenStrategy } from './strategies/refresh.strategy.js';
     ConfigModule.forFeature(refreshJwt),
     ConfigModule.forFeature(googleConfig),
     RedisModule,
+    CaseSupportModule,
   ],
   controllers: [AuthController],
-  providers: [AuthService, AccessTokenStrategy, GoogleStrategy, RefreshTokenStrategy],
+  providers: [AuthService, TokenService, AccessTokenStrategy, GoogleStrategy, RefreshTokenStrategy],
   exports: [AuthService],
 })
 export class AuthModule implements NestModule {

@@ -1,6 +1,6 @@
 import 'multer';
 import {
-  BadRequestException, Body, Controller, Get, HttpCode, Param, ParseUUIDPipe, Post, Query,
+  BadRequestException, Body, Controller, Delete, Get, HttpCode, Param, ParseUUIDPipe, Post, Query,
   UploadedFiles, UseFilters, UseGuards, UseInterceptors,
 } from '@nestjs/common';
 import { FilesInterceptor } from '@nestjs/platform-express';
@@ -16,9 +16,10 @@ import { UserRole } from '../entities/user-role.enum.js';
 import { AvailableDoctorsQuery, BookAppointmentDto } from '../scheduling/dto/scheduling.dto.js';
 import { SchedulingService } from '../scheduling/scheduling.service.js';
 import { PatientService } from './patient.service.js';
+import { DeleteCaseDto } from './dto/delete-case.dto.js';
 
 const MAX_FILES = 10;
-const MAX_FILE_BYTES = 4 * 1024 * 1024; // khớp MAX_MB = 4 ở DropZone
+const MAX_FILE_BYTES = 4 * 1024 * 1024;
 
 @Controller('patient')
 @UseGuards(AccessGuard, RolesGuard)
@@ -29,13 +30,11 @@ export class PatientController {
     private readonly scheduling: SchedulingService,
   ) {}
 
-  /** Lịch sử ca + hạn mức (nguồn sự thật duy nhất cho frontend) */
   @Get('history')
   getHistory(@CurrentUser() user: AuthenticatedUser) {
     return this.patientService.getHistory(user.userId);
   }
 
-  /** Gửi hồ sơ: multipart gồm "files", "specialty" và các trường form */
   @Post()
   @Throttle({ default: { limit: 10, ttl: 60_000 } })
   @UseFilters(UploadErrorFilter)
@@ -55,11 +54,18 @@ export class PatientController {
   ) {
     return this.patientService.createPatientRecord(user.userId, files ?? [], body ?? {});
   }
-
-  /** Xác nhận đã nhận thông tin chuyển tuyến: ca bị xóa khỏi hệ thống */
   @Post('cases/:id/confirm-referral')
   confirmReferral(@CurrentUser() user: AuthenticatedUser, @Param('id', ParseUUIDPipe) id: string) {
     return this.patientService.confirmReferral(user.userId, id);
+  }
+
+  @Delete('cases/:id')
+  deleteCase(
+    @CurrentUser() user: AuthenticatedUser,
+    @Param('id', ParseUUIDPipe) id: string,
+    @Body() dto: DeleteCaseDto,
+  ) {
+    return this.patientService.deleteOwnCase(user.userId, id, dto?.confirmName, user.name);
   }
 
   @Get('doctors')
@@ -72,7 +78,6 @@ export class PatientController {
     return this.scheduling.book(user.userId, dto);
   }
 
-  /** Hủy lịch hẹn của chính mình; hồ sơ vẫn "đã duyệt" và đặt lại được */
   @Post('appointments/:id/cancel')
   @HttpCode(200)
   cancelAppointment(@CurrentUser() user: AuthenticatedUser, @Param('id', ParseUUIDPipe) id: string) {

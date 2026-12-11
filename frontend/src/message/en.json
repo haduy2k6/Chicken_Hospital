@@ -1,5 +1,42 @@
 {
   "Home": {
+    "SpecialtyHero": {
+  "badge": "Speciality",
+  "breadcrumb": {
+    "home": "Home",
+    "specialties": "Specialities"
+  },
+  "findDoctor": "Find a doctor",
+  "bookAppointment": "Book an appointment",
+  "items": {
+    "oncology": {
+      "name": "Oncology",
+      "description": "Cancer care from the first tests to long-term follow-up, with AI-assisted early screening and a dedicated specialist team."
+    },
+    "nephrology": {
+      "name": "Nephrology & Urology",
+      "description": "Screening and treatment for kidney conditions, from chronic kidney disease and kidney stones to nephrotic syndrome, supported by AI risk analysis."
+    },
+    "cardiology": {
+      "name": "Cardiology",
+      "description": "Comprehensive heart care, from high blood pressure and arrhythmia to coronary artery disease, with continuous monitoring and guidance."
+    }
+  }
+},
+    "Breadcrumb": {
+  "home": "Home",
+  "segments": {
+    "patient": "Patient",
+    "doctor": "Doctor",
+    "doctors": "Our doctors",
+    "appointments": "Appointments",
+    "about": "About us",
+    "specialties": "Specialities",
+    "oncology": "Oncology",
+    "nephrology": "Nephrology & Urology",
+    "cardiology": "Cardiology"
+  }
+},
     "Menu": {
       "specialties": "Specialties",
       "cancer": "Oncology & Head-Neck",
@@ -18,7 +55,13 @@
       "patientAccount": "Patient Account",
       "doctorWorkspace": "Doctor Workspace",
       "cancerScreening": "Oncology Screening",
-      "mainFeatures": "Main Features"
+      "mainFeatures": "Main Features",
+      "signInWithGoogle": "Sign in with Google",
+      "search": "Search",
+      "book": "Book appointment",
+      "bookShort": "Book",
+      "openMenu": "Open menu",
+      "closeMenu": "Close menu"
     },
     "Preface": {
       "s1Left": "Listen to and care for yourself every day",
@@ -92,84 +135,171 @@
         "value": "24–48 hours"
       }
     },
-    "Oncology": {
-      "badge": "Oncology & ENT Department",
-      "title": "Early Screening & Detection of Nasopharyngeal Cancer",
-      "whoReport": "According to the latest WHO reports, nasopharyngeal carcinoma (NPC) ranks among the highest incident malignancies in Vietnam and Southeast Asia, yet over 70% of cases are diagnosed at late stages.",
-      "partnership": "Our hospital collaborates with health authorities to deploy deep computer-vision AI, empowering clinicians and patients with high-sensitivity preliminary screening from endoscopic images.",
-      "ctaButton": "Start Screening Now",
-      "do": "Multi-regional mucosal analysis",
-      "modelTitle": "NPC-Vision AI Model",
-      "modelSubtitle": "Validated by Clinical Advisory Board",
-      "feature1": "Application of a computer vision AI model for automated scanning of high-resolution nasopharyngeal endoscopy images combined with epidemiological investigation and Epstein-Barr Virus (EBV) history.",
-      "feature2": "Staging aligned with AJCC-8",
-      "noticeText": "Nasopharyngeal Examination & Endoscopy Image Acquisition",
-      "joinScreening": "Join Screening →",
-      "stats": {
-          "late_detection": {
-            "value": "~70%",
-            "label": "Late-stage diagnoses in Vietnam",
-            "description": "Often overlooked as early symptoms mimic common nasopharyngitis."
-          },
-          "early_survival": {
-            "value": "80% – 90%",
-            "label": "5-year survival rate",
-            "description": "When detected early at the localized stage."
-          },
-          "late_survival": {
-            "value": "15% – 49%",
-            "label": "Survival rate after metastasis",
-            "description": "Prognosis drops sharply with complex, costly treatment."
-          }
-        }
+"WhyChoose": {
+  "title": "Why choose ChickenGuy Hospital?",
+  "items": {
+    "ai_screening": {
+      "title": "AI-assisted risk assessment",
+      "description": "Our AI helps you review your risk of disease and understand your current health status from home. Based on the results, you can decide to book an appointment with a doctor. Results are for reference only and do not replace a doctor's diagnosis."
     },
-    "Kidney": {
-      "badge": "Nephrology & Urology Department",
-      "title": "Comprehensive Kidney Health Screening & Care",
-      "subtitle": "Harnessing clinical AI to evaluate risks of Chronic Kidney Disease, nephrolithiasis, and nephrotic syndrome from biomarker panels and clinical presentations.",
-      "cards": {
-        "ckd": {
-          "name": "Chronic Kidney Disease",
-          "tag": "Stages I - V",
-          "shortDesc": "Gradual decline in glomerular filtration rate (eGFR), progressing quietly over years.",
-          "fullDesc": "Chronic Kidney Disease (CKD) rarely presents overt symptoms during initial stages. Our clinical AI model analyzes serum creatinine, eGFR, and proteinuria to detect early renal impairment.",
-          "feature1": "Risk stratification across 5 KDOQI clinical stages",
-          "feature2": "Early warning for secondary anemia and renal hypertension",
-          "feature3": "Automated dietary recommendations for renal protection",
-          "mockMessage": "Male patient, 48 years old. eGFR: 62 mL/min/1.73m² (Mild CKD Stage II). Maintain target BP < 130/80 mmHg and schedule 3-month follow-up."
-        },
-        "stone": {
-          "name": "Kidney Stones",
-          "tag": "Urolithiasis",
-          "shortDesc": "Mineral crystal deposits causing acute renal colic and urinary tract obstruction.",
-          "fullDesc": "Kidney stones develop from mineral metabolic imbalances or chronic dehydration. AI evaluates recurrence likelihood based on 24-hour urinalysis and lifestyle history.",
-          "feature1": "Early identification of renal colic and microscopic hematuria",
-          "feature2": "Calculus size assessment and hydronephrosis grading",
-          "feature3": "Lithotripsy eligibility and medical expulsive therapy guidance",
-          "mockMessage": "Right lower pole calyx stone 6mm, no hydronephrosis. Recommend fluid intake > 2.5L/day, sodium and oxalate restriction."
-        },
-        "nephrotic": {
-          "name": "Nephrotic Syndrome",
-          "tag": "Podocyte Pathology",
-          "shortDesc": "Massive proteinuria leading to generalized edema and hypoalbuminemia.",
-          "fullDesc": "Nephrotic syndrome occurs when glomerular podocytes are severely damaged, causing massive protein leakage. Early differential diagnosis between primary and secondary etiology is crucial.",
-          "feature1": "Continuous tracking of 24h proteinuria and serum albumin",
-          "feature2": "Venous thromboembolism and infection risk surveillance",
-          "feature3": "Real-time steroid responsiveness and remission monitoring",
-          "mockMessage": "Proteinuria 3.8g/24h, Serum Albumin 24g/L. Findings consistent with initial nephrotic syndrome. Forwarded for nephrology grand rounds."
-        },
-        "dialysis": {
-          "name": "Dialysis & Transplant",
-          "tag": "End-Stage Renal (ESRD)",
-          "shortDesc": "Renal replacement modalities sustaining long-term survival in advanced failure.",
-          "fullDesc": "When residual renal capacity drops below 15%, patients require planned vascular access for hemodialysis, peritoneal dialysis, or evaluation for living/deceased-donor renal transplantation.",
-          "feature1": "Timely vascular access planning (AVF creation) prior to dialysis",
-          "feature2": "Dialysis adequacy optimization and dry-weight management",
-          "feature3": "Integrated coordination with national organ donor registries",
-          "mockMessage": "Arteriovenous fistula (AVF) surgical referral requested for left forearm. Conservative dialytic regimen prepared with potassium regulation."
-        }
+    "facilities": {
+      "title": "Advanced medical equipment",
+      "description": "Medical equipment and supplies among the best in the region, together with treatment facilities and patient services that meet international standards, for safe and comfortable care."
+    },
+    "doctors": {
+      "title": "Leading medical team",
+      "description": "Experienced doctors from across the country and the region are ready to support, diagnose and examine you 24/7, whenever you need care."
+    },
+    "ai_robot": {
+      "title": "AI care robots",
+      "description": "Our AI robot system assists with patient care and monitors each patient second by second, detecting abnormal signs early so the medical team can respond promptly."
+    }
+  }
+},"Stats": {
+  "title": "Why do patients trust ChickenGuy?",
+  "items": {
+    "patient_visits": "Patient visits annually",
+    "staff": "Employees behind your care",
+    "specialties": "Specialities & sub-specialities",
+    "support": "Doctors ready to help every day"
+  }
+},
+"Oncology": {
+  "title": "Screening & early detection of nasopharyngeal cancer",
+  "description": "Computer-vision AI combined with our Oncology and ENT specialists helps detect nasopharyngeal lesions early, giving patients better chances of successful treatment.",
+  "ctaButton": "Get diagnosed now",
+  "connect": {
+  "title": "Your care, connected",
+  "description": "Upload endoscopic images, get AI analysis results, speak to your specialist, and track your treatment, all in one place.",
+  "learnMore": "Learn more"
+},
+"tabs": {
+  "ariaLabel": "Oncology content",
+  "screening": "Examination",
+  "about": "What is oncology?",
+  "signs": "When to see a doctor",
+  "expect": "What to expect",
+  "faq": "FAQ"
+},
+"content": {
+  "intro": "At ChickenGuy, our Oncology and ENT specialists work together with AI to support early detection of nasopharyngeal cancer. Every case is reviewed by a doctor before any next step is recommended.",
+  "about": {
+    "title": "What is nasopharyngeal cancer?",
+    "p1": "Oncology is the branch of medicine that studies, diagnoses and treats cancer. Nasopharyngeal carcinoma (NPC) starts in the nasopharynx, the area behind the nose and above the throat.",
+    "p2": "The disease is linked to the Epstein-Barr virus (EBV) and is more common in Southeast Asia, including Vietnam. Early symptoms are easily mistaken for common rhinopharyngitis, so many cases are only found at a late stage.",
+    "riskTitle": "Common risk factors",
+    "risks": {
+      "ebv": "Epstein-Barr virus (EBV) infection with abnormal EBV markers",
+      "family": "A family history of nasopharyngeal cancer",
+      "diet": "Regularly eating salted fish and preserved foods",
+      "smoking": "Smoking"
+    }
+  },
+  "signs": {
+    "title": "When should you see a doctor?",
+    "intro": "Book an appointment if you have one or more of these signs that last for weeks without improving:",
+    "items": {
+      "blood_mucus": "Blood-streaked mucus when coughing or blowing your nose, or repeated nosebleeds",
+      "nasal_block": "A blocked nose on one side that does not clear",
+      "ear": "Ringing, reduced hearing or a feeling of fullness in one ear",
+      "neck_lump": "A lump or swollen gland in the neck",
+      "headache": "Persistent headaches, double vision or numbness in the face"
+    },
+    "note": "These signs can also come from harmless conditions. Seeing a doctor early helps find the cause and gives you peace of mind."
+  },
+  "expect": {
+    "title": "What happens during your visit?",
+    "steps": {
+      "upload": {
+        "title": "Send your endoscopic images and details",
+        "desc": "Upload your nasopharyngeal endoscopic images and share your symptoms and history in the Examination tab."
+      },
+      "ai": {
+        "title": "AI preliminary analysis",
+        "desc": "The NPC-Vision AI model scans the images and gives a reference result. This does not replace a doctor's diagnosis."
+      },
+      "doctor": {
+        "title": "Specialist review",
+        "desc": "Oncology and ENT doctors review the result together with your clinical information."
+      },
+      "visit": {
+        "title": "Book an in-person visit",
+        "desc": "When needed, you are guided to book an appointment and complete any further tests."
       }
+    }
+  }
+},
+  "faq": {
+    "what_is_npc": {
+      "question": "What is nasopharyngeal cancer and why is screening important?",
+      "answer": "According to the latest WHO reports, nasopharyngeal carcinoma (NPC) is one of the most common malignancies in Vietnam and Southeast Asia. Early symptoms are easily mistaken for common rhinopharyngitis, so around 70% of cases in Vietnam are diagnosed at a late stage."
     },
+    "early_detection": {
+      "question": "How does early detection help patients?",
+      "answer": "When detected at the initial localized stage, the 5-year survival rate is around 80% – 90%. Once the cancer has spread to distant sites, it drops to around 15% – 49%, and treatment becomes far more complex and costly."
+    },
+    "ai_model": {
+      "question": "How does the NPC-Vision AI model work?",
+      "answer": "NPC-Vision AI automatically scans high-resolution nasopharyngeal endoscopic images, analyzing multiple mucosal regions and combining epidemiological data with Epstein-Barr Virus (EBV) history. Results are graded using the AJCC-8 standard and validated by a professional review board."
+    },
+    "partnership": {
+      "question": "Does the hospital work with health authorities?",
+      "answer": "Yes. The hospital collaborates with the Ministry of Health to review and deploy an AI model that supports early detection of nasopharyngeal lesions from endoscopic images with high sensitivity."
+    }
+  }
+},
+   "Kidney": {
+  "badge": "Nephrology & Urology Department",
+  "title": "Comprehensive Kidney Health Screening & Care",
+  "subtitle": "Harnessing clinical AI to evaluate risks of Chronic Kidney Disease, nephrolithiasis, and nephrotic syndrome from biomarker panels and clinical presentations.",
+  "cardCta": "Check your eGFR",
+  "cards": {
+    "ckd": {
+      "name": "Chronic Kidney Disease",
+      "tag": "Stages I - V",
+      "shortDesc": "Gradual decline in glomerular filtration rate (eGFR), progressing quietly over years.",
+      "fullDesc": "Chronic Kidney Disease (CKD) rarely presents overt symptoms during initial stages. Our clinical AI model analyzes serum creatinine, eGFR, and proteinuria to detect early renal impairment.",
+      "feature1": "Risk stratification across 5 KDOQI clinical stages",
+      "feature2": "Early warning for secondary anemia and renal hypertension",
+      "feature3": "Automated dietary recommendations for renal protection",
+      "mockMessage": "Male patient, 48 years old. eGFR: 62 mL/min/1.73m² (Mild CKD Stage II). Maintain target BP < 130/80 mmHg and schedule 3-month follow-up."
+    },
+    "stone": {
+      "name": "Kidney Stones",
+      "tag": "Urolithiasis",
+      "shortDesc": "Mineral crystal deposits causing acute renal colic and urinary tract obstruction.",
+      "fullDesc": "Kidney stones develop from mineral metabolic imbalances or chronic dehydration. AI evaluates recurrence likelihood based on 24-hour urinalysis and lifestyle history.",
+      "feature1": "Early identification of renal colic and microscopic hematuria",
+      "feature2": "Calculus size assessment and hydronephrosis grading",
+      "feature3": "Lithotripsy eligibility and medical expulsive therapy guidance",
+      "mockMessage": "Right lower pole calyx stone 6mm, no hydronephrosis. Recommend fluid intake > 2.5L/day, sodium and oxalate restriction."
+    },
+    "nephrotic": {
+      "name": "Nephrotic Syndrome",
+      "tag": "Podocyte Pathology",
+      "shortDesc": "Massive proteinuria leading to generalized edema and hypoalbuminemia.",
+      "fullDesc": "Nephrotic syndrome occurs when glomerular podocytes are severely damaged, causing massive protein leakage. Early differential diagnosis between primary and secondary etiology is crucial.",
+      "feature1": "Continuous tracking of 24h proteinuria and serum albumin",
+      "feature2": "Venous thromboembolism and infection risk surveillance",
+      "feature3": "Real-time steroid responsiveness and remission monitoring",
+      "mockMessage": "Proteinuria 3.8g/24h, Serum Albumin 24g/L. Findings consistent with initial nephrotic syndrome. Forwarded for nephrology grand rounds."
+    },
+    "dialysis": {
+      "name": "Dialysis & Transplant",
+      "tag": "End-Stage Renal (ESRD)",
+      "shortDesc": "Renal replacement modalities sustaining long-term survival in advanced failure.",
+      "fullDesc": "When residual renal capacity drops below 15%, patients require planned vascular access for hemodialysis, peritoneal dialysis, or evaluation for living/deceased-donor renal transplantation.",
+      "feature1": "Timely vascular access planning (AVF creation) prior to dialysis",
+      "feature2": "Dialysis adequacy optimization and dry-weight management",
+      "feature3": "Integrated coordination with national organ donor registries",
+      "mockMessage": "Arteriovenous fistula (AVF) surgical referral requested for left forearm. Conservative dialytic regimen prepared with potassium regulation."
+    }
+  }
+    },"Insurance": {
+  "title": "Confidence in your cover",
+  "description": "Check where your insurance is accepted and understand your coverage, so you can make informed decisions about your care. We'll confirm exactly what's covered when you book.",
+  "ctaButton": "Check insurance coverage"
+},
     "Cardiology": {
       "badge": "Cardiology & Vascular Department",
       "title": "Cardiovascular Risk Screening & ECG Rhythm Analysis",
@@ -216,6 +346,42 @@
         "bookAppointment": "Book Appointment"
       }
     },
+    "HealthLibrary": {
+  "title": "Explore our health library",
+  "viewMore": "View more",
+  "columns": {
+    "symptoms": {
+      "title": "Symptoms",
+      "items": {
+        "chest_pain": "Chest pain",
+        "palpitations": "Heart palpitations",
+        "swollen_legs": "Swollen legs or face",
+        "flank_pain": "Flank pain",
+        "neck_lump": "Lump in the neck"
+      }
+    },
+    "conditions": {
+      "title": "Conditions",
+      "items": {
+        "nasopharyngeal_cancer": "Nasopharyngeal cancer",
+        "ckd": "Chronic kidney disease",
+        "kidney_stones": "Kidney stones",
+        "nephrotic_syndrome": "Nephrotic syndrome",
+        "hypertension": "High blood pressure"
+      }
+    },
+    "treatments": {
+      "title": "Treatments & tests",
+      "items": {
+        "egfr_test": "eGFR test",
+        "nasal_endoscopy": "Nasopharyngeal endoscopy",
+        "ecg": "Electrocardiogram (ECG)",
+        "kidney_ultrasound": "Kidney ultrasound",
+        "dialysis": "Dialysis"
+      }
+    }
+  }
+},
     "Footer": {
       "brand": {
         "logoAlt": "Chicken Guy Group Logo",
@@ -249,8 +415,9 @@
         "hours": "Hours: 07:00 - 21:00 Daily",
         "location": "Hanoi & Ho Chi Minh City"
       },
-      "disclaimer": "<strong>Medical Disclaimer:</strong> The Chicken Guy Health AI platform is intended for awareness enhancement and preliminary triage support. Definitive diagnosis and treatment protocols must always be directly determined by qualified ENT, Oncology, or Nephrology specialists.",
-      "copyright": "© {year} Chicken Guy Health AI. All rights reserved."
+      "copyright": "© {year} Chicken Guy Health AI. All rights reserved.",
+      "disclaimerLabel": "Medical Disclaimer:",
+      "disclaimerText": "The Chicken Guy Health AI platform is intended for awareness enhancement and preliminary triage support. Definitive diagnosis and treatment protocols must always be directly determined by qualified ENT, Oncology, or Nephrology specialists."
     }
   },
   "Patient": {
@@ -276,10 +443,15 @@
       "back": "Back",
       "submit": "Submit",
       "submitting": "Submitting...",
+      "waitingResult": "Waiting for the previous diagnosis result...",
       "error": "Submission failed. Please check your connection and retry."
     },
     "form": {
       "agePlaceholder": "e.g. 45",
+      "quickSelect": {
+        "setAllNo": "All Normal / No Symptoms",
+        "setAllNoDesc": "Fast-fill: Mark all risk factors & symptoms as No"
+      },
       "sections": {
         "general": "General Demographics",
         "risk": "Lifestyle & Risk Factors",
@@ -316,15 +488,11 @@
     "quotaUsed": "Used {used}/{max} case submissions.",
     "messages": {
       "onlyOneImage": "Only one image can be processed; the first image you selected was kept.",
-      "saveFailed": "Could not save the temporary image on this device (storage may be full). You can still submit it in this session, but the image will be lost if you reload the page."
+      "saveFailed": "Could not save the temporary image on this device (storage may be full). You can still submit it in this session, but the image will be lost if you reload the page.",
+      "loginRequired": "Please sign in with Google to continue."
     },
     "quota": {
-      "blocked": "You have reached the submission limit. Confirm a referral or wait for an appointment to be completed on the Appointments page to free up a slot.",
-      "eviction": {
-        "reviewed": "You have reached the submission limit. The oldest reviewed case {caseId} will be deleted automatically to make room for a new case.",
-        "pending": "All cases are awaiting a doctor. The most recently submitted case {caseId} will be replaced by the new one."
-      },
-      "confirmContinue": "Continue submitting?"
+      "blocked": "You have used all 4 submissions. Delete an old case on the Appointments page to submit a new one."
     },
     "pending": {
       "error": "You have a diagnosis still being processed. Please wait for the result before submitting another case.",
@@ -333,8 +501,7 @@
       "link": "View progress in Appointments"
     },
     "submission": {
-      "success": "Case and images submitted successfully!",
-      "evicted": "Removed old case {caseId}"
+      "success": "Case and images submitted successfully!"
     }
   },
   "Auth": {
@@ -369,7 +536,7 @@
     "defaultPatient": "Patient",
     "patientAccount": "Patient Account",
     "usedQuota": "Used {used}/{max} submissions",
-    "quotaBlocked": "Quota reached: please confirm referral or await appointment completion to submit a new case.",
+    "quotaBlocked": "You have used all 4 submissions. Delete an old case from the list below to submit a new one.",
     "newScreening": "New Screening",
     "upcomingTitle": "Upcoming Appointments",
     "recordsTitle": "Medical Records",
@@ -419,9 +586,14 @@
       "agree": "Yes, confirm",
       "cancel": "Cancel"
     },
-    "eviction": {
-      "reviewed": "This case will be deleted automatically when you submit a new case.",
-      "pending": "This case will be replaced when you submit a new case."
+    "delete": {
+      "button": "Delete case",
+      "confirm": "Confirm delete",
+      "cancel": "Cancel",
+      "warning": "This case will be permanently deleted, including its images and analysis results. You will get one submission slot back.",
+      "sensitiveWarning": "This case was referred or already has an appointment. To delete it, type your full name exactly: {name}",
+      "namePlaceholder": "Type your full name",
+      "nameMissing": "No name found on your account. Please update your account profile before deleting."
     }
   },
   "BookAppointment": {
@@ -438,7 +610,9 @@
       "generic": "Something went wrong",
       "conflict": {
         "SLOT_TAKEN": "This time slot is already booked, or the doctor already has 3 cases that day. Please choose another time.",
-        "VERSION_CONFLICT": "This case was just updated elsewhere. Please review the latest content and submit again."
+        "VERSION_CONFLICT": "This case was just updated elsewhere. Please review the latest content and submit again.",
+        "QUOTA_BLOCKED": "You have used all 4 submissions. Delete an old case on the Appointments page to submit a new one.",
+        "CONFIRM_NAME_REQUIRED": "This case was referred or has an appointment. Type your full name exactly to confirm deletion."
       }
     },
     "ai": {
@@ -525,6 +699,7 @@
       "alt": "Case image {index}"
     },
     "processedNotice": "This case has already been processed. You can review it but cannot submit another conclusion.",
+    "escalatedNotice": "This case has been referred. You can submit a new conclusion if you are the receiving doctor or department.",
     "notes": {
       "label": "Clinical notes and conclusion",
       "placeholder": "Enter the clinical diagnosis, requested tests, or instructions for the patient..."
@@ -536,7 +711,8 @@
     },
     "followUp": {
       "label": "Schedule an in-person or follow-up visit (optional)",
-      "hint": "The appointment will appear in the patient records."
+      "hourLabel": "Time slot (Vietnam time)",
+      "hint": "Choose 08:00, 09:00, 10:00, 14:00, 15:00 or 16:00 Vietnam time within the next 90 days. The appointment will appear in the patient records."
     },
     "referral": {
       "label": "Refer to doctor or department",
@@ -559,7 +735,7 @@
       "imageAlt": "Enlarged endoscopy image"
     },
     "errors": {
-      "invalidDate": "Invalid appointment date",
+      "invalidDate": "Invalid appointment date. Choose one of the working slots in Vietnam time.",
       "referralRequired": "Select a receiving doctor or department when referring"
     }
   },
@@ -600,7 +776,10 @@
     "stages": {
       "g1": {
         "stage": "Normal / mild kidney damage with normal eGFR (G1)",
-        "recommendations": ["Maintain a daily intake of 2 - 2.5 litres of water", "Have a health check-up every 12 months"]
+        "recommendations": [
+          "Maintain a daily intake of 2 - 2.5 litres of water",
+          "Have a health check-up every 12 months"
+        ]
       },
       "g2": {
         "stage": "Mildly decreased glomerular filtration rate (CKD G2)",
@@ -634,8 +813,89 @@
       },
       "g5": {
         "stage": "End-stage kidney disease (CKD G5 / ESRD)",
-        "recommendations": ["Renal replacement therapy is indicated (haemodialysis / peritoneal dialysis / transplant)"]
+        "recommendations": [
+          "Renal replacement therapy is indicated (haemodialysis / peritoneal dialysis / transplant)"
+        ]
       }
     }
+  },
+  "AboutPage": {
+    "badge": "Digital Healthcare Initiative",
+    "title": "Clinical AI Applied for Community Wellbeing",
+    "subtitle": "A pioneering medical intelligence platform combining high-resolution computer vision and deep learning to support early triage for nasopharyngeal cancer, chronic renal conditions, and cardiovascular risks.",
+    "mission": {
+      "title": "Humane Healthcare Mission",
+      "desc": "Shortening the consultation pathway for remote communities, easing hospital burden, and maximizing early detection of treatable malignant conditions."
+    },
+    "security": {
+      "title": "Hospital-Grade Security",
+      "desc": "Patient clinical records and endoscopy frames are encrypted end-to-end with AES-256, isolated per patient identity, and compliant with strict health data standards."
+    },
+    "doctorCenter": {
+      "title": "Physician-Centered AI",
+      "desc": "AI acts strictly as a clinical assistant and early-warning triaging system. All diagnostic reports, prescriptions, and escalations require verified specialist sign-off."
+    },
+    "standards": {
+      "badge": "Biomedical Scientific Standards",
+      "title": "Closed-Loop 4-Step Screening & Review Pathway",
+      "subtitle": "Ensuring the highest clinical precision and patient safety at every touchpoint."
+    },
+    "steps": {
+      "step1": {
+        "step": "01",
+        "title": "Intake & Upload",
+        "desc": "Patients upload endoscopy imagery or report biochemical and clinical biomarker values."
+      },
+      "step2": {
+        "step": "02",
+        "title": "AI Triaging",
+        "desc": "Models evaluate mucosal lesions and risk scores in sub-3 seconds."
+      },
+      "step3": {
+        "step": "03",
+        "title": "Specialist Consultation",
+        "desc": "Certified physicians review findings, examine Grad-CAM heatmaps, and sign clinical conclusions."
+      },
+      "step4": {
+        "step": "04",
+        "title": "Care Plan & Follow-up",
+        "desc": "Patients receive formal results, lifestyle guidance, and seamless specialist appointment booking."
+      }
+    }
+  },
+  "DoctorsPage": {
+    "badge": "Medical Advisory Board",
+    "title": "Leading Specialists & Consultants",
+    "subtitle": "Board-certified consultants from top tertiary hospitals nationwide, collaborating with clinical AI to deliver accurate and personalized care pathways.",
+    "badgeCert": "100% Certified Practicing Specialists",
+    "badgeSpec": "Multi-specialty: Oncology, Nephrology, Cardiology"
+  },
+  "AppointmentsPage": {
+    "badge": "Clinical Consultations & Records",
+    "title": "Manage Appointments & Screening History",
+    "subtitle": "Your unified clinical portal to manage appointments, review AI triage heatmaps, and consult with treating physicians.",
+    "tagSync": "Real-time doctor & patient synchronization",
+    "tagMulti": "Longitudinal multi-specialty tracking"
+  },
+  "CardiologyPage": {
+    "badge": "Cardiology & Vascular Medicine",
+    "title": "Cardiovascular Risk Screening & ECG Analysis",
+    "subtitle": "Deep learning models evaluating risks of coronary artery disease, myocardial infarction, and arrhythmias through multi-variable risk scoring and electrocardiogram waveform analysis.",
+    "tag1": "Early ischemia recognition",
+    "tag2": "P-QRS-T wave scanning for atrial fibrillation",
+    "tag3": "Stroke risk prevention",
+    "unavailableNotice": "The cardiology intake protocol and diagnostic pipeline are currently in clinical validation. Submissions for this department will open soon."
+  },
+  "NephrologyPage": {
+    "badge": "Nephrology & Urology",
+    "title": "Chronic Kidney Disease Screening & eGFR Evaluation",
+    "subtitle": "Evaluate glomerular filtration rate (eGFR), early chronic renal insufficiency (CKD), urinary stones, and nephrotic syndrome from standard blood and urine biochemistry panels.",
+    "tag1": "CKD-EPI 2021 formula standardized",
+    "tag2": "5-stage renal risk stratification",
+    "tag3": "Renal protective dietary guidance"
+  },
+  "PatientPage": {
+    "title": "Patient Clinical Intake & Triage Portal",
+    "subtitle": "Upload nasopharyngeal endoscopy images and report symptoms to receive AI-supported screening and specialist review."
   }
 }

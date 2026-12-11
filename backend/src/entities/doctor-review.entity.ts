@@ -8,17 +8,12 @@ export enum ReviewDecision {
   ESCALATED = 'escalated',
 }
 
-/**
- * Kết luận của bác sĩ, chỉ thêm mới. Một ca có thể có nhiều bản ghi (chuyển tuyến rồi bác sĩ nhận kết luận);
- * bản ghi mới nhất theo created_at là kết luận hiện hành.
- */
 @Entity('doctor_reviews')
 @Index('IDX_doctor_reviews_case_created', ['caseId', 'createdAt'])
 export class DoctorReview {
   @PrimaryGeneratedColumn('uuid')
   id: string;
 
-  // CASCADE: xóa ca (xác nhận chuyển tuyến / hạn mức) kéo theo kết luận
   @Column({ type: 'uuid', name: 'case_id' })
   caseId: string;
 
@@ -39,7 +34,6 @@ export class DoctorReview {
   @Column({ type: 'text' })
   notes: string;
 
-  /** Form đánh giá chuyên khoa do bác sĩ điền */
   @Column({ type: 'jsonb', name: 'assessment_data', default: () => "'{}'" })
   assessmentData: Record<string, unknown>;
 

@@ -1,110 +1,104 @@
-import { ShieldCheck, Heart, Award, Sparkles, Stethoscope } from "lucide-react";
+import { ShieldCheck, Heart, Award, Stethoscope, ArrowRight } from "lucide-react";
 import { Link } from "@/src/i18n/routing";
-import { APP_ROUTES } from "@/src/config/routes.config";
+import { APP_ROUTES } from "@/src/shared/config/routes.config";
+import { getTranslations } from "next-intl/server";
 
-export default function AboutPage() {
+export default async function AboutPage() {
+  const t = await getTranslations("AboutPage");
+  const tOncology = await getTranslations("Home.Oncology");
+
+  const steps = [
+    t.raw("steps.step1"),
+    t.raw("steps.step2"),
+    t.raw("steps.step3"),
+    t.raw("steps.step4"),
+  ] as { step: string; title: string; desc: string }[];
+
   return (
-    <main className="min-h-screen bg-stone-50/60 px-4 pb-20 pt-24 sm:px-6 lg:px-8 flex flex-col items-center">
-      <div className="w-full max-w-4xl text-center space-y-3 mb-14">
-        <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-stone-900 text-white text-xs font-bold uppercase tracking-widest shadow-xs">
-          <Sparkles className="w-3.5 h-3.5 text-amber-400" />
-          <span>Về Dự Án Y Tế Số Chicken Guy Health AI</span>
+    <main className="min-h-screen bg-slate-50/50 px-4 pb-20 pt-24 sm:px-6 lg:px-8 flex flex-col items-center">
+      <div className="w-full max-w-4xl text-center space-y-4 mb-14">
+        <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-cyan-50 border border-cyan-200 text-cyan-800 text-xs font-bold uppercase tracking-wide">
+          <Stethoscope className="w-3.5 h-3.5 text-cyan-700" />
+          <span>{t("badge")}</span>
         </div>
 
-        <h1 className="text-3xl sm:text-4xl lg:text-5xl font-black text-stone-900 tracking-tight">
-          Ứng Dụng Trí Tuệ Nhân Tạo Vì Sức Khỏe Cộng Đồng
+        <h1 className="text-3xl sm:text-4xl lg:text-5xl font-black text-slate-900 tracking-tight leading-tight">
+          {t("title")}
         </h1>
 
-        <p className="text-sm sm:text-base text-stone-600 max-w-2xl mx-auto leading-relaxed">
-          Nền tảng công nghệ y tế tiên phong kết hợp mô hình AI thị giác máy tính và học sâu hỗ trợ tầm soát sớm ung thư vòm họng, bệnh lý thận mạn tính và tim mạch.
+        <p className="text-sm sm:text-base text-slate-600 max-w-2xl mx-auto leading-relaxed">
+          {t("subtitle")}
         </p>
       </div>
 
       <div className="w-full max-w-5xl space-y-12">
+        {/* Core Pillars */}
         <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-          <div className="bg-white rounded-3xl p-6 sm:p-8 border border-stone-200/80 shadow-sm space-y-3">
-            <div className="w-12 h-12 rounded-2xl bg-rose-50 text-rose-600 flex items-center justify-center">
+          <div className="bg-white rounded-3xl p-6 sm:p-8 border border-slate-200/90 shadow-xs space-y-3.5">
+            <div className="w-12 h-12 rounded-2xl bg-rose-50 border border-rose-100 text-rose-600 flex items-center justify-center">
               <Heart className="w-6 h-6 fill-rose-600" />
             </div>
-            <h3 className="text-xl font-bold text-stone-900">Sứ Mệnh Nhân Văn</h3>
-            <p className="text-xs sm:text-sm text-stone-600 leading-relaxed">
-              Rút ngắn thời gian tiếp cận chẩn đoán sơ bộ cho người dân vùng xa, giảm tải cho bệnh viện tuyến trên và nâng cao tỷ lệ phát hiện sớm bệnh lý ác tính ở giai đoạn có thể chữa khỏi.
+            <h3 className="text-lg font-bold text-slate-900">{t("mission.title")}</h3>
+            <p className="text-xs sm:text-sm text-slate-600 leading-relaxed font-normal">
+              {t("mission.desc")}
             </p>
           </div>
 
-          <div className="bg-white rounded-3xl p-6 sm:p-8 border border-stone-200/80 shadow-sm space-y-3">
-            <div className="w-12 h-12 rounded-2xl bg-cyan-50 text-cyan-600 flex items-center justify-center">
+          <div className="bg-white rounded-3xl p-6 sm:p-8 border border-slate-200/90 shadow-xs space-y-3.5">
+            <div className="w-12 h-12 rounded-2xl bg-cyan-50 border border-cyan-100 text-cyan-700 flex items-center justify-center">
               <ShieldCheck className="w-6 h-6" />
             </div>
-            <h3 className="text-xl font-bold text-stone-900">Bảo Mật Y Tế Tuyệt Đối</h3>
-            <p className="text-xs sm:text-sm text-stone-600 leading-relaxed">
-              Dữ liệu y tế và hình ảnh nội soi được mã hóa 2 chiều AES-256, phân vùng cô lập theo danh tính người dùng và tuân thủ các quy định bảo mật thông tin y tế nghiêm ngặt.
+            <h3 className="text-lg font-bold text-slate-900">{t("security.title")}</h3>
+            <p className="text-xs sm:text-sm text-slate-600 leading-relaxed font-normal">
+              {t("security.desc")}
             </p>
           </div>
 
-          <div className="bg-white rounded-3xl p-6 sm:p-8 border border-stone-200/80 shadow-sm space-y-3">
-            <div className="w-12 h-12 rounded-2xl bg-amber-50 text-amber-600 flex items-center justify-center">
-              <Stethoscope className="w-6 h-6" />
+          <div className="bg-white rounded-3xl p-6 sm:p-8 border border-slate-200/90 shadow-xs space-y-3.5">
+            <div className="w-12 h-12 rounded-2xl bg-slate-100 border border-slate-200 text-slate-800 flex items-center justify-center">
+              <Stethoscope className="w-6 h-6 text-cyan-800" />
             </div>
-            <h3 className="text-xl font-bold text-stone-900">Bác Sĩ Là Trung Tâm</h3>
-            <p className="text-xs sm:text-sm text-stone-600 leading-relaxed">
-              AI chỉ đóng vai trò trợ lý sàng lọc và cảnh báo sớm. Mọi phác đồ can thiệp, kê đơn và chỉ định lâm sàng bắt buộc phải được bác sĩ chuyên khoa phê duyệt trực tiếp.
+            <h3 className="text-lg font-bold text-slate-900">{t("doctorCenter.title")}</h3>
+            <p className="text-xs sm:text-sm text-slate-600 leading-relaxed font-normal">
+              {t("doctorCenter.desc")}
             </p>
           </div>
         </div>
 
-        <div className="bg-linear-to-r from-stone-900 via-stone-800 to-stone-900 rounded-3xl p-8 sm:p-12 text-white space-y-6 shadow-xl">
-          <div className="max-w-2xl space-y-3">
-            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/10 text-xs font-bold text-amber-300">
-              <Award className="w-3.5 h-3.5" />
-              <span>Tiêu Chuẩn Khoa Học Y Sinh</span>
+        {/* 4-Step Pathway banner */}
+        <div className="bg-[#0F2A4A] rounded-3xl p-8 sm:p-12 text-white space-y-6 shadow-md border border-slate-800">
+          <div className="max-w-2xl space-y-2.5">
+            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-cyan-900/60 border border-cyan-700 text-xs font-bold text-cyan-300">
+              <Award className="w-3.5 h-3.5 text-cyan-300" />
+              <span>{t("standards.badge")}</span>
             </div>
             <h2 className="text-2xl sm:text-3xl font-extrabold tracking-tight">
-              Quy Trình Sàng Lọc & Kiểm Thẩm Khép Kín 4 Bước
+              {t("standards.title")}
             </h2>
-            <p className="text-xs sm:text-sm text-stone-300 leading-relaxed">
-              Đảm bảo sự an toàn và độ tin cậy y khoa cao nhất cho người bệnh.
+            <p className="text-xs sm:text-sm text-slate-300 leading-relaxed font-normal">
+              {t("standards.subtitle")}
             </p>
           </div>
 
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 pt-4">
-            {[
-              {
-                step: "01",
-                title: "Tiếp nhận hồ sơ",
-                desc: "Bệnh nhân tải ảnh nội soi hoặc nhập các chỉ số sinh hóa máu / nước tiểu.",
-              },
-              {
-                step: "02",
-                title: "AI phân tích sơ bộ",
-                desc: "Mô hình xử lý trong 2-3 giây, nhận diện tổn thương và tính toán nguy cơ.",
-              },
-              {
-                step: "03",
-                title: "Bác sĩ hội chẩn",
-                desc: "Hội đồng bác sĩ chuyên khoa kiểm tra chéo và ký xác nhận lâm sàng.",
-              },
-              {
-                step: "04",
-                title: "Tư vấn & Lộ trình",
-                desc: "Bệnh nhân nhận kết quả kèm lời khuyên dinh dưỡng và hẹn khám chuyên sâu.",
-              },
-            ].map((st) => (
-              <div key={st.step} className="bg-white/10 backdrop-blur-xs rounded-2xl p-5 border border-white/10 space-y-2">
-                <div className="text-2xl font-black text-amber-400">{st.step}</div>
+            {steps.map((st) => (
+              <div key={st.step} className="bg-white/10 backdrop-blur-xs rounded-2xl p-5 border border-white/15 space-y-2">
+                <div className="text-2xl font-black text-cyan-300">{st.step}</div>
                 <h4 className="font-bold text-sm text-white">{st.title}</h4>
-                <p className="text-xs text-stone-300 leading-relaxed">{st.desc}</p>
+                <p className="text-xs text-slate-300 leading-relaxed">{st.desc}</p>
               </div>
             ))}
           </div>
         </div>
 
+        {/* Action Button */}
         <div className="text-center pt-4">
           <Link
             href={APP_ROUTES.SPECIALTIES.ONCOLOGY}
-            className="inline-flex items-center gap-2 px-8 py-3.5 rounded-full bg-stone-900 hover:bg-stone-800 text-white font-bold text-sm shadow-md transition-all active:scale-95"
+            className="inline-flex items-center gap-2 px-8 py-3.5 rounded-full bg-cyan-700 hover:bg-cyan-800 text-white font-bold text-sm shadow-sm hover:shadow-md transition-all active:scale-95"
           >
-            <span>Bắt Đầu Khám & Sàng Lọc Sức Khỏe Ngay</span>
+            <span>{tOncology("ctaButton")}</span>
+            <ArrowRight className="w-4 h-4 text-cyan-200" />
           </Link>
         </div>
       </div>

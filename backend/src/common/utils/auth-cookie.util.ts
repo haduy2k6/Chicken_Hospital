@@ -13,7 +13,6 @@ export const STATE_TTL_MS = 10 * 60 * 1000;
 
 const isProd = () => process.env.NODE_ENV === 'production';
 
-/** Frontend và API cùng một site nhờ rewrite /api của Next.js: không cần sameSite=none. */
 const sameSiteOptions = (): CookieOptions => ({
   path: '/',
   secure: isProd(),

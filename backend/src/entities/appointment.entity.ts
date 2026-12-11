@@ -15,14 +15,13 @@ export enum AppointmentStatus {
 }
 
 export enum AppointmentCreator {
-  DOCTOR = 'doctor', // bác sĩ hẹn tái khám khi kết luận
-  PATIENT = 'patient', // bệnh nhân đặt theo lịch làm việc của bác sĩ
+  DOCTOR = 'doctor',
+  PATIENT = 'patient',
 }
 
 const ACTIVE = `"status" IN ('scheduled', 'confirmed')`;
 const COUNTED = `"status" <> 'cancelled'`;
 
-/** Một bảng cho cả bác sĩ hẹn và bệnh nhân đặt. Tên unique index được SchedulingService dùng để phân biệt lỗi. */
 @Entity('appointments')
 @Index('uq_appt_slot', ['doctorId', 'scheduledAt'], { unique: true, where: ACTIVE })
 @Index('uq_appt_case_active', ['caseId'], { unique: true, where: ACTIVE })
@@ -49,7 +48,6 @@ export class Appointment {
   @JoinColumn({ name: 'patient_id' })
   patient: Relation<PatientProfile>;
 
-  /** NULL khi ca đã bị xóa (xác nhận chuyển tuyến / hạn mức) */
   @Column({ type: 'uuid', name: 'case_id', nullable: true })
   caseId: string | null;
 
@@ -57,11 +55,9 @@ export class Appointment {
   @JoinColumn({ name: 'case_id' })
   medicalCase?: Relation<MedicalCase> | null;
 
-  /** Thời điểm hẹn (UTC) */
   @Column({ type: 'timestamptz', name: 'scheduled_at' })
   scheduledAt: Date;
 
-  /** Ngày hẹn theo giờ Asia/Ho_Chi_Minh ('YYYY-MM-DD') */
   @Column({ type: 'date', name: 'appointment_date' })
   appointmentDate: string;
 
@@ -74,7 +70,6 @@ export class Appointment {
   @Column({ type: 'text', nullable: true })
   note?: string;
 
-  /** Chỉ có giá trị khi status = cancelled */
   @Column({ type: 'timestamptz', name: 'cancelled_at', nullable: true })
   cancelledAt?: Date | null;
 

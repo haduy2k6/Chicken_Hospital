@@ -12,14 +12,12 @@ import { DoctorReview } from './doctor-review.entity.js';
 import { Appointment } from './appointment.entity.js';
 import { Referral } from './referral.entity.js';
 
-/** Thứ tự khai báo = thứ tự sắp xếp của enum Postgres: hàng đợi dùng ORDER BY status ASC để ca chờ lên đầu */
 export enum CaseStatus {
   PENDING = 'pending',
   REVIEWED = 'reviewed',
   ESCALATED = 'escalated',
 }
 
-/** CA KHÁM = một lần bệnh nhân gửi yêu cầu (1 bệnh nhân × 1 khoa), là "item" trong hàng đợi bác sĩ. */
 const PENDING = `"status" = 'pending'`;
 const ESCALATED = `"status" = 'escalated'`;
 const REVIEWED = `"status" = 'reviewed'`;
@@ -50,7 +48,6 @@ export class MedicalCase {
   @JoinColumn({ name: 'specialty_id' })
   specialty: Relation<Specialty>;
 
-  /** Bác sĩ đã kết luận (reviewed). Chuyển tuyến thì để NULL: bác sĩ cũ không còn liên kết với ca */
   @Column({ type: 'uuid', name: 'assigned_doctor_id', nullable: true })
   assignedDoctorId: string | null;
 
@@ -61,15 +58,12 @@ export class MedicalCase {
   @Column({ type: 'enum', enum: CaseStatus, default: CaseStatus.PENDING })
   status: CaseStatus;
 
-  /** Câu trả lời form khai báo (khóa camelCase, xem case-support/intake-schema.ts) */
   @Column({ type: 'jsonb', name: 'intake_data', default: () => "'{}'" })
   intakeData: Record<string, unknown>;
 
-  /** Điểm AI cao nhất của ca (0–100), denormalize từ ai_analyses để sắp xếp hàng đợi */
   @Column({ type: 'float', name: 'ai_risk_score', nullable: true })
   aiRiskScore?: number | null;
 
-  /** Optimistic locking: sai version → 409 */
   @VersionColumn()
   version: number;
 

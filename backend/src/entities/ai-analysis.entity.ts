@@ -9,7 +9,6 @@ export enum AnalysisStatus {
   FAILED = 'failed',
 }
 
-/** Kết quả AI cho từng ảnh. Backend điều phối FastAPI rồi lưu ở đây, không nhận điểm AI từ client. */
 @Entity('ai_analyses')
 @Index('idx_ai_case', ['caseId'])
 @Index('IDX_ai_analyses_image', ['imageId'])
@@ -39,25 +38,21 @@ export class AiAnalysis {
   @Column({ type: 'enum', enum: AnalysisStatus, default: AnalysisStatus.PROCESSING })
   status: AnalysisStatus;
 
-  /** Chỉ có khi FastAPI trả kết quả */
   @Column({ type: 'varchar', length: 100, name: 'model_name', nullable: true })
   modelName?: string | null;
 
   @Column({ type: 'varchar', length: 50, name: 'model_version', nullable: true })
   modelVersion?: string | null;
 
-  /** 0–100 */
   @Column({ type: 'float', name: 'risk_score', nullable: true })
   riskScore?: number | null;
 
   @Column({ type: 'varchar', length: 100, name: 'predicted_label', nullable: true })
   predictedLabel?: string | null;
 
-  /** Ví dụ { "malignant": 0.82, "benign": 0.18 } */
   @Column({ type: 'jsonb', nullable: true })
   probabilities?: Record<string, number> | null;
 
-  /** Heatmap Grad-CAM trong object storage */
   @Column({ type: 'varchar', length: 500, name: 'gradcam_storage_key', nullable: true })
   gradcamStorageKey?: string | null;
 

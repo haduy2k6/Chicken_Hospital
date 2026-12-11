@@ -1,11 +1,15 @@
 import type { Metadata } from "next";
-import { Geist } from "next/font/google";
 import "./globals.css";
 
-const geistSans = Geist({
-  variable: "--font-geist-sans",
-  subsets: ["latin"],
+import { Be_Vietnam_Pro } from "next/font/google";
+
+const beVietnam = Be_Vietnam_Pro({
+  subsets: ["latin", "vietnamese"],
+  weight: ["300", "400", "500", "600", "700", "800"],
+  variable: "--font-be-vietnam",
+  display: "swap",
 });
+
 
 export const metadata: Metadata = {
   title: "Chicken Guy",
@@ -18,12 +22,9 @@ export default function RootLayout({
   children: React.ReactNode;
 }) {
   return (
-    <html lang="en" className={`${geistSans.variable} bg-[#FAF6F0] h-full antialiased`}>
-      <body className="min-h-full flex flex-col">
-       
-        {children}
+     <html className={beVietnam.variable}>
+      <body>{children}</body>
   
-        </body>
     </html>
   );
 }

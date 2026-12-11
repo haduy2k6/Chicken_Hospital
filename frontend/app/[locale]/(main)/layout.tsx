@@ -2,12 +2,11 @@ import { notFound } from "next/navigation";
 import { routing } from "@/src/i18n/routing";
 import { hasLocale, NextIntlClientProvider } from "next-intl";
 import { getMessages } from "next-intl/server";
-import Menu from "@/components/Menu";
-import Footer from "@/components/Footer";
-import SignInModal from "@/components/SignInModal.client";
-import QueryProvider from "@/src/query/queryProvider";
-import AuthSyncProvider from "@/components/AuthSyncProvider.client";
-
+import Menu from "@/src/widgets/Menu";
+import Footer from "@/src/widgets/Footer";
+import QueryProvider from "@/src/shared/query/queryProvider";
+import AuthSyncProvider from "@/src/features/auth/ui/AuthSyncProvider";
+import { NoticeHost } from "@/src/shared/ui/NoticeHost";
 
 export function generateStaticParams() {
   return routing.locales.map((locale) => ({ locale }));
@@ -34,9 +33,9 @@ export default async function LocaleLayout({
         <AuthSyncProvider currentLocale={locale}>
           <Menu />
           {children}
-          <SignInModal />
           <Footer />
-          </AuthSyncProvider>
+          <NoticeHost />
+        </AuthSyncProvider>
       </QueryProvider>
     </NextIntlClientProvider>
   );

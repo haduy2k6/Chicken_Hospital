@@ -49,12 +49,10 @@ export class ReviewCaseDto {
   @IsOptional() @IsObject() @Validate(MaxJsonSize, [20_000])
   assessmentData?: Record<string, unknown>;
 
-  /** Chỉ áp dụng khi status = reviewed */
   @ValidateIf((o: ReviewCaseDto) => o.status === 'reviewed')
   @IsOptional() @IsISO8601({ strict: true })
   followUpAt?: string;
 
-  /** Bắt buộc khi status = escalated (service kiểm tra thêm phải có ít nhất 1 đích) */
   @ValidateIf((o: ReviewCaseDto) => o.status === 'escalated')
   @IsNotEmptyObject() @ValidateNested() @Type(() => ReferralDto)
   referral?: ReferralDto;

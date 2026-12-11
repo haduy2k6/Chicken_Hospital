@@ -1,5 +1,3 @@
-// Nguồn duy nhất định nghĩa form khai báo từng khoa (thay cho bảng specialty_forms).
-// Thêm khoa mới = thêm một mục vào INTAKE; khóa là camelCase ổn định, giá trị enum giữ nguyên tiếng Anh.
 import { BadRequestException } from '@nestjs/common';
 import { ImageKind } from '../entities/case-image.entity.js';
 
@@ -14,7 +12,6 @@ export interface IntakeDef {
   aiEnabled: boolean;
   imageKind: ImageKind;
   fields: Record<string, Field>;
-  /** Các trường Yes/No được coi là triệu chứng khi trả cho bác sĩ */
   symptomKeys: string[];
 }
 
@@ -63,7 +60,6 @@ export const INTAKE: Record<string, IntakeDef> = {
     },
     symptomKeys: [],
   },
-  // cardiology: bổ sung khi có form khai báo tương ứng
 };
 
 export function validateIntake(def: IntakeDef, body: Record<string, unknown>): Record<string, string | number> {

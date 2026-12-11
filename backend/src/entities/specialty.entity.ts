@@ -2,7 +2,6 @@ import { Column, CreateDateColumn, Entity, ManyToMany, PrimaryGeneratedColumn, U
 import type { Relation } from 'typeorm';
 import { DoctorProfile } from './doctor.entity.js';
 
-/** Khoa / chuyên khoa: oncology, nephrology, cardiology... */
 @Entity('specialties')
 @Unique('UQ_specialties_code', ['code'])
 export class Specialty {

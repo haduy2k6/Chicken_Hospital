@@ -15,8 +15,10 @@ import { PatientModule } from './patient/patient.module.js';
 import { RedisModule } from './redis/redis.module.js';
 import { SchedulingModule } from './scheduling/scheduling.module.js';
 import { trustedOrigin } from './common/middleware/trusted-origin.middleware.js';
+import { HealthController } from './common/health.controller.js';
 
 @Module({
+  controllers: [HealthController],
   imports: [
     ConfigModule.forRoot({ isGlobal: true, load: [databaseConfig], validate: validateEnv }),
     TypeOrmModule.forRootAsync({

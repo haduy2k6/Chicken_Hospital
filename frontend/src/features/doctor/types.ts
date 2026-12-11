@@ -5,10 +5,10 @@ export type StatusFilter = "all" | CaseStatus;
 export type Gender = "Male" | "Female" | "Other";
 export type AiStatus = "processing" | "completed" | "failed";
 
-/** Fallback tiếng Việt; component nên dùng genderLabel(gender, t). */
+
 export const GENDER_LABEL: Record<Gender, string> = { Male: "Nam", Female: "Nữ", Other: "Khác" };
 
-/** `t` lấy từ useTranslations("Patient.form.options") ở component gọi. */
+
 type OptionTranslate = (key: string, values?: Record<string, string | number>) => string;
 
 export function genderLabel(gender: Gender, t?: OptionTranslate): string {
@@ -53,7 +53,7 @@ export interface CaseImageDto {
   id: string;
   kind: "endoscopy" | "document" | "other";
   thumbUrl: string | null;
-  url: string; // signed URL ngắn hạn
+  url: string;
   analysis?: {
     status: AiStatus;
     riskScore: number | null;

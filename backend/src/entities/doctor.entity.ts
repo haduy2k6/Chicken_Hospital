@@ -9,10 +9,6 @@ import { MedicalCase } from './medical-case.entity.js';
 import { DoctorReview } from './doctor-review.entity.js';
 import { Appointment } from './appointment.entity.js';
 
-/**
- * Hồ sơ bác sĩ. Quản trị viên xác minh thủ công: is_verified, doctor_specialties, license_number, hospital.
- * CHECK bảo đảm bác sĩ đã xác minh luôn có số giấy phép và nơi công tác.
- */
 @Entity('doctor_profiles')
 @Unique('UQ_doctor_profiles_license', ['licenseNumber'])
 @Check('CK_doctor_profiles_max_appointments', '"max_appointments_per_day" >= 1')
@@ -51,7 +47,6 @@ export class DoctorProfile {
   @Column({ type: 'boolean', name: 'is_verified', default: false })
   isVerified: boolean;
 
-  /** Giới hạn số lịch hẹn mỗi ngày */
   @Column({ type: 'int', name: 'max_appointments_per_day', default: 3 })
   maxAppointmentsPerDay: number;
 

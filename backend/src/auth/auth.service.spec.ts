@@ -19,7 +19,8 @@ function setup() {
     save: vi.fn(async (user: object) => ({ id: 'u1', ...user })),
   };
   const redis = { cacheUserProfile: vi.fn().mockResolvedValue(undefined) };
-  const service = new AuthService(repo as never, redis as never, {} as never, {} as never);
+  const tokens = { refreshToken: vi.fn(), accessToken: vi.fn(), verifyRefresh: vi.fn(), verifyAccessIgnoringExpiry: vi.fn() };
+  const service = new AuthService(repo as never, redis as never, tokens as never);
   return { service, repo, redis };
 }
 

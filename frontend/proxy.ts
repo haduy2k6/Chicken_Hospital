@@ -1,27 +1,38 @@
-import createMiddleware from 'next-intl/middleware';
-import { NextResponse } from 'next/server';
-import type { NextRequest } from 'next/server';
-import { routing } from './src/i18n/routing';
+import createMiddleware from "next-intl/middleware";
+import { NextResponse, type NextRequest } from "next/server";
+import { routing } from "./src/i18n/routing";
 
-const intlMiddleware = createMiddleware(routing);
+const intl = createMiddleware(routing);
+
+const PROTECTED: Array<{ prefix: string; role: "doctor" | "patient" }> = [
+  { prefix: "/doctor", role: "doctor" },
+  { prefix: "/patient", role: "patient" },
+  { prefix: "/appointments", role: "patient" },
+];
+
+function stripLocale(pathname: string) {
+  const seg = pathname.split("/");
+  const maybe = seg[1];
+  if (maybe === "vi" || maybe === "en") return { locale: maybe, rest: `/${seg.slice(2).join("/")}`.replace(/\/$/, "") || "/" };
+  return { locale: routing.defaultLocale, rest: pathname };
+}
 
 export default function proxy(request: NextRequest) {
-  const pathname = request.nextUrl.pathname;
-  const role = request.cookies.get('role')?.value;
-  const locale = pathname.startsWith('/en') ? 'en' : 'vi';
-  const isDoctorRoute = /^\/(vi|en)\/doctor(?:\/|$)/.test(pathname);
-  const isPatientRoute = /^\/(vi|en)\/(?:appointments|patient)(?:\/|$)/.test(pathname);
+  const { pathname } = request.nextUrl;
+  const { locale, rest } = stripLocale(pathname);
+  const role = request.cookies.get("role")?.value;
+  const rule = PROTECTED.find((r) => rest === r.prefix || rest.startsWith(`${r.prefix}/`));
 
-  if (role === 'doctor' && isPatientRoute) {
-    return NextResponse.redirect(new URL(`/${locale}/doctor`, request.url));
-  }
-  if (role === 'patient' && isDoctorRoute) {
-    return NextResponse.redirect(new URL(`/${locale}/appointments`, request.url));
+  if (rule && role !== rule.role) {
+    const target = role === "doctor" ? `/${locale}/doctor` : role === "patient" ? `/${locale}/patient` : `/${locale}`;
+    const url = new URL(target, request.url);
+    if (!role) url.searchParams.set("auth", "required");
+    return NextResponse.redirect(url);
   }
 
-  return intlMiddleware(request);
+  return intl(request);
 }
 
 export const config = {
-  matcher: ['/', '/(vi|en)/:path*'],
+  matcher: ["/((?!api|_next|.*\\..*).*)"],
 };

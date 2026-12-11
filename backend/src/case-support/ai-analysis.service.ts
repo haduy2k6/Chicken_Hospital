@@ -1,4 +1,3 @@
-// src/case-support/ai-analysis.service.ts
 import { randomUUID } from 'node:crypto';
 import { Inject, Injectable, Logger } from '@nestjs/common';
 import { ConfigService } from '@nestjs/config';
@@ -12,19 +11,16 @@ import { StorageService } from './storage.service.js';
 
 export const MALIGNANT_LABEL = 'malignant';
 
-/** Nest QUY ĐỊNH khóa; FastAPI chỉ ghi đúng khóa này vào bucket chung rồi trả lại */
 export const gradcamKeyFor = (caseId: string, analysisId: string) => `cases/${caseId}/gradcam/${analysisId}.png`;
 const GRADCAM_KEY_RE = /^cases\/[0-9a-f-]{36}\/gradcam\/[0-9a-f-]{36}\.png$/;
 
 export interface AnalysisJob {
   analysisId: string;
   caseId: string;
-  /** Ảnh gốc đã nằm trong bucket, FastAPI tự đọc theo khóa */
   imageKey: string;
   mimeType: string;
 }
 
-/** Body FastAPI gọi về POST /internal/ai/result */
 export interface AiResult {
   analysis_id: string;
   status: 'completed' | 'failed';
@@ -50,7 +46,6 @@ interface RedisJobMeta {
 }
 
 const sleep = (ms: number) => new Promise((resolve) => setTimeout(resolve, ms));
-/** Full jitter: các instance không cùng gửi lại một lúc. */
 const backoffMs = (attempt: number) => Math.round(Math.random() * Math.min(60_000, 5_000 * 2 ** (attempt - 1)));
 
 const REDIS_QUEUE_KEY = 'ai:queue:jobs';
@@ -77,14 +72,13 @@ export class AiAnalysisService {
   private readonly circuitMaxMs: number;
   private readonly healthTimeoutMs: number;
   private readonly lockTtlSec: number;
+  private healthCheckPromise: Promise<boolean> | null = null;
   private readonly releaseLockScript: { exec(keys: string[], args: string[]): Promise<number> };
 
-  // Circuit Breaker in-memory state (kèm đồng bộ Redis)
   private cbState: CircuitState = 'CLOSED';
   private cbOpenUntil = 0;
   private cbFailures = 0;
 
-  // Worker lock & in-memory queue fallback
   private isWorkerActive = false;
   private inMemoryQueue: string[] = [];
   private inMemoryJobMeta = new Map<string, RedisJobMeta>();
@@ -103,7 +97,7 @@ export class AiAnalysisService {
     };
     this.baseUrl = config.get<string>('AI_SERVICE_URL')?.replace(/\/$/, '');
     this.apiKey = config.get<string>('AI_SERVICE_KEY');
-    this.submitTimeoutMs = num('AI_SUBMIT_TIMEOUT_MS', 12_000);
+    this.submitTimeoutMs = num('AI_SUBMIT_TIMEOUT_MS', 20_000);
     this.pacingMs = num('AI_DISPATCH_PACING_MS', 8_000);
     this.batchPerRun = Math.floor(num('AI_DISPATCH_BATCH_PER_RUN', 5));
     this.resubmitCooldownMs = num('AI_RESUBMIT_COOLDOWN_MS', 10 * 60 * 1000);
@@ -111,14 +105,13 @@ export class AiAnalysisService {
     this.failAfterMs = num('AI_FAIL_AFTER_MS', 45 * 60 * 1000);
     this.circuitBaseMs = num('AI_CIRCUIT_BASE_OPEN_MS', 60_000);
     this.circuitMaxMs = num('AI_CIRCUIT_MAX_OPEN_MS', 600_000);
-    this.healthTimeoutMs = num('AI_HEALTH_TIMEOUT_MS', 10_000);
+    this.healthTimeoutMs = num('AI_HEALTH_TIMEOUT_MS', 80_000);
     this.lockTtlSec = Math.max(1, Math.ceil(num('AI_DISPATCH_LOCK_TTL_SEC', 300)));
     this.releaseLockScript = this.redis.createScript<number>(
       "if redis.call('get', KEYS[1]) == ARGV[1] then return redis.call('del', KEYS[1]) else return 0 end",
     );
   }
 
-  // ------------------------------------------------------------ Redis helpers với graceful fallback
 
   private async redisPush(key: string, value: string): Promise<void> {
     try {
@@ -136,7 +129,6 @@ export class AiAnalysisService {
       return null;
     }
   }
-  /** Redis lỗi thì không dispatch: cron sẽ thử lại, tránh N instance cùng gửi job. */
   private async acquireLock(key: string): Promise<string | null> {
     try {
       const token = randomUUID();
@@ -151,7 +143,6 @@ export class AiAnalysisService {
     try {
       await this.releaseLockScript.exec([key], [token]);
     } catch {
-      /* Khóa tự hết hạn qua TTL */
     }
   }
 
@@ -160,7 +151,6 @@ export class AiAnalysisService {
       const raw = await this.redis.get<string>(`${REDIS_JOB_PREFIX}${analysisId}`);
       if (raw) return typeof raw === 'string' ? JSON.parse(raw) : (raw as RedisJobMeta);
     } catch {
-      /* Fallback to memory */
     }
     return this.inMemoryJobMeta.get(analysisId) ?? null;
   }
@@ -170,7 +160,6 @@ export class AiAnalysisService {
     try {
       await this.redis.set(`${REDIS_JOB_PREFIX}${analysisId}`, JSON.stringify(meta), { ex: 86400 });
     } catch {
-      /* Bỏ qua lỗi Redis */
     }
   }
 
@@ -179,10 +168,8 @@ export class AiAnalysisService {
     try {
       await this.redis.del(`${REDIS_JOB_PREFIX}${analysisId}`);
     } catch {
-      /* Bỏ qua lỗi Redis */
     }
   }
-  // ------------------------------------------------------------ Circuit Breaker
 
   private async isCircuitOpen(): Promise<boolean> {
     try {
@@ -195,7 +182,6 @@ export class AiAnalysisService {
       if (remoteUntil) this.cbOpenUntil = Number(remoteUntil);
       if (remoteFailures !== null) this.cbFailures = Number(remoteFailures) || 0;
     } catch {
-      /* Dùng state trong bộ nhớ */
     }
 
     if (this.cbState === 'OPEN') {
@@ -246,31 +232,37 @@ export class AiAnalysisService {
       p.set(REDIS_CB_FAILURES_KEY, String(failures), { ex: ttlSeconds });
       await p.exec();
     } catch {
-      /* Bỏ qua lỗi Redis */
     }
   }
 
-  private async checkHealth(): Promise<boolean> {
+  async checkHealth(): Promise<boolean> {
     if (!this.baseUrl) return false;
-    try {
-      this.logger.log(`Thăm dò GET ${this.baseUrl}/health`);
-      const res = await fetch(`${this.baseUrl}/health`, {
-        method: 'GET',
-        signal: AbortSignal.timeout(this.healthTimeoutMs),
-      });
-      if (res.status === 200) {
-        this.logger.log('AI Service /health OK.');
-        return true;
+    if (this.healthCheckPromise) return this.healthCheckPromise;
+
+    this.healthCheckPromise = (async () => {
+      try {
+        this.logger.log(`Thăm dò GET ${this.baseUrl}/health (timeout ${this.healthTimeoutMs}ms)`);
+        const res = await fetch(`${this.baseUrl}/health`, {
+          method: 'GET',
+          signal: AbortSignal.timeout(this.healthTimeoutMs),
+        });
+        if (res.status === 200) {
+          this.logger.log('AI Service /health OK.');
+          return true;
+        }
+        this.logger.warn(`AI Service /health trả về HTTP ${res.status}`);
+        return false;
+      } catch (err) {
+        this.logger.warn(`AI Service /health không phản hồi: ${(err as Error).message}`);
+        return false;
+      } finally {
+        this.healthCheckPromise = null;
       }
-      this.logger.warn(`AI Service /health trả về HTTP ${res.status}`);
-      return false;
-    } catch (err) {
-      this.logger.warn(`AI Service /health không phản hồi: ${(err as Error).message}`);
-      return false;
-    }
+    })();
+
+    return this.healthCheckPromise;
   }
 
-  // ------------------------------------------------------------ Hàng đợi tuần tự (Concurrency = 1)
 
   submit(jobs: AnalysisJob[]): void {
     if (!jobs.length) return;
@@ -299,7 +291,7 @@ export class AiAnalysisService {
     if (this.isWorkerActive) return;
 
     const token = await this.acquireLock(REDIS_LOCK_KEY);
-    if (!token) return; // Worker khác đang giữ lease
+    if (!token) return;
 
     this.isWorkerActive = true;
     try {
@@ -324,7 +316,6 @@ export class AiAnalysisService {
           break;
         }
 
-        // Mọi lần gửi đều có nhịp nghỉ; job lỗi vẫn nằm trong meta với nextAttemptAt.
         await sleep(this.pacingMs);
       }
     } catch (err) {
@@ -344,7 +335,6 @@ export class AiAnalysisService {
     };
   }
 
-  /** Chỉ gửi lại khi hết cooldown, hết backoff và chưa vượt số lần thử. */
   private canDispatch(meta: RedisJobMeta, now: number): boolean {
     if (meta.subStatus === 'pending') return true;
     if (meta.retryCount >= this.maxRetry) return false;
@@ -366,7 +356,6 @@ export class AiAnalysisService {
       }
     }
 
-    // Redis queue rỗng: đối soát các job PROCESSING còn tồn trong DB.
     const stuck = await this.repo.find({
       where: { status: AnalysisStatus.PROCESSING },
       relations: { image: true },
@@ -409,7 +398,6 @@ export class AiAnalysisService {
       return { type: 'fatal' };
     }
 
-    // Kiểm tra lại trạng thái DB
     const current = await this.repo.findOne({ where: { id: job.analysisId } });
     if (!current || current.status !== AnalysisStatus.PROCESSING) {
       return { type: 'skipped' };
@@ -454,11 +442,10 @@ export class AiAnalysisService {
 
       this.logger.log(`AI phản hồi job ${job.analysisId}: HTTP ${res.status}`);
 
-      // 202 Accepted (hoặc Duplicate analysis accepted) -> Tiếp nhận hợp lệ
       if (res.status === 202) {
         meta.subStatus = 'dispatched';
         meta.dispatchedAt = Date.now();
-        meta.retryCount += 1;
+        meta.retryCount = 0;
         meta.nextAttemptAt = null;
         await this.saveJobMeta(job.analysisId, meta);
         return { type: 'accepted' };
@@ -468,7 +455,6 @@ export class AiAnalysisService {
         return retryable(`Dịch vụ AI trả về HTTP ${res.status}`);
       }
 
-      // 4xx vĩnh viễn (sai auth, bad request) -> đánh dấu FAILED
       if (res.status >= 400 && res.status < 500) {
         await this.markFailed(job.analysisId, `Dịch vụ AI từ chối job (HTTP ${res.status})`);
         return { type: 'fatal' };
@@ -482,12 +468,10 @@ export class AiAnalysisService {
     }
   }
 
-  // ------------------------------------------------------------ Nhận kết quả từ AI (callback)
 
   async handleResult(dto: AiResult): Promise<void> {
     const analysis = await this.repo.findOne({ where: { id: dto.analysis_id } });
 
-    // Ca đã bị xóa trong lúc AI chạy: dọn Grad-CAM mồ côi
     if (!analysis) {
       if (dto.gradcam_key && GRADCAM_KEY_RE.test(dto.gradcam_key)) await this.storage.removeMany([dto.gradcam_key]);
       await this.deleteJobMeta(dto.analysis_id);
@@ -495,7 +479,7 @@ export class AiAnalysisService {
     }
     if (analysis.status === AnalysisStatus.COMPLETED) {
       await this.deleteJobMeta(dto.analysis_id);
-      return; // callback lặp: idempotent
+      return;
     }
 
     if (dto.status === 'failed') {
@@ -512,7 +496,6 @@ export class AiAnalysisService {
     }
     const riskScore = Math.min(100, Math.max(0, raw));
 
-    // Chỉ nhận đúng khóa Nest đã quy định
     const expected = gradcamKeyFor(analysis.caseId, analysis.id);
     const gradcamKey = dto.gradcam_key === expected ? expected : null;
     if (dto.gradcam_key && !gradcamKey) this.logger.warn(`Bỏ qua gradcam_key lạ cho analysis ${analysis.id}`);
@@ -560,9 +543,8 @@ export class AiAnalysisService {
     }
   }
 
-  // ------------------------------------------------------------ Đối soát định kỳ (Reconcile)
 
-  @Cron('*/20 * * * * *') // Mỗi 20s kiểm tra dọn job kẹt và kích hoạt hàng đợi
+  @Cron('*/20 * * * * *')
   async reconcile(): Promise<void> {
     if (this.reconciling) return;
     this.reconciling = true;
@@ -570,7 +552,6 @@ export class AiAnalysisService {
       const now = Date.now();
       const failBefore = new Date(now - this.failAfterMs);
 
-      // Quá hạn vẫn đánh dấu FAILED; callback muộn có thể hồi sinh nhờ update có điều kiện.
       await this.repo.update(
         {
           status: AnalysisStatus.PROCESSING,
@@ -579,10 +560,11 @@ export class AiAnalysisService {
         { status: AnalysisStatus.FAILED, errorMessage: `Quá thời gian xử lý (${Math.round(this.failAfterMs / 60_000)} phút)` },
       );
 
-      // 2. Nếu Circuit Breaker đang OPEN thì không kích hoạt gửi thêm
+      const pendingCount = await this.repo.count({ where: { status: AnalysisStatus.PROCESSING } });
+      if (pendingCount === 0) return;
+
       if (await this.isCircuitOpen()) return;
 
-      // 3. Kích hoạt worker kiểm tra hàng đợi tuần tự
       void this.triggerWorker();
     } catch (err) {
       this.logger.warn(`Đối soát AI gặp lỗi: ${(err as Error).message}`);
@@ -591,7 +573,6 @@ export class AiAnalysisService {
     }
   }
 
-  /** Điểm AI của ca = MAX điểm các ảnh đã phân tích xong (cột medical_cases.ai_risk_score) */
   private async refreshCaseScore(caseId: string): Promise<void> {
     await this.dataSource.query(
       `UPDATE "medical_cases"

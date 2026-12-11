@@ -19,7 +19,6 @@ export class GoogleCallbackFilter implements ExceptionFilter {
     clearAuthCookies(res);
     res.clearCookie(STATE_COOKIE, clearOptions(stateCookieOptions()));
 
-    // Về đúng ngôn ngữ user đang dùng; mã ngắn cho frontend phân biệt lỗi, không đưa message gốc lên URL
     const locale = req.oauthLocale ?? DEFAULT_LOCALE;
     res.redirect(`${frontUrl(locale)}?auth=error&reason=${encodeURIComponent(this.reasonOf(exception))}`);
   }
@@ -27,19 +26,20 @@ export class GoogleCallbackFilter implements ExceptionFilter {
   private reasonOf(exception: unknown): string {
     if (exception instanceof HttpException) {
       const body = exception.getResponse();
-      if (typeof body === 'object' && body !== null && 'code' in body) return String(body.code); // vd 'invalid_state'
-      return 'unauthorized'; // user bấm Hủy, hoặc validate trả null
+      if (typeof body === 'object' && body !== null && 'code' in body) return String(body.code);
+      return 'unauthorized';
     }
-    return 'server_error'; // TokenError, InternalOAuthError, lỗi DB...
+    return 'server_error';
   }
 
   private log(exception: unknown) {
     if (exception instanceof HttpException) {
-      this.logger.warn(`${exception.getStatus()} ${exception.message}`);
+      // Do not log request/query data to avoid leaking OAuth params/tokens.
+      this.logger.warn(`Google OAuth callback failed: status=${exception.getStatus()}`);
     } else if (exception instanceof Error) {
-      this.logger.error(exception.message, exception.stack);
+      this.logger.error(`Google OAuth callback failed: ${exception.name}`);
     } else {
-      this.logger.error(String(exception));
+      this.logger.error('Google OAuth callback failed: unknown error');
     }
   }
 }
