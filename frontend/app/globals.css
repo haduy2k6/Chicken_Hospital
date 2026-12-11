@@ -9,6 +9,7 @@
 @theme inline {
   --font-sans: var(--font-be-vietnam), ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
 }
+@theme { --color-brand: #003a78; }
 
 @layer base {
   html,
