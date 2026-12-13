@@ -1,0 +1,64 @@
+{
+  "title": "Case File & Clinical Review",
+  "newerVersion": "This case was just updated elsewhere. The information below may be out of date.",
+  "acceptNewVersion": "Understood, use the latest version",
+  "closeCase": "Close case file",
+  "patientLabel": "Patient:",
+  "aiSummary": "Overall AI analysis:",
+  "retry": "Reload case",
+  "loading": "Loading case details...",
+  "symptoms": {
+    "title": "Patient symptoms and statements",
+    "noNote": "No additional notes from the patient."
+  },
+  "images": {
+    "title": "Endoscopy images & documents ({count})",
+    "openDocument": "Open document",
+    "analysisFailed": "AI error",
+    "processing": "Analysing",
+    "empty": "No images or documents attached to this case",
+    "modelScore": "Model {score}%",
+    "zoom": "Enlarge image {index}",
+    "alt": "Case image {index}"
+  },
+  "processedNotice": "This case has already been processed. You can review it but cannot submit another conclusion.",
+  "escalatedNotice": "This case has been referred. You can submit a new conclusion if you are the receiving doctor or department.",
+  "notes": {
+    "label": "Clinical notes and conclusion",
+    "placeholder": "Enter the clinical diagnosis, requested tests, or instructions for the patient..."
+  },
+  "action": {
+    "title": "Action",
+    "review": "Approve and schedule follow-up",
+    "escalate": "Refer"
+  },
+  "followUp": {
+    "label": "Schedule an in-person or follow-up visit (optional)",
+    "hourLabel": "Time slot (Vietnam time)",
+    "hint": "Choose 08:00, 09:00, 10:00, 14:00, 15:00 or 16:00 Vietnam time within the next 90 days. The appointment will appear in the patient records."
+  },
+  "referral": {
+    "label": "Refer to doctor or department",
+    "placeholder": "Select a recipient...",
+    "unavailable": "Recipient list unavailable; referral is not possible right now."
+  },
+  "submit": {
+    "escalate": "Send referral",
+    "review": "Save conclusion"
+  },
+  "preview": {
+    "score": "Model score (not disease probability): {score}%",
+    "analysisFailed": "AI failed to analyse this image",
+    "processing": "AI is analysing this image",
+    "gradcam": "View AI focus area (Grad-CAM)",
+    "original": "View original image",
+    "label": "Enlarged image view",
+    "close": "Close",
+    "gradcamAlt": "Grad-CAM heat map",
+    "imageAlt": "Enlarged endoscopy image"
+  },
+  "errors": {
+    "invalidDate": "Invalid appointment date. Choose one of the working slots in Vietnam time.",
+    "referralRequired": "Select a receiving doctor or department when referring"
+  }
+}

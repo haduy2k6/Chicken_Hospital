@@ -1,0 +1,26 @@
+{
+  "errors": {
+    "generic": "Something went wrong",
+    "conflict": {
+      "SLOT_TAKEN": "This time slot is already booked, or the doctor already has 3 cases that day. Please choose another time.",
+      "VERSION_CONFLICT": "This case was just updated elsewhere. Please review the latest content and submit again.",
+      "QUOTA_BLOCKED": "You have used all 4 submissions. Delete an old case on the Appointments page to submit a new one.",
+      "CONFIRM_NAME_REQUIRED": "This case was referred or has an appointment. Type your full name exactly to confirm deletion."
+    }
+  },
+  "ai": {
+    "malignant": "The model flagged signals requiring review by a doctor",
+    "benign": "No signal detected by the model; disease cannot be ruled out",
+    "unknown": "Model output available"
+  },
+  "code": "Case code",
+  "retry": "Retry",
+  "male": "Male",
+  "female": "Female",
+  "other": "Other",
+  "status": {
+    "pending": "Pending",
+    "reviewed": "Reviewed",
+    "escalated": "Escalated"
+  }
+}

@@ -1,0 +1,14 @@
+{
+  "home": "Home",
+  "segments": {
+    "patient": "Patient",
+    "doctor": "Doctor",
+    "doctors": "Our doctors",
+    "appointments": "Appointments",
+    "about": "About us",
+    "specialties": "Specialities",
+    "oncology": "Oncology",
+    "nephrology": "Nephrology & Urology",
+    "cardiology": "Cardiology"
+  }
+}

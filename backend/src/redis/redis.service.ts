@@ -26,7 +26,6 @@ return 0`;
 export class RedisUser {
   private readonly log = new Logger(RedisUser.name);
   private readonly activeUntil = new Map<string, number>();
-  private readonly lockTokens = new Map<string, string>();
 
   constructor(@Inject(UPSTASH_REDIS) private readonly cacheUser: Redis) {}
 
@@ -34,95 +33,96 @@ export class RedisUser {
 
   private equalHex(a: unknown, b: string): boolean {
     if (typeof a !== 'string') return false;
-    const x = Buffer.from(a);
-    const y = Buffer.from(b);
-    return x.length === y.length && timingSafeEqual(x, y);
+    const left = Buffer.from(a);
+    const right = Buffer.from(b);
+    return left.length === right.length && timingSafeEqual(left, right);
   }
 
-  private currentKey = (u: string, s: string) => `refresh:${u}:${s}`;
-  private prevKey = (u: string, s: string) => `refresh:prev:${u}:${s}`;
-  private lockKey = (u: string, s: string) => `refresh:lock:${u}:${s}`;
-  private setKey = (u: string) => `sessions:${u}`;
-  private profileKey = (u: string) => `user:profile:${u}`;
+  private currentKey = (userId: string, sid: string) => `refresh:${userId}:${sid}`;
+  private prevKey = (userId: string, sid: string) => `refresh-prev:${userId}:${sid}`;
+  private lockKey = (userId: string, sid: string) => `refresh-lock:${userId}:${sid}`;
+  private setKey = (userId: string) => `sessions:${userId}`;
+  private profileKey = (userId: string) => `user:profile:${userId}`;
 
-  async remember<T>(key: string, ttlSeconds: number, load: () => Promise<T>): Promise<T> {
-    try {
-      const hit = await this.cacheUser.get<T>(key);
-      if (hit != null) return hit;
-    } catch (err) {
-      this.log.warn(`Redis get ${key} lỗi: ${(err as Error).message}`);
+  async remember<T>(key: string, ttlSeconds: number, loader: () => Promise<T>): Promise<T> {
+    const cached = await this.cacheUser.get<unknown>(key);
+    if (cached !== null && cached !== undefined) {
+      return (typeof cached === 'string' ? JSON.parse(cached) : cached) as T;
     }
-    const value = await load();
-    void this.cacheUser.set(key, value, { ex: ttlSeconds }).catch((err) => this.log.warn(`Redis set ${key} lỗi: ${(err as Error).message}`));
+    const value = await loader();
+    // best-effort cache set; don't fail request on cache write issue
+    try {
+      await this.cacheUser.set(key, value, { ex: ttlSeconds });
+    } catch (err) {
+      this.log.warn(`Không ghi được cache ${key}: ${(err as Error).message}`);
+    }
     return value;
   }
 
-  async invalidate(...keys: string[]): Promise<void> {
-    if (!keys.length) return;
-    try {
-      await this.cacheUser.del(...keys);
-    } catch (err) {
-      this.log.error(`Redis invalidate lỗi: ${(err as Error).message}`);
-    }
+  async invalidate(key: string): Promise<void> {
+    await this.cacheUser.del(key);
   }
 
-  async saveRefresh(refreshToken: string, userId: string, sid: string, ttlSeconds: number): Promise<void> {
+  async storeRefreshToken(userId: string, sid: string, token: string, ttlSeconds: number): Promise<void> {
+    await this.cacheUser
+      .pipeline()
+      .set(this.currentKey(userId, sid), this.hashToken(token), { ex: ttlSeconds })
+      .sadd(this.setKey(userId), sid)
+      .expire(this.setKey(userId), ttlSeconds)
+      .exec();
+  }
+
+  async rotateRefreshToken(userId: string, sid: string, token: string, ttlSeconds: number): Promise<void> {
     await this.cacheUser.eval(
       ROTATE_LUA,
       [this.currentKey(userId, sid), this.prevKey(userId, sid), this.setKey(userId)],
-      [this.hashToken(refreshToken), GRACE_SECONDS, ttlSeconds, sid],
+      [this.hashToken(token), GRACE_SECONDS, ttlSeconds, sid],
     );
   }
 
-  async checkRefresh(refreshToken: string, userId: string, sid: string): Promise<RefreshCheck> {
-    const hash = this.hashToken(refreshToken);
-    const [cur, prev] = await this.cacheUser.mget<string[]>(this.currentKey(userId, sid), this.prevKey(userId, sid));
-    if (this.equalHex(cur, hash)) return 'current';
-    if (this.equalHex(prev, hash)) return 'previous';
-    return 'invalid';
+  async getRefreshTokenState(userId: string, sid: string, token: string): Promise<RefreshCheck> {
+    const hash = this.hashToken(token);
+    const [current, prev] = await Promise.all([
+      this.cacheUser.get<string>(this.currentKey(userId, sid)),
+      this.cacheUser.get<string>(this.prevKey(userId, sid)),
+    ]);
+    if (this.equalHex(current, hash)) return 'current';
+    return this.equalHex(prev, hash) ? 'previous' : 'invalid';
   }
 
-  /**
-   * Fail-closed: nếu không kiểm tra được Redis thì coi như phiên không hợp lệ.
-   * Đánh đổi availability lấy bảo mật (tránh giữ session khi không xác minh được revoke state).
-   */
-  async isSessionActive(userId: string, sid?: string): Promise<boolean> {
-    if (!sid) return false;
+  async isSessionActive(userId: string, sid: string): Promise<boolean> {
     const key = this.currentKey(userId, sid);
-    if ((this.activeUntil.get(key) ?? 0) > Date.now()) return true;
-    try {
-      const ok = (await this.cacheUser.exists(key)) === 1;
-      if (ok) {
-        if (this.activeUntil.size >= ACTIVE_CACHE_MAX) this.activeUntil.clear();
-        this.activeUntil.set(key, Date.now() + ACTIVE_CACHE_MS);
-      } else {
-        this.activeUntil.delete(key);
-      }
-      return ok;
-    } catch (err) {
-      this.log.warn(`Redis không kiểm tra được phiên (fail-closed): ${(err as Error).message}`);
-      return false;
-    }
-  }
+    const now = Date.now();
+    const cachedUntil = this.activeUntil.get(key);
+    if (cachedUntil && cachedUntil > now) return true;
+    if (cachedUntil) this.activeUntil.delete(key);
 
-  async acquireRefreshLock(userId: string, sid: string): Promise<boolean> {
-    const key = this.lockKey(userId, sid);
-    const token = randomUUID();
-    const res = await this.cacheUser.set(key, token, { nx: true, ex: LOCK_SECONDS });
-    if (res !== 'OK') return false;
-    this.lockTokens.set(key, token);
+    const current = await this.cacheUser.get<string>(key);
+    if (current === null || current === undefined) return false;
+
+    if (this.activeUntil.size >= ACTIVE_CACHE_MAX) {
+      for (const [k, until] of this.activeUntil) {
+        if (until <= now) this.activeUntil.delete(k);
+        if (this.activeUntil.size < ACTIVE_CACHE_MAX) break;
+      }
+      const oldest = this.activeUntil.keys().next().value;
+      if (oldest && this.activeUntil.size >= ACTIVE_CACHE_MAX) this.activeUntil.delete(oldest);
+    }
+    this.activeUntil.set(key, now + ACTIVE_CACHE_MS);
     return true;
   }
 
-  async releaseRefreshLock(userId: string, sid: string): Promise<void> {
-    const key = this.lockKey(userId, sid);
-    const token = this.lockTokens.get(key);
-    if (!token) return;
-    this.lockTokens.delete(key);
+  async acquireRefreshLock(userId: string, sid: string): Promise<string | null> {
+    const token = randomUUID();
+    const res = await this.cacheUser.set(this.lockKey(userId, sid), token, { nx: true, ex: LOCK_SECONDS });
+    return res === 'OK' ? token : null;
+  }
+
+  async releaseRefreshLock(userId: string, sid: string, token: string): Promise<void> {
     try {
-      await this.cacheUser.eval(UNLOCK_LUA, [key], [token]);
+      await this.cacheUser.eval(UNLOCK_LUA, [this.lockKey(userId, sid)], [token]);
     } catch (err) {
-      this.log.warn(`Không nhả được lock ${key}: ${(err as Error).message}`);
+      this.log.warn(`Không nhả được lock refresh ${userId}:${sid}: ${(err as Error).message}`);
     }
   }
 
@@ -138,13 +138,9 @@ export class RedisUser {
 
   async revokeAllSessions(userId: string): Promise<void> {
     const sids = (await this.cacheUser.smembers(this.setKey(userId))) as string[];
-    const keys = [
-      ...sids.flatMap((s) => [this.currentKey(userId, s), this.prevKey(userId, s)]),
-      this.setKey(userId),
-      this.profileKey(userId),
-    ];
+    const keys = [this.profileKey(userId), this.setKey(userId), ...sids.flatMap((s) => [this.currentKey(userId, s), this.prevKey(userId, s)])];
     for (const s of sids) this.activeUntil.delete(this.currentKey(userId, s));
-    await this.cacheUser.del(...keys);
+    if (keys.length) await this.cacheUser.del(...keys);
   }
 
   async cacheUserProfile(userId: string, profile: unknown, ttlSeconds = 300): Promise<void> {

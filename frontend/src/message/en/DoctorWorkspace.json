@@ -1,0 +1,20 @@
+{
+  "badge": "Specialist area",
+  "title": "Case Queue",
+  "doctorLabel": "Doctor:",
+  "fallbackDoctor": "Specialist",
+  "pendingCount": "{count} cases awaiting review",
+  "noPending": "No cases awaiting review",
+  "loading": "Loading...",
+  "refresh": "Refresh list",
+  "closeToast": "Dismiss notification",
+  "toast": {
+    "escalated": "Case #{caseId} was referred. It is no longer in your list.",
+    "reviewed": "Review saved for case #{caseId}."
+  },
+  "errors": {
+    "submit": "Could not submit the review. Please try again.",
+    "queueLoad": "Could not load the case list.",
+    "detailLoad": "Could not load the case details."
+  }
+}

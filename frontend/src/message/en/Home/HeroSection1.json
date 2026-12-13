@@ -1,0 +1,42 @@
+{
+  "headline": "All the work around screening, handled.",
+  "subheadline": "From AI-powered nasopharyngeal endoscopy screening to automated renal risk evaluation and specialist triage, safeguard your health with precision and peace of mind.",
+  "signUpGoogle": "Sign up with Google",
+  "signUpMicrosoft": "Sign up with Microsoft",
+  "subLink": "Sign up with email • Free initial screening",
+  "features": {
+    "speed": {
+      "badge": "Diagnostic Speed",
+      "title": "Sub-3-second AI Diagnostic Analysis",
+      "desc": "High-sensitivity computer vision models automatically analyze endoscopy frames for mucosal lesions and immediate risk indicators.",
+      "learnMore": "Explore technology →",
+      "mockName": "AI Screening Engine",
+      "mockRole": "Automated vision analysis"
+    },
+    "assistant": {
+      "badge": "Callie Beta",
+      "title": "Introducing your 24/7 AI health screening assistant",
+      "desc": "Add Callie to your healthcare routine to evaluate clinical symptoms and biochemical panels without switching tools or sacrificing control.",
+      "learnMore": "Learn more →",
+      "mockName": "Dominic Mills",
+      "mockRole": "To: Callie, TM Triaging"
+    },
+    "records": {
+      "badge": "Digital Records",
+      "title": "Automated eGFR Tracking & Record Triaging",
+      "desc": "Unified longitudinal tracking for renal filtration trends and clinical history with multi-department synchronization.",
+      "learnMore": "View sample records →",
+      "mockName": "Electronic Health Record",
+      "mockRole": "Multi-specialty sync"
+    },
+    "security": {
+      "badge": "HIPAA Aligned",
+      "title": "Multi-tier Privacy & Strict Data Anonymization",
+      "desc": "Your medical imagery and demographic records are secured with end-to-end 2-way encryption following global healthcare compliance.",
+      "learnMore": "Learn about security →",
+      "mockName": "Security Architecture",
+      "mockRole": "AES-256 & Anonymized"
+    }
+  },
+  "videoNotSupported": "Your browser does not support the video tag."
+}

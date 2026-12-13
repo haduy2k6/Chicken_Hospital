@@ -1,0 +1,37 @@
+{
+  "brand": {
+    "logoAlt": "Logo Chicken Guy Group",
+    "badge": "Health AI Suite",
+    "mission": "Hệ thống y tế số tiên phong ứng dụng trí tuệ nhân tạo (AI) hỗ trợ sàng lọc, phát hiện sớm ung thư vòm họng và bệnh lý thận mạn tính vì sức khỏe cộng đồng.",
+    "security": "Mã hóa bảo mật 2 chiều",
+    "withDoctors": "Đồng hành cùng Bác sĩ"
+  },
+  "patient": {
+    "title": "Bệnh Nhân",
+    "sendImage": "Gửi ảnh soi vòm họng",
+    "warningSigns": "Dấu hiệu cảnh báo sớm",
+    "photoGuide": "Hướng dẫn chụp ảnh chuẩn",
+    "anonymity": "Cam kết ẩn danh dữ liệu",
+    "schedule": "Lịch khám & Bệnh án"
+  },
+  "doctor": {
+    "title": "Bác Sĩ",
+    "caseIntake": "Cổng tiếp nhận ca bệnh",
+    "aiCompare": "Đối chiếu phân tích AI",
+    "tnm": "Phân loại TNM (AJCC-8)",
+    "consult": "Hội chẩn liên viện",
+    "team": "Đội ngũ bác sĩ",
+    "shifts": "Lịch trực & ca bệnh",
+    "nephrology": "Hội chẩn thận học",
+    "cardiology": "Hội chẩn tim mạch"
+  },
+  "support": {
+    "title": "Hỗ Trợ Khẩn",
+    "hotlineLabel": "Tổng Đài Tư Vấn Miễn Phí",
+    "hours": "Hoạt động: 07:00 - 21:00 hàng ngày",
+    "location": "Hà Nội & TP. Hồ Chí Minh"
+  },
+  "copyright": "© {year} Chicken Guy Health AI. All rights reserved.",
+  "disclaimerLabel": "Miễn trừ trách nhiệm y tế:",
+  "disclaimerText": "Nền tảng công nghệ do nhóm Chicken Guy phát triển nhằm mục đích hỗ trợ nâng cao nhận thức và hỗ trợ phân loại sơ bộ. Mọi chẩn đoán xác định và phác đồ can thiệp bắt buộc phải được bác sĩ chuyên khoa Tai Mũi Họng / Ung Bướu / Thận kết luận trực tiếp."
+}

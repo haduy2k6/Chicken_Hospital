@@ -1,7 +1,7 @@
 import { notFound } from "next/navigation";
-import { routing } from "@/src/i18n/routing";
 import { hasLocale, NextIntlClientProvider } from "next-intl";
-import { getMessages } from "next-intl/server";
+import { getMessages, setRequestLocale } from "next-intl/server";
+import { routing } from "@/src/i18n/routing";
 import Menu from "@/src/widgets/Menu";
 import Footer from "@/src/widgets/Footer";
 import QueryProvider from "@/src/shared/query/queryProvider";
@@ -20,11 +20,9 @@ export default async function LocaleLayout({
   params: Promise<{ locale: string }>;
 }) {
   const { locale } = await params;
+  if (!hasLocale(routing.locales, locale)) notFound();
 
-  if (!hasLocale(routing.locales, locale)) {
-    notFound();
-  }
-
+  setRequestLocale(locale);
   const messages = await getMessages();
 
   return (

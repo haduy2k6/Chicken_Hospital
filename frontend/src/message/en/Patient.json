@@ -1,0 +1,85 @@
+{
+  "steps": {
+    "upload": "Images",
+    "info": "Information"
+  },
+  "dropzone": {
+    "ariaLabel": "Upload images",
+    "title": "Drag & drop images here",
+    "titleDragging": "Drop images to upload",
+    "hint": "or click to browse from device",
+    "limit": "Images only, maximum {max}MB per file",
+    "notImage": "{name}: not a valid image",
+    "tooLarge": "{name}: exceeds {max}MB limit",
+    "selected": "Selected {count} images",
+    "clearAll": "Clear All",
+    "remove": "Remove {name}",
+    "disabled": "Temporarily locked - awaiting the previous diagnosis result"
+  },
+  "actions": {
+    "next": "Next",
+    "back": "Back",
+    "submit": "Submit",
+    "submitting": "Submitting...",
+    "waitingResult": "Waiting for the previous diagnosis result...",
+    "error": "Submission failed. Please check your connection and retry."
+  },
+  "form": {
+    "agePlaceholder": "e.g. 45",
+    "quickSelect": {
+      "setAllNo": "All Normal / No Symptoms",
+      "setAllNoDesc": "Fast-fill: Mark all risk factors & symptoms as No"
+    },
+    "sections": {
+      "general": "General Demographics",
+      "risk": "Lifestyle & Risk Factors",
+      "symptoms": "Current Symptoms"
+    },
+    "options": {
+      "yes": "Yes",
+      "no": "No",
+      "male": "Male",
+      "female": "Female",
+      "low": "Low",
+      "moderate": "Moderate",
+      "high": "High",
+      "other": "Other"
+    },
+    "fields": {
+      "age": "Age",
+      "gender": "Gender",
+      "tobacco": "Tobacco Use",
+      "alcohol": "Alcohol Consumption",
+      "betelQuid": "Betel Quid Use",
+      "hpv": "HPV Infection",
+      "sunExposure": "Chronic Sun Exposure",
+      "oralHygiene": "Poor Oral Hygiene",
+      "familyHistory": "Family History of Cancer",
+      "immune": "Compromised Immune System",
+      "diet": "Diet (Fruits & Vegetables Intake)",
+      "lesions": "Oral Lesions",
+      "bleeding": "Unexplained Bleeding",
+      "swallowing": "Difficulty Swallowing",
+      "patches": "White or Red Patches in Mouth"
+    }
+  },
+  "quotaUsed": "Used {used}/{max} case submissions.",
+  "messages": {
+    "onlyOneImage": "Only one image can be processed; the first image you selected was kept.",
+    "saveFailed": "Could not save the temporary image on this device (storage may be full). You can still submit it in this session, but the image will be lost if you reload the page.",
+    "loginRequired": "Please sign in with Google to continue.",
+    "doctorCannotSubmit": "Doctor accounts cannot submit a case like a patient. Open the Doctor Workspace to review cases instead."
+  },
+  "quota": {
+    "blocked": "You have used all 4 submissions. Delete an old case on the Appointments page to submit a new one."
+  },
+  "pending": {
+    "error": "You have a diagnosis still being processed. Please wait for the result before submitting another case.",
+    "title": "Your oncology diagnosis is being analysed by the system.",
+    "body": "We are processing and evaluating your diagnostic images. Please wait for the result on the Appointments page before submitting a new case.",
+    "link": "View progress in Appointments"
+  },
+  "submission": {
+    "success": "Case and images submitted successfully!"
+  }
+}

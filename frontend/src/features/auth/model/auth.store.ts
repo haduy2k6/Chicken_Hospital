@@ -25,7 +25,7 @@ export function syncAuthStore(session: Session | null | undefined, ready: boolea
     ? {
         userId: session.userId,
         role: session.role,
-        name: session.name || (session.email ? session.email.split("@")[0] : session.role === "doctor" ? "Bác sĩ" : "Bệnh nhân"),
+        name: session.name?.trim() || (session.email ? session.email.split("@")[0] : ""),
         email: session.email,
         avatar: session.avatar,
       }

@@ -1,0 +1,21 @@
+{
+  "title": "Tại sao nên chọn bệnh viện ChickenGuy?",
+  "items": {
+    "ai_screening": {
+      "title": "AI hỗ trợ đánh giá nguy cơ",
+      "description": "Ứng dụng AI giúp bạn tham khảo nguy cơ mắc bệnh và tình trạng sức khỏe hiện tại ngay tại nhà. Từ kết quả tham khảo, bạn có thể chủ động đặt lịch khám với bác sĩ khi cần. Kết quả chỉ mang tính tham khảo và không thay thế chẩn đoán của bác sĩ."
+    },
+    "facilities": {
+      "title": "Trang thiết bị hiện đại",
+      "description": "Hệ thống trang thiết bị và vật tư y tế thuộc nhóm hàng đầu khu vực, cùng cơ sở vật chất khám chữa bệnh và dịch vụ phục vụ đạt chuẩn quốc tế, mang đến trải nghiệm chăm sóc an toàn và thoải mái."
+    },
+    "doctors": {
+      "title": "Đội ngũ bác sĩ hàng đầu",
+      "description": "Các bác sĩ giàu kinh nghiệm trong nước và khu vực luôn sẵn sàng hỗ trợ, chẩn đoán và thăm khám 24/7, đồng hành cùng bạn ở mọi thời điểm cần thiết."
+    },
+    "ai_robot": {
+      "title": "Robot AI chăm sóc bệnh nhân",
+      "description": "Hệ thống robot AI hỗ trợ chăm sóc và theo dõi tình trạng bệnh nhân từng giây, kịp thời phát hiện các dấu hiệu bất thường để đội ngũ y tế xử trí sớm."
+    }
+  }
+}

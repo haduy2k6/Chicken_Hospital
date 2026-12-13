@@ -55,7 +55,7 @@ export default function Menu() {
 
         <div className="flex items-center gap-1">
           <SwitchLanguage />
-          <MenuAuthActions signOutLabel={t("signOut")} historyLabel={t("myHistory")} />
+          <MenuAuthActions />
         </div>
       </div>
     </MenuHeader>

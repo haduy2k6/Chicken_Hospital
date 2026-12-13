@@ -1,0 +1,9 @@
+{
+  "openButton": "Book Follow-up Appointment",
+  "chooseDate": "Select Date",
+  "close": "Close",
+  "searching": "Searching available doctors...",
+  "noAvailable": "No doctors available on this day. Please pick another date.",
+  "morning": "Morning (8AM–11AM)",
+  "afternoon": "Afternoon (2PM–5PM)"
+}

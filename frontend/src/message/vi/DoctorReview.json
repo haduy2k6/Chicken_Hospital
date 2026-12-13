@@ -1,0 +1,64 @@
+{
+  "title": "Hồ sơ và đánh giá chuyên môn",
+  "newerVersion": "Ca này vừa được cập nhật ở nơi khác. Nội dung bên dưới có thể đã đổi.",
+  "acceptNewVersion": "Đã xem, dùng bản mới nhất",
+  "closeCase": "Đóng hồ sơ",
+  "patientLabel": "Bệnh nhân:",
+  "aiSummary": "Phân tích AI tổng hợp:",
+  "retry": "Tải lại hồ sơ",
+  "loading": "Đang tải hồ sơ ca bệnh...",
+  "symptoms": {
+    "title": "Triệu chứng và khai báo của bệnh nhân",
+    "noNote": "Bệnh nhân không ghi chú thêm."
+  },
+  "images": {
+    "title": "Ảnh nội soi và tài liệu ({count})",
+    "openDocument": "Mở tài liệu",
+    "analysisFailed": "AI lỗi",
+    "processing": "Đang phân tích",
+    "empty": "Ca này không có ảnh hoặc tài liệu đính kèm",
+    "modelScore": "Model {score}%",
+    "zoom": "Phóng to ảnh {index}",
+    "alt": "Ảnh hồ sơ {index}"
+  },
+  "processedNotice": "Ca này đã được xử lý, chỉ xem lại nội dung, không thể kết luận lần nữa.",
+  "escalatedNotice": "Ca này đã được chuyển tuyến. Bạn có thể kết luận lại nếu là bác sĩ hoặc khoa nhận ca.",
+  "notes": {
+    "label": "Nhận xét và kết luận chuyên môn",
+    "placeholder": "Nhập chẩn đoán lâm sàng, chỉ định cận lâm sàng hoặc dặn dò bệnh nhân..."
+  },
+  "action": {
+    "title": "Hướng xử lý",
+    "review": "Duyệt và hẹn tái khám",
+    "escalate": "Chuyển tuyến"
+  },
+  "followUp": {
+    "label": "Hẹn khám trực tiếp hoặc tái khám (không bắt buộc)",
+    "hourLabel": "Khung giờ (giờ Việt Nam)",
+    "hint": "Chọn 08:00, 09:00, 10:00, 14:00, 15:00 hoặc 16:00 giờ Việt Nam trong vòng 90 ngày tới. Lịch hẹn sẽ hiện trong hồ sơ theo dõi của bệnh nhân."
+  },
+  "referral": {
+    "label": "Chuyển đến bác sĩ hoặc khoa",
+    "placeholder": "Chọn người nhận...",
+    "unavailable": "Chưa tải được danh sách người nhận, không thể chuyển tuyến lúc này."
+  },
+  "submit": {
+    "escalate": "Gửi chuyển tuyến",
+    "review": "Lưu kết luận"
+  },
+  "preview": {
+    "score": "Điểm model (không phải xác suất bệnh): {score}%",
+    "analysisFailed": "AI phân tích ảnh này bị lỗi",
+    "processing": "AI đang phân tích ảnh này",
+    "gradcam": "Xem vùng AI chú ý (Grad-CAM)",
+    "original": "Xem ảnh gốc",
+    "label": "Xem ảnh phóng to",
+    "close": "Đóng",
+    "gradcamAlt": "Bản đồ nhiệt Grad-CAM",
+    "imageAlt": "Ảnh nội soi phóng to"
+  },
+  "errors": {
+    "invalidDate": "Ngày hẹn không hợp lệ. Hãy chọn đúng khung giờ làm việc theo giờ Việt Nam.",
+    "referralRequired": "Cần chọn bác sĩ hoặc khoa nhận khi chuyển tuyến"
+  }
+}

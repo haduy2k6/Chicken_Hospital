@@ -7,15 +7,13 @@ import WhyChoose from "@/src/widgets/WhyChoose";
 
 export default function Home() {
   return (
-    <main className="">
+    <main>
       <HeroSection />
-      <WhyChoose/>
+      <WhyChoose />
       <OncologySection />
-
       <NephrologySection />
       <InsuranceBanner />
       <CardiologySection />
-
       <DoctorBoardSection />
     </main>
   );

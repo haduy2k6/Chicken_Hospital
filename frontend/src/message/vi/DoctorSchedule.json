@@ -1,0 +1,10 @@
+{
+  "workSchedule": "Lịch làm việc tuần",
+  "upcomingAppointments": "Lịch hẹn sắp tới",
+  "morning": "Sáng",
+  "afternoon": "Chiều",
+  "casesCount": "{count}/{max} ca",
+  "saveWeek": "Lưu lịch tuần này",
+  "saved": "Đã lưu.",
+  "noAppointments": "Chưa có lịch hẹn nào."
+}

@@ -1,0 +1,23 @@
+{
+  "badge": "Speciality",
+  "breadcrumb": {
+    "home": "Home",
+    "specialties": "Specialities"
+  },
+  "findDoctor": "Find a doctor",
+  "bookAppointment": "Book an appointment",
+  "items": {
+    "oncology": {
+      "name": "Oncology",
+      "description": "Cancer care from the first tests to long-term follow-up, with AI-assisted early screening and a dedicated specialist team."
+    },
+    "nephrology": {
+      "name": "Nephrology & Urology",
+      "description": "Screening and treatment for kidney conditions, from chronic kidney disease and kidney stones to nephrotic syndrome, supported by AI risk analysis."
+    },
+    "cardiology": {
+      "name": "Cardiology",
+      "description": "Comprehensive heart care, from high blood pressure and arrhythmia to coronary artery disease, with continuous monitoring and guidance."
+    }
+  }
+}

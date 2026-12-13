@@ -6,12 +6,23 @@ import { APP_ROUTES, homeFor } from "@/src/shared/config/routes.config";
 import { useAuthStore } from "@/src/features/auth/model/auth.store";
 import type { Role } from "@/src/shared/api/httpClient";
 
-export function RoleGate({ role, allowGuest = false, children }: { role: Role; allowGuest?: boolean; children: React.ReactNode }) {
+export function RoleGate({
+  role,
+  allowGuest = false,
+  allowDoctor = false,
+  children,
+}: {
+  role: Role;
+  allowGuest?: boolean;
+  /** Bác sĩ được xem mọi trang; chỉ không gửi chẩn đoán như bệnh nhân (chặn ở form + API). */
+  allowDoctor?: boolean;
+  children: React.ReactNode;
+}) {
   const router = useRouter();
   const user = useAuthStore((s) => s.user);
   const ready = useAuthStore((s) => s.authReady);
 
-  const allowed = user ? user.role === role : allowGuest;
+  const allowed = user ? user.role === role || (allowDoctor && user.role === "doctor") : allowGuest;
 
   useEffect(() => {
     if (!ready || allowed) return;

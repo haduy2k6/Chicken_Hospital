@@ -1,0 +1,44 @@
+{
+  "badge": "Dự Án Y Tế Số Chicken Guy Health AI",
+  "title": "Ứng Dụng Trí Tuệ Nhân Tạo Vì Sức Khỏe Cộng Đồng",
+  "subtitle": "Nền tảng công nghệ y tế tiên phong kết hợp mô hình AI thị giác máy tính và học sâu hỗ trợ tầm soát sớm ung thư vòm họng, bệnh lý thận mạn tính và tim mạch.",
+  "mission": {
+    "title": "Sứ Mệnh Nhân Văn",
+    "desc": "Rút ngắn thời gian tiếp cận chẩn đoán sơ bộ cho người dân vùng xa, giảm tải cho bệnh viện tuyến trên và nâng cao tỷ lệ phát hiện sớm bệnh lý ác tính ở giai đoạn có thể chữa khỏi."
+  },
+  "security": {
+    "title": "Bảo Mật Y Tế Tuyệt Đối",
+    "desc": "Dữ liệu y tế và hình ảnh nội soi được mã hóa 2 chiều AES-256, phân vùng cô lập theo danh tính người dùng và tuân thủ các quy định bảo mật thông tin y tế nghiêm ngặt."
+  },
+  "doctorCenter": {
+    "title": "Bác Sĩ Là Trung Tâm",
+    "desc": "AI chỉ đóng vai trò trợ lý sàng lọc và cảnh báo sớm. Mọi phác đồ can thiệp, kê đơn và chỉ định lâm sàng bắt buộc phải được bác sĩ chuyên khoa phê duyệt trực tiếp."
+  },
+  "standards": {
+    "badge": "Tiêu Chuẩn Khoa Học Y Sinh",
+    "title": "Quy Trình Sàng Lọc & Kiểm Thẩm Khép Kín 4 Bước",
+    "subtitle": "Đảm bảo sự an toàn và độ tin cậy y khoa cao nhất cho người bệnh."
+  },
+  "steps": {
+    "step1": {
+      "step": "01",
+      "title": "Tiếp nhận hồ sơ",
+      "desc": "Bệnh nhân tải ảnh nội soi hoặc nhập các chỉ số sinh hóa máu / nước tiểu."
+    },
+    "step2": {
+      "step": "02",
+      "title": "AI phân tích sơ bộ",
+      "desc": "Mô hình xử lý trong 2-3 giây, nhận diện tổn thương và tính toán nguy cơ."
+    },
+    "step3": {
+      "step": "03",
+      "title": "Bác sĩ hội chẩn",
+      "desc": "Hội đồng bác sĩ chuyên khoa kiểm tra chéo và ký xác nhận lâm sàng."
+    },
+    "step4": {
+      "step": "04",
+      "title": "Tư vấn & Lộ trình",
+      "desc": "Bệnh nhân nhận kết quả kèm lời khuyên dinh dưỡng và hẹn khám chuyên sâu."
+    }
+  }
+}

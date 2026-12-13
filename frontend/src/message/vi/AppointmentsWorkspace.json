@@ -1,0 +1,65 @@
+{
+  "profileOf": "Hồ Sơ Của {name}",
+  "defaultPatient": "Bệnh Nhân",
+  "patientAccount": "Tài khoản bệnh nhân",
+  "usedQuota": "Đã dùng {used}/{max} lượt gửi",
+  "quotaBlocked": "Bạn đã dùng hết 4 lượt. Hãy xóa một hồ sơ cũ trong danh sách bên dưới để gửi hồ sơ mới.",
+  "newScreening": "Sàng Lọc Mới",
+  "upcomingTitle": "Lịch hẹn sắp tới",
+  "recordsTitle": "Hồ sơ bệnh án",
+  "confirmed": "Đã xác nhận",
+  "scheduled": "Đã hẹn",
+  "attendingDoctor": "Bác sĩ phụ trách",
+  "status": {
+    "pending": "Đang chờ bác sĩ",
+    "reviewed": "Đã có kết luận",
+    "escalated": "Cần khám chuyên khoa"
+  },
+  "loading": "Đang tải hồ sơ bệnh án...",
+  "retry": "Thử lại",
+  "empty": {
+    "title": "Chưa có lịch sử khám nào",
+    "body": "Bạn chưa có lượt sàng lọc hoặc gửi ảnh chẩn đoán nào. Hãy thực hiện tầm soát đầu tiên bằng công nghệ AI ngay hôm nay."
+  },
+  "case": {
+    "title": "Đợt khám {specialty} #{id}",
+    "defaultSpecialty": "sàng lọc"
+  },
+  "pendingNotice": "Dữ liệu và ảnh chẩn đoán đang được chuyên gia y tế thẩm định.",
+  "review": {
+    "title": "Ý kiến chuyên môn",
+    "byDoctor": "của {doctor}",
+    "atHospital": "({hospital})",
+    "concludedAt": "Kết luận lúc {date}"
+  },
+  "ai": {
+    "title": "Kết quả hỗ trợ từ AI",
+    "modelScore": "Điểm mô hình: {score}%",
+    "viewArea": "Xem vùng AI chú ý",
+    "failed": "Phân tích ảnh thất bại",
+    "queued": "Đang trong hàng đợi gửi...",
+    "dispatched": "AI đang xử lý ảnh...",
+    "processing": "Đang phân tích ảnh...",
+    "disclaimer": "Điểm model không phải xác suất mắc bệnh; bác sĩ cần tự đánh giá và kết luận.",
+    "gradcamAlt": "Ảnh Grad-CAM",
+    "imageAlt": "Ảnh đã gửi"
+  },
+  "followUp": "Lịch tái khám: {date}",
+  "referral": {
+    "to": "Chuyển tuyến tới: {target}",
+    "default": "Hồ sơ đã được chuyển tuyến",
+    "confirm": "Xác nhận chuyển tuyến",
+    "warning": "Sau khi xác nhận, hồ sơ này sẽ bị xóa khỏi hệ thống và không thể khôi phục. Hãy lưu lại thông tin chuyển tuyến trước.",
+    "agree": "Đồng ý xác nhận",
+    "cancel": "Hủy"
+  },
+  "delete": {
+    "button": "Xóa hồ sơ",
+    "confirm": "Xác nhận xóa",
+    "cancel": "Hủy",
+    "warning": "Hồ sơ này sẽ bị xóa vĩnh viễn, bao gồm ảnh và kết quả phân tích. Bạn sẽ lấy lại 1 lượt gửi.",
+    "sensitiveWarning": "Hồ sơ đã chuyển tuyến hoặc đã có lịch khám. Để xóa, hãy gõ đúng họ tên của bạn: {name}",
+    "namePlaceholder": "Nhập đúng họ tên của bạn",
+    "nameMissing": "Không tìm thấy họ tên trong tài khoản. Vui lòng cập nhật hồ sơ tài khoản trước khi xóa."
+  }
+}

@@ -1,6 +1,7 @@
 import Image from "next/image";
 import { useTranslations } from "next-intl";
 import { Bot, BrainCircuit, Microscope, Stethoscope } from "lucide-react";
+import { accentBarEmerald, bodyMutedSm, headingSectionBold, sectionPad } from "./sectionStyles";
 
 const ITEMS = [
   { key: "ai_screening", Icon: BrainCircuit },
@@ -15,13 +16,13 @@ export default function WhyChoose() {
   return (
     <section
       id="why-choose"
-      className="w-full pt-8 sm:pt-14 px-4 sm:px-[6%] lg:px-[8%] bg-linear-to-b from-blue-50/80 to-white relative"
+      className={`${sectionPad} pt-8 sm:pt-14 bg-linear-to-b from-blue-50/80 to-white relative`}
     >
       <div className="flex flex-col items-start gap-2 mb-8 lg:mb-10">
-        <h2 className="text-3xl sm:text-4xl font-bold text-slate-800 tracking-tight">
+        <h2 className={headingSectionBold}>
           {t("title")}
         </h2>
-        <span className="h-1 w-28 sm:w-36 rounded-full bg-emerald-400" />
+        <span className={accentBarEmerald} />
       </div>
 
       <div className="grid grid-cols-1 md:grid-cols-[minmax(0,1fr)_minmax(0,1.4fr)] gap-8 lg:gap-16 items-end">
@@ -44,7 +45,7 @@ export default function WhyChoose() {
               <h3 className="text-base sm:text-xl font-bold text-blue-700 leading-snug">
                 {t(`items.${key}.title`)}
               </h3>
-              <p className="text-xs sm:text-sm text-slate-600 leading-relaxed">
+              <p className={bodyMutedSm}>
                 {t(`items.${key}.description`)}
               </p>
             </article>

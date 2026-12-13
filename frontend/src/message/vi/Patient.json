@@ -1,0 +1,85 @@
+{
+  "steps": {
+    "upload": "Hình ảnh",
+    "info": "Thông tin"
+  },
+  "dropzone": {
+    "ariaLabel": "Tải hình ảnh lên",
+    "title": "Kéo thả hình ảnh vào đây",
+    "titleDragging": "Thả hình ảnh để tải lên",
+    "hint": "hoặc bấm để chọn từ thiết bị",
+    "limit": "Chỉ nhận hình ảnh, tối đa {max}MB mỗi tệp",
+    "notImage": "{name}: không phải hình ảnh",
+    "tooLarge": "{name}: vượt quá {max}MB",
+    "selected": "Đã chọn {count} hình ảnh",
+    "clearAll": "Xóa tất cả",
+    "remove": "Xóa {name}",
+    "disabled": "Chức năng tạm khóa - Đang chờ kết quả chẩn đoán trước"
+  },
+  "actions": {
+    "next": "Tiếp theo",
+    "back": "Quay lại",
+    "submit": "Gửi",
+    "submitting": "Đang gửi",
+    "waitingResult": "Đang chờ kết quả chẩn đoán trước...",
+    "error": "Gửi không thành công. Kiểm tra kết nối rồi thử lại."
+  },
+  "form": {
+    "agePlaceholder": "VD: 45",
+    "quickSelect": {
+      "setAllNo": "Tất cả bình thường / Không triệu chứng",
+      "setAllNoDesc": "Thao tác nhanh: Chọn 'Không' cho tất cả nguy cơ và triệu chứng"
+    },
+    "sections": {
+      "general": "Thông tin chung",
+      "risk": "Thói quen & yếu tố nguy cơ",
+      "symptoms": "Triệu chứng hiện tại"
+    },
+    "options": {
+      "yes": "Có",
+      "no": "Không",
+      "male": "Nam",
+      "female": "Nữ",
+      "low": "Ít",
+      "moderate": "Vừa",
+      "high": "Nhiều",
+      "other": "Khác"
+    },
+    "fields": {
+      "age": "Tuổi",
+      "gender": "Giới tính",
+      "tobacco": "Hút thuốc lá",
+      "alcohol": "Uống rượu bia",
+      "betelQuid": "Nhai trầu / cau",
+      "hpv": "Nhiễm HPV",
+      "sunExposure": "Phơi nắng kéo dài",
+      "oralHygiene": "Vệ sinh răng miệng kém",
+      "familyHistory": "Gia đình có người mắc ung thư",
+      "immune": "Suy giảm miễn dịch",
+      "diet": "Ăn rau củ, trái cây",
+      "lesions": "Loét / tổn thương trong miệng",
+      "bleeding": "Chảy máu không rõ nguyên nhân",
+      "swallowing": "Khó nuốt",
+      "patches": "Mảng trắng / đỏ trong miệng"
+    }
+  },
+  "quotaUsed": "Đã dùng {used}/{max} lượt gửi hồ sơ.",
+  "messages": {
+    "onlyOneImage": "Chỉ nhận 1 ảnh để xử lý, đã lấy ảnh đầu tiên bạn chọn.",
+    "saveFailed": "Không thể lưu ảnh tạm trên thiết bị (có thể đã hết dung lượng). Bạn vẫn gửi được trong phiên này, nhưng ảnh sẽ mất nếu tải lại trang.",
+    "loginRequired": "Vui lòng đăng nhập bằng Google để tiếp tục.",
+    "doctorCannotSubmit": "Tài khoản bác sĩ không gửi hồ sơ chẩn đoán như bệnh nhân. Hãy vào Bàn làm việc Bác sĩ để xử lý ca."
+  },
+  "quota": {
+    "blocked": "Bạn đã dùng hết 4 lượt gửi. Hãy xóa một hồ sơ cũ ở trang Lịch khám để gửi hồ sơ mới."
+  },
+  "pending": {
+    "error": "Bạn đang có hồ sơ chẩn đoán đang chờ xử lý. Vui lòng đợi đến khi có kết quả trước khi gửi tiếp.",
+    "title": "Hồ sơ chẩn đoán ung bướu của bạn đang được hệ thống phân tích.",
+    "body": "Hệ thống đang xử lý và đánh giá ảnh chẩn đoán của bạn. Vui lòng chờ đến khi có kết quả tại trang Lịch Khám trước khi gửi hồ sơ chẩn đoán mới.",
+    "link": "Xem tiến trình tại Lịch Khám"
+  },
+  "submission": {
+    "success": "Gửi hồ sơ và hình ảnh thành công!"
+  }
+}

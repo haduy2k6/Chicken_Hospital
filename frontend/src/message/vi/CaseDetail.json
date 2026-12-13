@@ -1,0 +1,72 @@
+{
+  "title": "Chi tiết hồ sơ",
+  "empty": "Chọn một hồ sơ để xem chi tiết.",
+  "caseLabel": "Hồ sơ ca bệnh",
+  "submissionTitle": "Hồ sơ của {name}",
+  "loadFailedTitle": "Không tải được hồ sơ",
+  "ageGenderValue": "{age} tuổi · {gender}",
+  "fields": {
+    "patient": "Bệnh nhân",
+    "ageGender": "Tuổi / Giới tính",
+    "status": "Trạng thái",
+    "createdAt": "Ngày gửi"
+  },
+  "newerVersion": {
+    "title": "Hồ sơ vừa được cập nhật",
+    "description": "Ca này vừa được cập nhật ở nơi khác. Nội dung bên dưới có thể đã đổi.",
+    "reload": "Đã xem, dùng bản mới nhất"
+  },
+  "escalation": {
+    "pendingNotice": "Hồ sơ đã chuyển tuyến và đang chờ bác sĩ/khoa nhận ca xử lý."
+  },
+  "intake": {
+    "title": "Khai báo của bệnh nhân",
+    "empty": "Bệnh nhân không có khai báo kèm theo."
+  },
+  "images": {
+    "title": "Ảnh và tài liệu đính kèm",
+    "alt": "Ảnh hồ sơ {index}",
+    "fullAlt": "Ảnh hồ sơ toàn màn hình",
+    "viewImageAria": "Xem ảnh {index}",
+    "lightboxAria": "Ảnh hồ sơ phóng to",
+    "closeAria": "Đóng",
+    "prevAria": "Ảnh trước",
+    "nextAria": "Ảnh tiếp theo",
+    "openOriginal": "Mở ảnh gốc",
+    "loadFailed": "Không tải được ảnh",
+    "empty": "Ca này không có ảnh hoặc tài liệu đính kèm",
+    "modelScore": "Model {score}%",
+    "modelLabel": "Kết quả AI",
+    "scoreLabel": "Điểm:",
+    "noLabel": "Chưa có kết luận AI",
+    "gradcamAvailable": "Có bản đồ Grad-CAM",
+    "analysisFailed": "AI lỗi",
+    "processing": "Đang phân tích"
+  },
+  "processedNotice": "Ca này đã được xử lý, chỉ xem lại nội dung, không thể kết luận lần nữa.",
+  "escalatedNotice": "Ca này đã được chuyển tuyến. Bạn có thể kết luận lại nếu là bác sĩ hoặc khoa nhận ca.",
+  "notes": {
+    "label": "Nhận xét và kết luận chuyên môn",
+    "placeholder": "Nhập chẩn đoán lâm sàng, chỉ định cận lâm sàng hoặc dặn dò bệnh nhân..."
+  },
+  "action": {
+    "title": "Hướng xử lý",
+    "review": "Duyệt và hẹn tái khám",
+    "escalate": "Chuyển tuyến"
+  },
+  "followUp": {
+    "label": "Hẹn khám trực tiếp hoặc tái khám (không bắt buộc)",
+    "dateLabel": "Ngày",
+    "hourLabel": "Khung giờ (giờ Việt Nam)",
+    "hint": "Chọn 08:00, 09:00, 10:00, 14:00, 15:00 hoặc 16:00 giờ Việt Nam trong vòng 90 ngày tới. Lịch hẹn sẽ hiện trong hồ sơ theo dõi của bệnh nhân."
+  },
+  "referral": {
+    "label": "Chuyển đến bác sĩ hoặc khoa",
+    "placeholder": "Chọn người nhận...",
+    "unavailable": "Chưa tải được danh sách người nhận, không thể chuyển tuyến lúc này."
+  },
+  "submit": {
+    "escalate": "Gửi chuyển tuyến",
+    "review": "Lưu kết luận"
+  }
+}

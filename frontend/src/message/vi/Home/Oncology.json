@@ -1,0 +1,84 @@
+{
+  "title": "Tầm soát & phát hiện sớm ung thư vòm họng",
+  "description": "Ứng dụng AI thị giác máy tính cùng đội ngũ chuyên khoa Ung bướu và Tai Mũi Họng giúp phát hiện sớm tổn thương vòm họng, mang lại cơ hội điều trị tốt hơn cho người bệnh.",
+  "ctaButton": "Chẩn đoán ngay",
+  "connect": {
+    "title": "Chăm sóc sức khỏe, kết nối liền mạch",
+    "description": "Gửi ảnh nội soi, nhận kết quả phân tích AI, trao đổi với bác sĩ chuyên khoa và theo dõi quá trình điều trị của bạn, tất cả trong một nơi.",
+    "learnMore": "Tìm hiểu thêm"
+  },
+  "tabs": {
+    "ariaLabel": "Nội dung chuyên khoa Ung bướu",
+    "screening": "Khám",
+    "about": "Ung bướu là gì?",
+    "signs": "Khi nào nên đi khám?",
+    "expect": "Quy trình khám",
+    "faq": "Câu hỏi thường gặp"
+  },
+  "content": {
+    "intro": "Tại ChickenGuy, đội ngũ bác sĩ chuyên khoa Ung bướu và Tai Mũi Họng phối hợp cùng công nghệ AI để hỗ trợ phát hiện sớm ung thư vòm họng. Mỗi trường hợp đều được bác sĩ xem xét trước khi đưa ra hướng xử trí.",
+    "about": {
+      "title": "Ung thư vòm họng là gì?",
+      "p1": "Ung bướu là chuyên ngành y học nghiên cứu, chẩn đoán và điều trị ung thư. Ung thư vòm họng (NPC) hình thành ở vòm họng, vùng nằm phía sau mũi và phía trên họng.",
+      "p2": "Bệnh có liên quan đến virus Epstein-Barr (EBV) và gặp nhiều hơn ở Đông Nam Á, trong đó có Việt Nam. Do triệu chứng ban đầu dễ nhầm với viêm mũi họng thông thường, nhiều trường hợp chỉ được phát hiện khi bệnh đã ở giai đoạn muộn.",
+      "riskTitle": "Các yếu tố nguy cơ thường gặp",
+      "risks": {
+        "ebv": "Nhiễm virus Epstein-Barr (EBV) và có chỉ số EBV bất thường",
+        "family": "Gia đình có người mắc ung thư vòm họng",
+        "diet": "Thường xuyên ăn cá muối và thực phẩm muối chua",
+        "smoking": "Hút thuốc lá"
+      }
+    },
+    "signs": {
+      "title": "Khi nào nên đi khám?",
+      "intro": "Bạn nên đặt lịch khám khi có một hoặc nhiều dấu hiệu sau kéo dài nhiều tuần mà không đỡ:",
+      "items": {
+        "blood_mucus": "Ho hoặc khịt mũi ra dịch có lẫn máu, chảy máu cam tái diễn",
+        "nasal_block": "Nghẹt mũi một bên kéo dài",
+        "ear": "Ù tai, nghe kém hoặc đầy tức tai một bên",
+        "neck_lump": "Nổi hạch hoặc khối u ở cổ",
+        "headache": "Đau đầu kéo dài, nhìn đôi hoặc tê mặt"
+      },
+      "note": "Những dấu hiệu này cũng có thể do bệnh lành tính. Khám sớm giúp xác định nguyên nhân và giúp bạn yên tâm hơn."
+    },
+    "expect": {
+      "title": "Quy trình khám diễn ra như thế nào?",
+      "steps": {
+        "upload": {
+          "title": "Gửi ảnh nội soi và thông tin",
+          "desc": "Tải ảnh nội soi vòm họng và cung cấp triệu chứng, tiền sử của bạn ở tab Khám."
+        },
+        "ai": {
+          "title": "AI phân tích sơ bộ",
+          "desc": "Mô hình NPC-Vision AI quét ảnh nội soi và đưa ra kết quả tham khảo. Kết quả này không thay thế chẩn đoán của bác sĩ."
+        },
+        "doctor": {
+          "title": "Bác sĩ chuyên khoa xem xét",
+          "desc": "Bác sĩ Ung bướu và Tai Mũi Họng đánh giá kết quả cùng thông tin lâm sàng của bạn."
+        },
+        "visit": {
+          "title": "Đặt lịch khám trực tiếp",
+          "desc": "Khi cần, bạn được hướng dẫn đặt lịch khám và làm thêm các xét nghiệm cần thiết."
+        }
+      }
+    }
+  },
+  "faq": {
+    "what_is_npc": {
+      "question": "Ung thư vòm họng là gì và vì sao cần tầm soát?",
+      "answer": "Theo các báo cáo mới nhất của WHO, ung thư vòm họng (NPC) là một trong những bệnh lý ác tính chiếm tỷ lệ cao tại Việt Nam và Đông Nam Á. Triệu chứng ban đầu dễ nhầm với viêm mũi họng thông thường nên khoảng 70% ca tại Việt Nam được phát hiện ở giai đoạn muộn."
+    },
+    "early_detection": {
+      "question": "Phát hiện sớm giúp ích gì cho người bệnh?",
+      "answer": "Nếu được phát hiện ngay từ giai đoạn khu trú, cơ hội sống sau 5 năm đạt khoảng 80% – 90%. Khi bệnh đã di căn xa, tỷ lệ này giảm xuống còn khoảng 15% – 49%, việc điều trị cũng phức tạp và tốn kém hơn nhiều."
+    },
+    "ai_model": {
+      "question": "Mô hình NPC-Vision AI hoạt động như thế nào?",
+      "answer": "NPC-Vision AI quét tự động ảnh nội soi vòm họng độ phân giải cao, phân tích đa vùng niêm mạc, kết hợp dữ liệu điều tra dịch tễ học và tiền sử nhiễm Epstein-Barr Virus (EBV). Kết quả được phân độ theo chuẩn AJCC-8 và thẩm định bởi Hội đồng chuyên môn."
+    },
+    "partnership": {
+      "question": "Bệnh viện có phối hợp với cơ quan y tế nào không?",
+      "answer": "Có. Bệnh viện phối hợp cùng Bộ Y tế triển khai rà soát và ứng dụng mô hình AI hỗ trợ phát hiện sớm tổn thương vòm họng qua ảnh soi với độ nhạy cao."
+    }
+  }
+}

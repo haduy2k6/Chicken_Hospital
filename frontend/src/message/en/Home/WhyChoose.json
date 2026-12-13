@@ -1,0 +1,21 @@
+{
+  "title": "Why choose ChickenGuy Hospital?",
+  "items": {
+    "ai_screening": {
+      "title": "AI-assisted risk assessment",
+      "description": "Our AI helps you review your risk of disease and understand your current health status from home. Based on the results, you can decide to book an appointment with a doctor. Results are for reference only and do not replace a doctor's diagnosis."
+    },
+    "facilities": {
+      "title": "Advanced medical equipment",
+      "description": "Medical equipment and supplies among the best in the region, together with treatment facilities and patient services that meet international standards, for safe and comfortable care."
+    },
+    "doctors": {
+      "title": "Leading medical team",
+      "description": "Experienced doctors from across the country and the region are ready to support, diagnose and examine you 24/7, whenever you need care."
+    },
+    "ai_robot": {
+      "title": "AI care robots",
+      "description": "Our AI robot system assists with patient care and monitors each patient second by second, detecting abnormal signs early so the medical team can respond promptly."
+    }
+  }
+}

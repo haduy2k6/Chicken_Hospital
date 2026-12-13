@@ -1,0 +1,125 @@
+{
+  "badge": "Nephrology & Urology Department",
+  "title": "Comprehensive Kidney Health Screening & Care",
+  "subtitle": "Harnessing clinical AI to evaluate risks of Chronic Kidney Disease, nephrolithiasis, and nephrotic syndrome from biomarker panels and clinical presentations.",
+  "cardCta": "Check your eGFR",
+  "cards": {
+    "ckd": {
+      "name": "Chronic Kidney Disease",
+      "tag": "Stages I - V",
+      "shortDesc": "Gradual decline in glomerular filtration rate (eGFR), progressing quietly over years.",
+      "fullDesc": "Chronic Kidney Disease (CKD) rarely presents overt symptoms during initial stages. Our clinical AI model analyzes serum creatinine, eGFR, and proteinuria to detect early renal impairment.",
+      "feature1": "Risk stratification across 5 KDOQI clinical stages",
+      "feature2": "Early warning for secondary anemia and renal hypertension",
+      "feature3": "Automated dietary recommendations for renal protection",
+      "mockMessage": "Male patient, 48 years old. eGFR: 62 mL/min/1.73m² (Mild CKD Stage II). Maintain target BP < 130/80 mmHg and schedule 3-month follow-up."
+    },
+    "stone": {
+      "name": "Kidney Stones",
+      "tag": "Urolithiasis",
+      "shortDesc": "Mineral crystal deposits causing acute renal colic and urinary tract obstruction.",
+      "fullDesc": "Kidney stones develop from mineral metabolic imbalances or chronic dehydration. AI evaluates recurrence likelihood based on 24-hour urinalysis and lifestyle history.",
+      "feature1": "Early identification of renal colic and microscopic hematuria",
+      "feature2": "Calculus size assessment and hydronephrosis grading",
+      "feature3": "Lithotripsy eligibility and medical expulsive therapy guidance",
+      "mockMessage": "Right lower pole calyx stone 6mm, no hydronephrosis. Recommend fluid intake > 2.5L/day, sodium and oxalate restriction."
+    },
+    "nephrotic": {
+      "name": "Nephrotic Syndrome",
+      "tag": "Podocyte Pathology",
+      "shortDesc": "Massive proteinuria leading to generalized edema and hypoalbuminemia.",
+      "fullDesc": "Nephrotic syndrome occurs when glomerular podocytes are severely damaged, causing massive protein leakage. Early differential diagnosis between primary and secondary etiology is crucial.",
+      "feature1": "Continuous tracking of 24h proteinuria and serum albumin",
+      "feature2": "Venous thromboembolism and infection risk surveillance",
+      "feature3": "Real-time steroid responsiveness and remission monitoring",
+      "mockMessage": "Proteinuria 3.8g/24h, Serum Albumin 24g/L. Findings consistent with initial nephrotic syndrome. Forwarded for nephrology grand rounds."
+    },
+    "dialysis": {
+      "name": "Dialysis & Transplant",
+      "tag": "End-Stage Renal (ESRD)",
+      "shortDesc": "Renal replacement modalities sustaining long-term survival in advanced failure.",
+      "fullDesc": "When residual renal capacity drops below 15%, patients require planned vascular access for hemodialysis, peritoneal dialysis, or evaluation for living/deceased-donor renal transplantation.",
+      "feature1": "Timely vascular access planning (AVF creation) prior to dialysis",
+      "feature2": "Dialysis adequacy optimization and dry-weight management",
+      "feature3": "Integrated coordination with national organ donor registries",
+      "mockMessage": "Arteriovenous fistula (AVF) surgical referral requested for left forearm. Conservative dialytic regimen prepared with potassium regulation."
+    }
+  },
+  "tabs": {
+    "ariaLabel": "Nephrology information",
+    "screening": "Health intake",
+    "about": "About kidney disease",
+    "signs": "Warning signs",
+    "expect": "Care pathway",
+    "faq": "FAQ"
+  },
+  "content": {
+    "intro": "The kidneys filter waste and excess fluid from the blood, help control blood pressure, and keep bones healthy.",
+    "about": {
+      "title": "What is chronic kidney disease?",
+      "p1": "Chronic kidney disease means the kidneys are damaged or work poorly for 3 months or longer.",
+      "p2": "It usually progresses slowly with few early symptoms, and increases the risk of heart disease and stroke.",
+      "riskTitle": "Risk factors",
+      "risks": {
+        "diabetes": "Diabetes",
+        "hypertension": "Hypertension",
+        "heart": "Cardiovascular disease",
+        "family": "Family history of kidney disease",
+        "age": "Older age",
+        "kidney_injury": "Previous kidney injury"
+      }
+    },
+    "signs": {
+      "title": "Signs to watch for",
+      "intro": "Many people have no symptoms until the disease is advanced. Possible signs include:",
+      "items": {
+        "foamy_urine": "Foamy urine",
+        "urination": "Urinating more or less often than usual",
+        "swelling": "Swelling of the hands, feet, or around the eyes",
+        "fatigue": "Fatigue, poor sleep, nausea",
+        "cramps": "Muscle cramps",
+        "breath": "Shortness of breath"
+      },
+      "note": "Symptoms alone cannot tell whether you have kidney disease; blood and urine tests are needed. Seek emergency care immediately for sudden shortness of breath, chest pain, or near-total inability to urinate."
+    },
+    "expect": {
+      "title": "The care pathway",
+      "steps": {
+        "intake": {
+          "title": "Health intake",
+          "desc": "Provide your medical history, current medicines, and any test results you have."
+        },
+        "tests": {
+          "title": "Testing",
+          "desc": "Usually blood tests (eGFR) and urine tests (uACR)."
+        },
+        "doctor": {
+          "title": "Doctor review",
+          "desc": "The doctor reviews the results, looks for the cause, and may order an ultrasound or further tests."
+        },
+        "followup": {
+          "title": "Treatment and follow-up",
+          "desc": "A care plan is created and periodic check-ups are scheduled."
+        }
+      }
+    }
+  },
+  "faq": {
+    "what_is_ckd": {
+      "question": "What is chronic kidney disease?",
+      "answer": "A condition in which the kidneys are damaged or function poorly for 3 months or longer, causing filtration to decline gradually over time."
+    },
+    "who_should_test": {
+      "question": "Who should have regular kidney tests?",
+      "answer": "People with diabetes, hypertension, or cardiovascular disease, those with a family history of kidney disease, older adults, and anyone who has had kidney injury should be tested regularly."
+    },
+    "which_tests": {
+      "question": "What does kidney testing usually include?",
+      "answer": "Blood tests to estimate eGFR (creatinine), urine tests for protein/albumin, and blood-pressure measurement."
+    },
+    "can_slow": {
+      "question": "Can kidney disease progression be slowed?",
+      "answer": "Yes. Controlling blood pressure and blood sugar, taking medication as prescribed, eating a low-salt diet, quitting smoking, and keeping follow-up appointments can slow progression."
+    }
+  }
+}

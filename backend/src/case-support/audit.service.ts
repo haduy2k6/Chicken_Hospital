@@ -18,13 +18,16 @@ export class AuditService {
   constructor(@InjectRepository(AuditLog) private readonly repo: Repository<AuditLog>) {}
 
   async log(entry: AuditEntry, manager?: EntityManager): Promise<void> {
+    const repo = manager ? manager.getRepository(AuditLog) : this.repo;
+    const record = repo.create({ ...entry, metadata: entry.metadata ?? null });
+
     if (manager) {
-      const repo = manager.getRepository(AuditLog);
-      await repo.save(repo.create({ ...entry, metadata: entry.metadata ?? null }));
+      await repo.save(record);
       return;
     }
+
     try {
-      await this.repo.save(this.repo.create({ ...entry, metadata: entry.metadata ?? null }));
+      await this.repo.save(record);
     } catch (err) {
       this.logger.warn(`Ghi audit log thất bại (${entry.action}): ${(err as Error).message}`);
     }

@@ -1,0 +1,9 @@
+{
+  "openButton": "Đặt lịch tái khám",
+  "chooseDate": "Chọn ngày",
+  "close": "Đóng",
+  "searching": "Đang tìm bác sĩ đang làm việc...",
+  "noAvailable": "Không có bác sĩ nào còn lịch trống ngày này. Hãy chọn ngày khác.",
+  "morning": "Sáng (8h–11h)",
+  "afternoon": "Chiều (14h–17h)"
+}

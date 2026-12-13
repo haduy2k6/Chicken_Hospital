@@ -9,6 +9,9 @@ import { useAuthStore } from "@/src/features/auth/model/auth.store";
 const MAX_MB = 4;
 const MAX_SIZE = MAX_MB * 1024 * 1024;
 
+const dropBase =
+  "flex flex-col items-center gap-2 rounded-2xl border-2 border-dashed px-6 py-10 text-center transition-all focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-600 focus-visible:ring-offset-2";
+
 export function DropZone({ disabled }: { disabled?: boolean } = {}) {
   const t = useTranslations("Patient.dropzone");
   const tMessages = useTranslations("Patient.messages");
@@ -31,13 +34,11 @@ export function DropZone({ disabled }: { disabled?: boolean } = {}) {
   const handleFiles = (list: FileList) => {
     const valid: File[] = [];
     const rejected: string[] = [];
-
     Array.from(list).forEach((file) => {
       if (!file.type.startsWith("image/")) rejected.push(t("notImage", { name: file.name }));
       else if (file.size > MAX_SIZE) rejected.push(t("tooLarge", { name: file.name, max: MAX_MB }));
       else valid.push(file);
     });
-
     setErrors(rejected);
     if (valid.length) addFiles(valid, tMessages);
   };
@@ -72,26 +73,20 @@ export function DropZone({ disabled }: { disabled?: boolean } = {}) {
           setDragging(false);
           if (e.dataTransfer.files.length) handleFiles(e.dataTransfer.files);
         }}
-        className={`flex flex-col items-center gap-2 rounded-2xl border-2 border-dashed px-6 py-10 text-center transition-all focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-600 focus-visible:ring-offset-2 ${
+        className={`${dropBase} ${
           disabled
-            ? "border-slate-200 bg-slate-50/50 opacity-60 cursor-not-allowed pointer-events-none"
+            ? "cursor-not-allowed border-slate-200 bg-slate-50/50 opacity-60"
             : dragging
               ? "cursor-pointer border-cyan-600 bg-cyan-100/50 scale-[0.99]"
               : "cursor-pointer border-slate-300 bg-slate-50/60 hover:border-cyan-600 hover:bg-cyan-50/30"
         }`}
       >
-        <span
-          className={`flex h-12 w-12 items-center justify-center rounded-2xl transition-colors ${
-            disabled ? "bg-slate-200 text-slate-400" : dragging ? "bg-cyan-700 text-white" : "bg-cyan-50 text-cyan-700 border border-cyan-200/80"
-          }`}
-        >
+        <span className={`flex h-12 w-12 items-center justify-center rounded-2xl transition-colors ${disabled ? "bg-slate-200 text-slate-400" : dragging ? "bg-cyan-700 text-white" : "border border-cyan-200/80 bg-cyan-50 text-cyan-700"}`}>
           <CloudBackup size={24} />
         </span>
-        <span className="font-bold text-sm text-slate-900">
-          {disabled ? t("disabled") : dragging ? t("titleDragging") : t("title")}
-        </span>
+        <span className="text-sm font-bold text-slate-900">{disabled ? t("disabled") : dragging ? t("titleDragging") : t("title")}</span>
         <span className="text-xs text-slate-500">{t("hint")}</span>
-        <span className="text-[11px] text-slate-400 font-medium">{t("limit", { max: MAX_MB })}</span>
+        <span className="text-[11px] font-medium text-slate-400">{t("limit", { max: MAX_MB })}</span>
         <input
           ref={inputRef}
           type="file"
@@ -107,35 +102,22 @@ export function DropZone({ disabled }: { disabled?: boolean } = {}) {
       </div>
 
       {errors.length > 0 && (
-        <ul
-          role="alert"
-          className="flex flex-col gap-1 rounded-lg border border-red-200 bg-red-50 px-4 py-3 text-sm text-red-800"
-        >
-          {errors.map((msg) => (
-            <li key={msg}>{msg}</li>
-          ))}
+        <ul role="alert" className="flex flex-col gap-1 rounded-lg border border-red-200 bg-red-50 px-4 py-3 text-sm text-red-800">
+          {errors.map((msg) => <li key={msg}>{msg}</li>)}
         </ul>
       )}
 
       {files.length > 0 && (
         <div>
           <div className="mb-2 flex items-center justify-between">
-            <p className="text-sm font-medium text-amber-950">{t("selected", { count: files.length })}</p>
-            <button
-              type="button"
-              onClick={clearFiles}
-              className="rounded text-sm text-red-800 underline-offset-2 hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-red-800"
-            >
+            <p className="text-sm font-medium text-slate-800">{t("selected", { count: files.length })}</p>
+            <button type="button" onClick={clearFiles} className="rounded text-sm text-rose-700 underline-offset-2 hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-rose-700">
               {t("clearAll")}
             </button>
           </div>
           <ul className="grid grid-cols-3 gap-2 sm:grid-cols-4">
             {files.map((file, i) => (
-              <FileItem
-                key={`${file.name}-${file.lastModified}-${i}`}
-                file={file}
-                onRemove={() => removeFile(i, tMessages)}
-              />
+              <FileItem key={`${file.name}-${file.lastModified}-${i}`} file={file} onRemove={() => removeFile(i, tMessages)} />
             ))}
           </ul>
         </div>
@@ -158,15 +140,13 @@ function FileItem({ file, onRemove }: { file: File; onRemove: () => void }) {
   }, [file]);
 
   return (
-    <li className="relative overflow-hidden rounded-lg bg-amber-100 ring-1 ring-amber-900/10">
-      {url && (
-        <img src={url} alt={file.name} className="aspect-square w-full object-cover" />
-      )}
+    <li className="relative overflow-hidden rounded-lg bg-slate-100 ring-1 ring-slate-200">
+      {url && <img src={url} alt={file.name} className="aspect-square w-full object-cover" />}
       <button
         type="button"
         onClick={onRemove}
         aria-label={t("remove", { name: file.name })}
-        className="absolute right-1.5 top-1.5 rounded-full bg-red-800/90 p-1 text-amber-50 shadow transition-colors hover:bg-red-900 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white"
+        className="absolute right-1.5 top-1.5 rounded-full bg-rose-700/90 p-1 text-white shadow transition-colors hover:bg-rose-800 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white"
       >
         <X size={14} />
       </button>

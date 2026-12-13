@@ -1,0 +1,22 @@
+{
+  "accuracy": {
+    "title": "Model Accuracy",
+    "value": "75.53%"
+  },
+  "doctor": {
+    "title": "Physician Confirmed",
+    "value": "300+"
+  },
+  "time": {
+    "title": "Verified Cases",
+    "value": "12.3k+"
+  },
+  "security": {
+    "title": "Data Security",
+    "value": "Encrypted & Anonymous"
+  },
+  "turnaround": {
+    "title": "Turnaround Time",
+    "value": "24–48 hours"
+  }
+}

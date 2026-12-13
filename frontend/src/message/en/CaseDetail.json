@@ -1,0 +1,72 @@
+{
+  "title": "Case details",
+  "empty": "Select a case to view its details.",
+  "caseLabel": "Medical case",
+  "submissionTitle": "{name}'s submission",
+  "loadFailedTitle": "Could not load this case",
+  "ageGenderValue": "Age {age} · {gender}",
+  "fields": {
+    "patient": "Patient",
+    "ageGender": "Age / Gender",
+    "status": "Status",
+    "createdAt": "Submitted"
+  },
+  "newerVersion": {
+    "title": "This case was just updated",
+    "description": "This case was updated elsewhere. The content below may have changed.",
+    "reload": "Seen — use the latest version"
+  },
+  "escalation": {
+    "pendingNotice": "This case has been referred and is waiting for the receiving doctor/department."
+  },
+  "intake": {
+    "title": "Patient intake",
+    "empty": "The patient did not provide any intake information."
+  },
+  "images": {
+    "title": "Attached images and documents",
+    "alt": "Case image {index}",
+    "fullAlt": "Case image (fullscreen)",
+    "viewImageAria": "View image {index}",
+    "lightboxAria": "Enlarged case image",
+    "closeAria": "Close",
+    "prevAria": "Previous image",
+    "nextAria": "Next image",
+    "openOriginal": "Open original",
+    "loadFailed": "Could not load image",
+    "empty": "This case has no attached images or documents",
+    "modelScore": "Model {score}%",
+    "modelLabel": "AI result",
+    "scoreLabel": "Score:",
+    "noLabel": "No AI conclusion yet",
+    "gradcamAvailable": "Grad-CAM map available",
+    "analysisFailed": "AI failed",
+    "processing": "Analyzing"
+  },
+  "processedNotice": "This case has already been processed; it is read-only.",
+  "escalatedNotice": "This case has been referred. You can review it again if you are the receiving doctor or department.",
+  "notes": {
+    "label": "Clinical notes and conclusion",
+    "placeholder": "Enter the clinical diagnosis, requested tests, or instructions for the patient..."
+  },
+  "action": {
+    "title": "Action",
+    "review": "Approve and schedule follow-up",
+    "escalate": "Refer"
+  },
+  "followUp": {
+    "label": "Schedule an in-person or follow-up visit (optional)",
+    "dateLabel": "Date",
+    "hourLabel": "Time slot (Vietnam time)",
+    "hint": "Choose 08:00, 09:00, 10:00, 14:00, 15:00 or 16:00 Vietnam time within the next 90 days. The appointment will appear in the patient records."
+  },
+  "referral": {
+    "label": "Refer to doctor or department",
+    "placeholder": "Select a recipient...",
+    "unavailable": "Recipient list unavailable; referral is not possible right now."
+  },
+  "submit": {
+    "escalate": "Send referral",
+    "review": "Save conclusion"
+  }
+}

@@ -1,0 +1,10 @@
+{
+  "searchPlaceholder": "Tìm theo tên bác sĩ, bệnh viện, chuyên khoa...",
+  "specialtyFilter": "Chuyên khoa:",
+  "all": "Tất cả",
+  "oncology": "Ung bướu",
+  "nephrology": "Thận - Tiết niệu",
+  "cardiology": "Tim mạch",
+  "error": "Không tải được danh sách bác sĩ. Vui lòng thử lại sau.",
+  "notFound": "Không tìm thấy bác sĩ phù hợp với tiêu chí tìm kiếm."
+}

@@ -3,16 +3,17 @@ import { useTranslations } from "next-intl";
 import { Link } from "@/src/i18n/routing";
 import { APP_ROUTES } from "@/src/shared/config/routes.config";
 import { ShieldCheck, Stethoscope, PhoneCall, MapPin } from "lucide-react";
+import { footerHeadingCls, footerLinkCls, sectionPad } from "./sectionStyles";
 
-const linkCls = "text-white/90 hover:text-sky-300 transition-colors";
-const headingCls = "text-sm font-bold text-sky-300 uppercase tracking-wider";
+const linkCls = footerLinkCls;
+const headingCls = footerHeadingCls;
 
 export default function Footer() {
   const t = useTranslations("Home.Footer");
   const year = new Date().getFullYear();
 
   return (
-    <footer className="w-full bg-[#003366] text-sky-100/80 pt-16 pb-12 px-4 sm:px-[6%] lg:px-[8%] border-t border-white/10">
+    <footer className={`w-full bg-[#003366] text-sky-100/80 pt-16 pb-12 ${sectionPad} border-t border-white/10`}>
       <div className="max-w-6xl mx-auto grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-10 pb-12 border-b border-white/15">
         <div className="space-y-4">
           <div className="flex items-center gap-2">

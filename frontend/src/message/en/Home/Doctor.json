@@ -1,0 +1,21 @@
+{
+  "Section4": {
+    "actionTitle": "Clinical Faculty & Medical Board",
+    "title": {
+      "present": "United for Community Health & Patient Trust",
+      "param1": "Multidisciplinary Consultation",
+      "param2": "Medical Accountability",
+      "param3": "International Clinical AI Standards"
+    },
+    "value": {
+      "present": "Bridging deep clinical expertise of leading specialists with cutting-edge medical AI.",
+      "param1": "Advisory boards across ENT, Oncology, and Nephrology collaboratively examine complex patient profiles.",
+      "param2": "Every diagnosis, recommendation, and clinical pathway is verified and signed off by certified physicians.",
+      "param3": "Medical data and AI models are continuously evaluated against stringent international healthcare standards."
+    },
+    "viewAll": "View all specialist doctors",
+    "experience": "Experience:",
+    "years": "{count} years",
+    "bookAppointment": "Book Appointment"
+  }
+}

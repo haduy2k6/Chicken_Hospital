@@ -1,12 +1,10 @@
-import { Controller, Get, HttpCode, Post, Req, Res, UnauthorizedException, UseFilters, UseGuards } from '@nestjs/common';
+import { Controller, Get, HttpCode, Post, Req, Res, UseFilters, UseGuards } from '@nestjs/common';
 import { Throttle } from '@nestjs/throttler';
 import type { Request, Response } from 'express';
 import { GoogleCallbackFilter } from '../common/filters/google-callback.filter.js';
 import { clearAuthCookies, REFRESH_COOKIE, setAuthCookies } from '../common/utils/auth-cookie.util.js';
-import { bearerTokenFrom } from '../common/utils/request.util.js';
 import { frontUrl } from '../common/utils/safe-redirect.util.js';
 import { AuditService } from '../case-support/audit.service.js';
-import { AiAnalysisService } from '../case-support/ai-analysis.service.js';
 import { AuthService } from './auth.service.js';
 import type { OAuthRequest } from './auth.types.js';
 import { CurrentUser } from './decorators/current-user.decorator.js';
@@ -17,80 +15,88 @@ import { GoogleGuard } from './guards/google.guard.js';
 import { RefreshGuard } from './guards/refresh-token.guard.js';
 
 type GoogleCallbackRequest = OAuthRequest & { user: AuthUserDto };
-type RefreshUser = { userId: string; sid: string; refreshToken: string; sat?: number };
+type RefreshUser = { userId: string; sid: string; refreshToken: string };
+type AccessUser = { userId: string; sid?: string; role: AuthUserDto['role'] };
 
 @Controller('auth')
 export class AuthController {
   constructor(
     private readonly authService: AuthService,
-    private readonly aiAnalysisService: AiAnalysisService,
     private readonly audit: AuditService,
   ) {}
 
   @Get('google')
-  @Throttle({ default: { limit: 15, ttl: 60_000 } })
+  @Throttle({ default: { limit: 20, ttl: 60_000 } })
   @UseGuards(GoogleGuard)
   googleLogin(): void {}
 
   @Get('google/callback')
-  @Throttle({ default: { limit: 30, ttl: 60_000 } })
+  @Throttle({ default: { limit: 20, ttl: 60_000 } })
   @UseGuards(GoogleGuard)
   @UseFilters(GoogleCallbackFilter)
-  async googleCallback(@Req() req: GoogleCallbackRequest, @Res() res: Response) {
-    const siteRole = toSiteRole(req.user.role);
-    const refreshToken = await this.authService.startSession(req.user.userId);
-    setAuthCookies(res, refreshToken, siteRole);
-    void this.audit.log({ actorUserId: req.user.userId, action: 'auth.login_success', entityType: 'user', entityId: req.user.userId });
-    void this.aiAnalysisService.checkHealth();
-    return res.redirect(`${frontUrl(req.oauthLocale, siteRole)}?auth=success`);
+  async googleCallback(@Req() req: GoogleCallbackRequest, @Res() res: Response): Promise<void> {
+    const tokens = await this.authService.issueTokens(req.user.userId, req.user.role);
+    setAuthCookies(res, tokens.refreshToken!, toSiteRole(tokens.role ?? req.user.role));
+    void this.audit.log({
+      actorUserId: req.user.userId,
+      action: 'auth.login',
+      entityType: 'user',
+      entityId: req.user.userId,
+      metadata: { provider: 'google' },
+    });
+    res.redirect(frontUrl(req.oauthLocale, toSiteRole(req.user.role)));
+  }
+
+  @Post('refresh-token')
+  @Throttle({ default: { limit: 60, ttl: 60_000 } })
+  @UseGuards(AccessGuard)
+  async refreshAccess(@CurrentUser() user: AccessUser) {
+    return { accessToken: await this.authService.getAccessToken(user.userId, user.sid) };
   }
 
   @Post('refresh')
-  @HttpCode(200)
   @Throttle({ default: { limit: 30, ttl: 60_000 } })
   @UseGuards(RefreshGuard)
-  async refresh(@Req() req: Request & { user: RefreshUser }, @Res({ passthrough: true }) res: Response) {
-    const { userId, sid, refreshToken, sat } = req.user;
-    try {
-      const result = await this.authService.refreshTokens(userId, sid, refreshToken, sat);
-      const siteRole = toSiteRole(result.role);
-      if (result.refreshToken) setAuthCookies(res, result.refreshToken, siteRole);
-      void this.audit.log({ actorUserId: userId, action: 'auth.refresh_success', entityType: 'session', entityId: sid });
-      return { accessToken: result.accessToken, userId, role: siteRole, name: result.name, email: result.email, avatar: result.avatar };
-    } catch (error) {
-      if (error instanceof UnauthorizedException) {
-        clearAuthCookies(res);
-        void this.audit.log({ actorUserId: userId, action: 'auth.refresh_failed', entityType: 'session', entityId: sid });
-      }
-      throw error;
-    }
+  async refresh(@CurrentUser() user: RefreshUser, @Res({ passthrough: true }) res: Response) {
+    const [tokens, profile] = await Promise.all([
+      this.authService.refresh(user.refreshToken),
+      this.authService.getUserProfile(user.userId),
+    ]);
+    setAuthCookies(res, tokens.refreshToken!, toSiteRole(profile.role));
+    void this.audit.log({ actorUserId: user.userId, action: 'auth.refresh', entityType: 'session', entityId: user.sid });
+    return { ...profile, accessToken: tokens.accessToken };
   }
 
   @Post('logout')
-  @HttpCode(200)
-  async logout(@Req() req: Request, @Res({ passthrough: true }) res: Response) {
-    const payload = await this.authService.resolveLogoutPayload(req.cookies?.[REFRESH_COOKIE], bearerTokenFrom(req));
-    if (payload?.sub && payload.sid) {
-      await this.authService.logoutSession(payload.sub, payload.sid).catch(() => undefined);
-      void this.audit.log({ actorUserId: payload.sub, action: 'auth.logout', entityType: 'session', entityId: payload.sid });
+  @Throttle({ default: { limit: 30, ttl: 60_000 } })
+  @HttpCode(204)
+  async logout(@Req() request: Request, @Res({ passthrough: true }) res: Response): Promise<void> {
+    const refreshToken = request.cookies?.[REFRESH_COOKIE];
+    if (refreshToken) {
+      try {
+        const user = await this.authService.resolveRefreshSession(refreshToken);
+        await this.authService.logout(user.userId, user.sid);
+        void this.audit.log({ actorUserId: user.userId, action: 'auth.logout', entityType: 'session', entityId: user.sid });
+      } catch {
+      }
     }
     clearAuthCookies(res);
-    return { success: true, message: 'Đã đăng xuất thành công' };
   }
 
   @Post('logout-all')
-  @UseGuards(AccessGuard)
-  @HttpCode(200)
-  async logoutAll(@CurrentUser('userId') userId: string, @Res({ passthrough: true }) res: Response) {
-    await this.authService.logoutAll(userId);
+  @Throttle({ default: { limit: 10, ttl: 60_000 } })
+  @UseGuards(RefreshGuard)
+  @HttpCode(204)
+  async logoutAll(@CurrentUser() user: RefreshUser, @Res({ passthrough: true }) res: Response): Promise<void> {
+    await this.authService.logoutAll(user.userId);
+    void this.audit.log({ actorUserId: user.userId, action: 'auth.logout_all', entityType: 'user', entityId: user.userId });
     clearAuthCookies(res);
-    void this.audit.log({ actorUserId: userId, action: 'auth.logout_all', entityType: 'user', entityId: userId });
-    return { success: true, message: 'Đã đăng xuất khỏi mọi thiết bị' };
   }
 
-  @Get('me')
+  @Get('profile')
+  @Throttle({ default: { limit: 60, ttl: 60_000 } })
   @UseGuards(AccessGuard)
-  getProfile(@CurrentUser() user: AuthUserDto) {
-    return { userId: user.userId, role: toSiteRole(user.role), name: user.name, email: user.email, avatar: user.avatar };
+  async getProfile(@CurrentUser() user: AccessUser) {
+    return this.authService.getUserProfile(user.userId);
   }
 }

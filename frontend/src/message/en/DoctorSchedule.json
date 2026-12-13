@@ -1,0 +1,10 @@
+{
+  "workSchedule": "Weekly Work Schedule",
+  "upcomingAppointments": "Upcoming Appointments",
+  "morning": "Morning",
+  "afternoon": "Afternoon",
+  "casesCount": "{count}/{max} cases",
+  "saveWeek": "Save this week schedule",
+  "saved": "Saved.",
+  "noAppointments": "No upcoming appointments."
+}

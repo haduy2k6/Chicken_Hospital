@@ -1,0 +1,9 @@
+{
+  "badge": "Chuyên khoa Tim Mạch & Huyết Học",
+  "title": "Tầm Soát Nguy Cơ Tim Mạch & Phân Tích Sóng Điện Tim",
+  "subtitle": "Ứng dụng học sâu đánh giá nguy cơ nhồi máu cơ tim, xơ vữa động mạch vành và rối loạn nhịp tim qua mô hình tính điểm nguy cơ đa biến kết hợp phân tích điện tâm đồ (ECG).",
+  "tag1": "Nhận diện sớm cơn thiếu máu cơ tim",
+  "tag2": "Quét sóng P-QRS-T tìm rung nhĩ",
+  "tag3": "Phòng ngừa nguy cơ đột quỵ não",
+  "unavailableNotice": "Biểu mẫu tiếp nhận và quy trình phân tích tim mạch đang được hoàn thiện. Hiện hệ thống chưa nhận hồ sơ chuyên khoa này."
+}

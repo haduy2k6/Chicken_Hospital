@@ -1,0 +1,21 @@
+{
+  "Section4": {
+    "actionTitle": "Đội ngũ Chuyên gia & Hội đồng Chuyên môn",
+    "title": {
+      "present": "Chung lòng bảo vệ sức khỏe cộng đồng",
+      "param1": "Hội chẩn đa chuyên khoa",
+      "param2": "Chịu trách nhiệm y khoa",
+      "param3": "Ứng dụng AI chuẩn quốc tế"
+    },
+    "value": {
+      "present": "Sự kết hợp giữa chuyên môn sâu sắc của các bác sĩ đầu ngành và công nghệ AI tiên tiến.",
+      "param1": "Hội đồng y bác sĩ Tai Mũi Họng, Ung bướu và Thận Tiết niệu cùng tham gia đánh giá các ca bệnh phức tạp.",
+      "param2": "Mọi phác đồ can thiệp và chỉ định lâm sàng đều được bác sĩ chuyên khoa kiểm duyệt và ký xác nhận chính thức.",
+      "param3": "Dữ liệu và mô hình AI được kiểm định liên tục theo các tiêu chuẩn y tế quốc tế khắt khe."
+    },
+    "viewAll": "Xem tất cả danh sách bác sĩ chuyên khoa",
+    "experience": "Kinh nghiệm:",
+    "years": "{count} năm",
+    "bookAppointment": "Đặt lịch khám"
+  }
+}

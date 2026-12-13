@@ -1,0 +1,36 @@
+{
+  "title": "Explore our health library",
+  "viewMore": "View more",
+  "columns": {
+    "symptoms": {
+      "title": "Symptoms",
+      "items": {
+        "chest_pain": "Chest pain",
+        "palpitations": "Heart palpitations",
+        "swollen_legs": "Swollen legs or face",
+        "flank_pain": "Flank pain",
+        "neck_lump": "Lump in the neck"
+      }
+    },
+    "conditions": {
+      "title": "Conditions",
+      "items": {
+        "nasopharyngeal_cancer": "Nasopharyngeal cancer",
+        "ckd": "Chronic kidney disease",
+        "kidney_stones": "Kidney stones",
+        "nephrotic_syndrome": "Nephrotic syndrome",
+        "hypertension": "High blood pressure"
+      }
+    },
+    "treatments": {
+      "title": "Treatments & tests",
+      "items": {
+        "egfr_test": "eGFR test",
+        "nasal_endoscopy": "Nasopharyngeal endoscopy",
+        "ecg": "Electrocardiogram (ECG)",
+        "kidney_ultrasound": "Kidney ultrasound",
+        "dialysis": "Dialysis"
+      }
+    }
+  }
+}

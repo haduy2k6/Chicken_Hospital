@@ -9,9 +9,7 @@ import { CaseStatus, MedicalCase } from '../entities/medical-case.entity.js';
 import { Referral } from '../entities/referral.entity.js';
 import { Specialty } from '../entities/specialty.entity.js';
 import { AuditService } from '../case-support/audit.service.js';
-import { INTAKE } from '../case-support/intake-schema.js';
 import { StorageService } from '../case-support/storage.service.js';
-import { doctorLabel } from '../common/utils/doctor-label.util.js';
 import { RedisUser } from '../redis/redis.service.js';
 import { SchedulingService } from '../scheduling/scheduling.service.js';
 import type { QueueQueryDto, ReviewCaseDto } from './dto/doctor.dto.js';
@@ -19,8 +17,14 @@ import { DOCTOR_CACHE } from './doctor.types.js';
 import type { DoctorCtx } from './doctor.types.js';
 
 const FORM_VERSION = 1;
+// Triệu chứng ung bướu là các trường Yes/No ở nhóm triệu chứng trong intake oncology.
+const SYMPTOM_KEYS_BY_SPECIALTY: Record<string, readonly string[]> = {
+  oncology: ['lesions', 'bleeding', 'swallowing', 'patches'],
+};
 const QUEUE_LIMIT = 100;
-const OPEN = [CaseStatus.PENDING, CaseStatus.ESCALATED];                                            
+const OPEN = [CaseStatus.PENDING, CaseStatus.ESCALATED];
+const doctorLabel = (doctor: DoctorProfile): string =>
+  `${doctor.degree ? `${doctor.degree} ` : ''}${doctor.user?.name ?? 'Bác sĩ'}`.trim();                                            
 
 const REFERRED_TO_ME = `EXISTS (
   SELECT 1 FROM referrals r
@@ -126,14 +130,13 @@ export class DoctorService {
     const rows = await this.ds.getRepository(AiAnalysis)
       .createQueryBuilder('a')
       .select('a.caseId', 'caseId')
-      .addSelect('COUNT(*) FILTER (WHERE a.status = :done)', 'done')
-      .addSelect('COUNT(*) FILTER (WHERE a.status = :failed)', 'failed')
+      .addSelect(`SUM(CASE WHEN a.status = '${AnalysisStatus.COMPLETED}' THEN 1 ELSE 0 END)`, 'done')
+      .addSelect(`SUM(CASE WHEN a.status = '${AnalysisStatus.FAILED}' THEN 1 ELSE 0 END)`, 'failed')
       .addSelect('COUNT(*)', 'total')
       .where('a.caseId IN (:...ids)', { ids: caseIds })
-      .setParameters({ done: AnalysisStatus.COMPLETED, failed: AnalysisStatus.FAILED })
       .groupBy('a.caseId')
       .getRawMany<{ caseId: string; done: string; failed: string; total: string }>();
-    return new Map(rows.map((r) => [r.caseId, aiStatusOf(+r.done, +r.failed, +r.total)]));
+    return new Map(rows.map((r) => [r.caseId, aiStatusOf(Number(r.done), Number(r.failed), Number(r.total))]));
   }
 
   async getPatientQueue(d: DoctorCtx, q: QueueQueryDto) {
@@ -180,12 +183,12 @@ export class DoctorService {
   private caseImages(caseId: string) {
     return this.ds.getRepository(CaseImage).find({
       where: { caseId },
+      relations: { analyses: true },
+      order: { createdAt: 'ASC' },
       select: {
         id: true, kind: true, storageKey: true, createdAt: true,
         analyses: { id: true, status: true, riskScore: true, predictedLabel: true, gradcamStorageKey: true, createdAt: true },
       },
-      relations: { analyses: true },
-      order: { createdAt: 'ASC' },
     });
   }
 
@@ -215,7 +218,7 @@ export class DoctorService {
           : undefined,
       };
     }));
-    const symptomKeys = INTAKE[c.specialty.code]?.symptomKeys ?? [];
+    const symptomKeys = SYMPTOM_KEYS_BY_SPECIALTY[c.specialty.code] ?? [];
 
     return {
       id: c.id,

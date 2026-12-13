@@ -1,0 +1,20 @@
+{
+  "badge": "Khu vực bác sĩ chuyên khoa",
+  "title": "Hàng đợi ca khám",
+  "doctorLabel": "Bác sĩ:",
+  "fallbackDoctor": "Bác sĩ chuyên khoa",
+  "pendingCount": "{count} ca đang chờ đánh giá",
+  "noPending": "Không còn ca nào chờ đánh giá",
+  "loading": "Đang tải...",
+  "refresh": "Làm mới danh sách",
+  "closeToast": "Đóng thông báo",
+  "toast": {
+    "escalated": "Đã chuyển tuyến ca #{caseId}. Ca không còn trong danh sách của bạn.",
+    "reviewed": "Đã lưu kết luận cho ca #{caseId}."
+  },
+  "errors": {
+    "submit": "Không gửi được kết luận. Hãy thử lại.",
+    "queueLoad": "Không tải được danh sách ca bệnh.",
+    "detailLoad": "Không tải được hồ sơ ca bệnh."
+  }
+}

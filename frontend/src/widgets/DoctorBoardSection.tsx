@@ -2,6 +2,7 @@ import { useTranslations } from "next-intl";
 import { Link } from "@/src/i18n/routing";
 import { APP_ROUTES } from "@/src/shared/config/routes.config";
 import { Bandage, Dna, Pill, Play } from "lucide-react";
+import { headingDisplay, sectionPadWide, sectionPy } from "./sectionStyles";
 
 const { ONCOLOGY, NEPHROLOGY, CARDIOLOGY } = APP_ROUTES.SPECIALTIES;
 
@@ -50,10 +51,10 @@ export default function HealthLibrarySection() {
   return (
     <section
       id="health-library"
-      className="w-full py-12 sm:py-16 px-4 sm:px-[5%] lg:px-[7%] bg-white text-[#003a78]"
+      className={`${sectionPadWide} ${sectionPy} bg-white text-[#003a78]`}
     >
       <div className="mx-auto max-w-7xl flex flex-col gap-8 sm:gap-12">
-        <h2 className="text-3xl sm:text-5xl lg:text-6xl font-medium leading-[1.2] tracking-tight">
+        <h2 className={headingDisplay}>
           {t("title")}
         </h2>
 

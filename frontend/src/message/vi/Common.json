@@ -1,0 +1,26 @@
+{
+  "errors": {
+    "generic": "Đã có lỗi xảy ra",
+    "conflict": {
+      "SLOT_TAKEN": "Khung giờ hẹn đã có lịch hoặc bác sĩ đã đủ 3 ca trong ngày. Hãy chọn giờ khác.",
+      "VERSION_CONFLICT": "Ca bệnh vừa được cập nhật ở nơi khác. Hãy xem lại nội dung mới rồi gửi lại.",
+      "QUOTA_BLOCKED": "Bạn đã dùng hết 4 lượt gửi. Hãy xóa một hồ sơ cũ ở trang Lịch khám để gửi hồ sơ mới.",
+      "CONFIRM_NAME_REQUIRED": "Hồ sơ này đã chuyển tuyến hoặc có lịch khám. Nhập đúng họ tên bạn để xác nhận xóa."
+    }
+  },
+  "ai": {
+    "malignant": "Mô hình ghi nhận tín hiệu cần bác sĩ đánh giá",
+    "benign": "Mô hình chưa ghi nhận tín hiệu; không loại trừ bệnh",
+    "unknown": "Đã có đầu ra từ mô hình"
+  },
+  "code": "Mã hồ sơ",
+  "retry": "Tải lại",
+  "male": "Nam",
+  "female": "Nữ",
+  "other": "Khác",
+  "status": {
+    "pending": "Chờ xử lý",
+    "reviewed": "Đã xử lý",
+    "escalated": "Đã chuyển tuyến"
+  }
+}

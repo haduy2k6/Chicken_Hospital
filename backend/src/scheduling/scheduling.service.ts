@@ -9,8 +9,10 @@ import { AuditService } from '../case-support/audit.service.js';
 import {
   SESSION_HOURS, WorkSession, addDays, isIsoDate, sessionOf, toVnDate, vnDateTime,
 } from '../common/utils/app-time.util.js';
-import { doctorLabel } from '../common/utils/doctor-label.util.js';
 import type { AvailableDoctorsQuery, BookAppointmentDto, SetAvailabilityDto } from './dto/scheduling.dto.js';
+
+const doctorLabel = (doctor: DoctorProfile): string =>
+  `${doctor.degree ? `${doctor.degree} ` : ''}${doctor.user?.name ?? 'Bác sĩ'}`.trim();
 
 const ACTIVE = [AppointmentStatus.SCHEDULED, AppointmentStatus.CONFIRMED];
 const COUNTED = Not(AppointmentStatus.CANCELLED);
@@ -154,23 +156,46 @@ export class SchedulingService {
     const rows = await this.ds.getRepository(DoctorAvailability).find({
       where: { workDate: q.date, doctor: { isVerified: true, specialties: { id: c.specialtyId } } },
       relations: { doctor: { user: true } },
+      select: {
+        doctorId: true,
+        session: true,
+        doctor: {
+          id: true,
+          degree: true,
+          hospital: true,
+          experienceYears: true,
+          bio: true,
+          maxAppointmentsPerDay: true,
+          user: { name: true },
+        },
+      },
     });
     if (!rows.length) return [];
 
-    const ids = [...new Set(rows.map((r) => r.doctorId))];
+    const byDoctor = new Map<string, DoctorAvailability[]>();
+    for (const row of rows) {
+      const list = byDoctor.get(row.doctorId);
+      if (list) list.push(row); else byDoctor.set(row.doctorId, [row]);
+    }
+    const ids = [...byDoctor.keys()];
+
     const booked = await this.ds.getRepository(Appointment).find({
       where: { doctorId: In(ids), appointmentDate: q.date, status: COUNTED },
       select: { doctorId: true, scheduledAt: true },
     });
+    const takenByDoctor = new Map<string, Set<number>>();
+    for (const b of booked) {
+      let set = takenByDoctor.get(b.doctorId);
+      if (!set) { set = new Set<number>(); takenByDoctor.set(b.doctorId, set); }
+      set.add(b.scheduledAt.getTime());
+    }
 
     const out = [];
-    for (const id of ids) {
-      const mine = rows.filter((r) => r.doctorId === id);
+    for (const [id, mine] of byDoctor) {
       const doc = mine[0].doctor;
-      const taken = booked.filter((b) => b.doctorId === id);
-      if (taken.length >= doc.maxAppointmentsPerDay) continue;
+      const takenSet = takenByDoctor.get(id) ?? new Set<number>();
+      if (takenSet.size >= doc.maxAppointmentsPerDay) continue;
 
-      const takenSet = new Set(taken.map((t) => t.scheduledAt.getTime()));
       const sessions = mine.map((r) => r.session).filter((s) => this.pickSlot(q.date, s, takenSet));
       if (!sessions.length) continue;
 

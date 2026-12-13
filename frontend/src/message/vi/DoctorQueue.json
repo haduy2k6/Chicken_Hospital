@@ -1,0 +1,34 @@
+{
+  "filter": {
+    "label": "Bộ lọc",
+    "status": "Trạng thái:",
+    "specialty": "Chuyên khoa:"
+  },
+  "status": {
+    "all": "Tất cả",
+    "pending": "Đang chờ",
+    "reviewed": "Đã duyệt",
+    "escalated": "Chuyển tuyến"
+  },
+  "specialty": {
+    "all": "Mọi khoa",
+    "oncology": "Ung bướu",
+    "nephrology": "Thận - Tiết niệu",
+    "cardiology": "Tim mạch"
+  },
+  "count": "{count} ca",
+  "caseId": "Mã ca: #{id}",
+  "age": "{age} tuổi",
+  "viewCase": "Xem hồ sơ và đánh giá",
+  "loading": "Đang tải danh sách ca bệnh...",
+  "empty": {
+    "title": "Không có ca bệnh khớp bộ lọc hiện tại",
+    "hint": "Đổi trạng thái hoặc chuyên khoa để xem ca khác."
+  },
+  "ai": {
+    "processing": "AI đang phân tích",
+    "failed": "AI phân tích lỗi",
+    "noScore": "Chưa có điểm AI",
+    "score": "Điểm model: {score}%"
+  }
+}

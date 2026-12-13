@@ -1,0 +1,80 @@
+{
+  "badge": "Chronic kidney disease screening (CKD-EPI)",
+  "title": "Online Kidney Function Assessment",
+  "subtitle": "Enter your test results to estimate glomerular filtration rate (eGFR, CKD-EPI) and send the case to a nephrologist for review.",
+  "fields": {
+    "age": "Age (years)",
+    "gender": "Gender",
+    "creatinine": "Serum creatinine (mg/dL)",
+    "proteinuria": "Proteinuria",
+    "systolic": "Systolic blood pressure (mmHg)",
+    "diastolic": "Diastolic blood pressure (mmHg)"
+  },
+  "options": {
+    "proteinuria": {
+      "negative": "Negative",
+      "trace": "Trace",
+      "1plus": "1+ (30 mg/dL)",
+      "2plus": "2+ (100 mg/dL)",
+      "3plus": "3+ (300 mg/dL or higher)"
+    }
+  },
+  "calculate": "Calculate eGFR",
+  "result": {
+    "title": "Kidney filtration assessment result",
+    "unit": "mL/min/1.73m²",
+    "disclaimer": "* This result supports screening only. Submit your case for a nephrologist assessment.",
+    "viewRecords": "View my records"
+  },
+  "send": "Send case to nephrologist",
+  "sendSignIn": "Sign in to send your case to a nephrologist",
+  "errors": {
+    "notPatient": "Only patient accounts can submit cases."
+  },
+  "sent": "Case sent to the nephrologist.",
+  "stages": {
+    "g1": {
+      "stage": "Normal / mild kidney damage with normal eGFR (G1)",
+      "recommendations": [
+        "Maintain a daily intake of 2 - 2.5 litres of water",
+        "Have a health check-up every 12 months"
+      ]
+    },
+    "g2": {
+      "stage": "Mildly decreased glomerular filtration rate (CKD G2)",
+      "recommendations": [
+        "Keep blood pressure strictly below 130/80 mmHg",
+        "Reduce salt intake (under 5g/day) and limit ultra-processed foods",
+        "Schedule a follow-up and repeat serum creatinine in 3 - 6 months"
+      ]
+    },
+    "g3a": {
+      "stage": "Mild to moderate decrease in filtration rate (CKD G3a)",
+      "recommendations": [
+        "See a nephrologist to identify the underlying cause",
+        "Measure the urine albumin/creatinine ratio (ACR) over 24 hours",
+        "Adjust doses of medicines cleared by the kidneys"
+      ]
+    },
+    "g3b": {
+      "stage": "Moderate to severe decrease in filtration rate (CKD G3b)",
+      "recommendations": [
+        "Get a referral to a nephrologist",
+        "Manage complications such as anaemia, metabolic acidosis and bone mineral disorders"
+      ]
+    },
+    "g4": {
+      "stage": "Severely decreased kidney function (CKD G4)",
+      "recommendations": [
+        "Arrange a specialist consultation to plan dialysis or transplantation",
+        "Follow a strict potassium, phosphate and protein restricted diet"
+      ]
+    },
+    "g5": {
+      "stage": "End-stage kidney disease (CKD G5 / ESRD)",
+      "recommendations": [
+        "Renal replacement therapy is indicated (haemodialysis / peritoneal dialysis / transplant)"
+      ]
+    }
+  }
+}

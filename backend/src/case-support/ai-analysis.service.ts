@@ -4,6 +4,7 @@ import { ConfigService } from '@nestjs/config';
 import { Cron } from '@nestjs/schedule';
 import { InjectRepository } from '@nestjs/typeorm';
 import { DataSource, In, LessThan, Repository } from 'typeorm';
+import { CircuitOpenError, ResilienceService, type ResiliencePolicy } from '@nestjs/resilience';
 import { Redis } from '@upstash/redis';
 import { AiAnalysis, AnalysisStatus } from '../entities/ai-analysis.entity.js';
 import { UPSTASH_REDIS } from '../redis/redis.provider.js';
@@ -50,12 +51,7 @@ const backoffMs = (attempt: number) => Math.round(Math.random() * Math.min(60_00
 
 const REDIS_QUEUE_KEY = 'ai:queue:jobs';
 const REDIS_LOCK_KEY = 'ai:lock:dispatcher';
-const REDIS_CB_STATE_KEY = 'ai:circuit:state';
-const REDIS_CB_OPEN_UNTIL_KEY = 'ai:circuit:open_until';
-const REDIS_CB_FAILURES_KEY = 'ai:circuit:failures';
 const REDIS_JOB_PREFIX = 'ai:job:';
-
-type CircuitState = 'CLOSED' | 'OPEN' | 'HALF_OPEN';
 
 @Injectable()
 export class AiAnalysisService {
@@ -69,15 +65,11 @@ export class AiAnalysisService {
   private readonly maxRetry: number;
   private readonly failAfterMs: number;
   private readonly circuitBaseMs: number;
-  private readonly circuitMaxMs: number;
+  private readonly aiPolicy: ResiliencePolicy;
   private readonly healthTimeoutMs: number;
   private readonly lockTtlSec: number;
   private healthCheckPromise: Promise<boolean> | null = null;
   private readonly releaseLockScript: { exec(keys: string[], args: string[]): Promise<number> };
-
-  private cbState: CircuitState = 'CLOSED';
-  private cbOpenUntil = 0;
-  private cbFailures = 0;
 
   private isWorkerActive = false;
   private inMemoryQueue: string[] = [];
@@ -90,6 +82,7 @@ export class AiAnalysisService {
     private readonly dataSource: DataSource,
     private readonly storage: StorageService,
     @Inject(UPSTASH_REDIS) private readonly redis: Redis,
+    resilience: ResilienceService,
   ) {
     const num = (key: string, fallback: number) => {
       const value = Number(config.get(key));
@@ -104,7 +97,18 @@ export class AiAnalysisService {
     this.maxRetry = Math.floor(num('AI_MAX_RETRY', 2));
     this.failAfterMs = num('AI_FAIL_AFTER_MS', 45 * 60 * 1000);
     this.circuitBaseMs = num('AI_CIRCUIT_BASE_OPEN_MS', 60_000);
-    this.circuitMaxMs = num('AI_CIRCUIT_MAX_OPEN_MS', 600_000);
+    this.aiPolicy = resilience.create(
+      {
+        timeout: this.submitTimeoutMs,
+        circuitBreaker: {
+          failureRateThreshold: num('AI_CIRCUIT_FAILURE_RATE', 50),
+          minimumCalls: Math.floor(num('AI_CIRCUIT_MIN_CALLS', 5)),
+          slidingWindow: { type: 'count', size: 10 },
+          openDuration: this.circuitBaseMs,
+        },
+      },
+      'ai-dispatch',
+    );
     this.healthTimeoutMs = num('AI_HEALTH_TIMEOUT_MS', 80_000);
     this.lockTtlSec = Math.max(1, Math.ceil(num('AI_DISPATCH_LOCK_TTL_SEC', 300)));
     this.releaseLockScript = this.redis.createScript<number>(
@@ -171,70 +175,6 @@ export class AiAnalysisService {
     }
   }
 
-  private async isCircuitOpen(): Promise<boolean> {
-    try {
-      const [remoteState, remoteUntil, remoteFailures] = await Promise.all([
-        this.redis.get<string>(REDIS_CB_STATE_KEY),
-        this.redis.get<string | number>(REDIS_CB_OPEN_UNTIL_KEY),
-        this.redis.get<string | number>(REDIS_CB_FAILURES_KEY),
-      ]);
-      if (remoteState) this.cbState = remoteState as CircuitState;
-      if (remoteUntil) this.cbOpenUntil = Number(remoteUntil);
-      if (remoteFailures !== null) this.cbFailures = Number(remoteFailures) || 0;
-    } catch {
-    }
-
-    if (this.cbState === 'OPEN') {
-      const now = Date.now();
-      if (now < this.cbOpenUntil) {
-        return true;
-      }
-      this.cbState = 'HALF_OPEN';
-      void this.syncCircuitState('HALF_OPEN', 0, this.cbFailures);
-      this.logger.log('Circuit Breaker chuyển sang HALF-OPEN. Sẽ kiểm tra GET /health trước khi gửi job.');
-      return false;
-    }
-
-    return false;
-  }
-
-  private async tripCircuitBreaker(reason: string): Promise<void> {
-    this.cbFailures += 1;
-    const ceiling = Math.min(
-      this.circuitMaxMs,
-      this.circuitBaseMs * Math.pow(2, Math.max(0, this.cbFailures - 1)),
-    );
-    const duration = Math.round(ceiling * (0.5 + Math.random() / 2));
-    this.cbOpenUntil = Date.now() + duration;
-    this.cbState = 'OPEN';
-
-    this.logger.warn(
-      `AI Circuit Breaker BẬT (OPEN) trong ${(duration / 1000).toFixed(1)}s (lần lỗi ${this.cbFailures}) do: ${reason}`,
-    );
-    await this.syncCircuitState('OPEN', this.cbOpenUntil, this.cbFailures, Math.ceil(this.circuitMaxMs / 1000) + 60);
-  }
-
-  private async onDispatchSuccess(): Promise<void> {
-    if (this.cbState !== 'CLOSED' || this.cbFailures > 0) {
-      this.cbState = 'CLOSED';
-      this.cbFailures = 0;
-      this.cbOpenUntil = 0;
-      await this.syncCircuitState('CLOSED', 0, 0);
-      this.logger.log('Circuit Breaker ĐÃ ĐÓNG (CLOSED). AI Service phản hồi bình thường.');
-    }
-  }
-
-  private async syncCircuitState(state: CircuitState, openUntil: number, failures: number, ttlSeconds = 300): Promise<void> {
-    try {
-      const p = this.redis.pipeline();
-      p.set(REDIS_CB_STATE_KEY, state, { ex: ttlSeconds });
-      p.set(REDIS_CB_OPEN_UNTIL_KEY, String(openUntil), { ex: ttlSeconds });
-      p.set(REDIS_CB_FAILURES_KEY, String(failures), { ex: ttlSeconds });
-      await p.exec();
-    } catch {
-    }
-  }
-
   async checkHealth(): Promise<boolean> {
     if (!this.baseUrl) return false;
     if (this.healthCheckPromise) return this.healthCheckPromise;
@@ -296,25 +236,11 @@ export class AiAnalysisService {
     this.isWorkerActive = true;
     try {
       for (let sent = 0; sent < this.batchPerRun; sent++) {
-        if (await this.isCircuitOpen()) {
-          this.logger.log('Circuit Breaker đang MỞ (OPEN). Tạm dừng gửi job AI.');
-          break;
-        }
+        const next = await this.getNextJob();
+        if (!next) break;
 
-        if (this.cbState === 'HALF_OPEN' && !(await this.checkHealth())) {
-          await this.tripCircuitBreaker('Health check thất bại trong trạng thái HALF-OPEN');
-          break;
-        }
-
-        const job = await this.getNextJob();
-        if (!job) break;
-
-        const result = await this.dispatchOne(job);
-        if (result.type === 'accepted') await this.onDispatchSuccess();
-        if (result.type === 'circuit_trip') {
-          await this.tripCircuitBreaker(result.error ?? 'Lỗi kết nối / 503');
-          break;
-        }
+        const result = await this.dispatchOne(next.job, next.meta);
+        if (result.type === 'circuit_trip') break;
 
         await sleep(this.pacingMs);
       }
@@ -342,7 +268,7 @@ export class AiAnalysisService {
     return cooled && (meta.nextAttemptAt === null || now >= meta.nextAttemptAt);
   }
 
-  private async getNextJob(): Promise<AnalysisJob | null> {
+  private async getNextJob(): Promise<{ job: AnalysisJob; meta: RedisJobMeta } | null> {
     const now = Date.now();
 
     while (true) {
@@ -350,10 +276,11 @@ export class AiAnalysisService {
       if (!poppedId) break;
 
       const meta = await this.getJobMeta(poppedId);
-      const dbRow = await this.repo.findOne({ where: { id: poppedId } });
-      if (dbRow?.status === AnalysisStatus.PROCESSING && meta && this.canDispatch(meta, now)) {
-        return this.jobOf(meta);
-      }
+      if (!meta || !this.canDispatch(meta, now)) continue;
+
+      const dbRow = await this.repo.findOne({ where: { id: poppedId }, select: { id: true, status: true } });
+      if (dbRow?.status === AnalysisStatus.PROCESSING) return { job: this.jobOf(meta), meta };
+      await this.deleteJobMeta(poppedId);
     }
 
     const stuck = await this.repo.find({
@@ -361,11 +288,18 @@ export class AiAnalysisService {
       relations: { image: true },
       order: { createdAt: 'ASC' },
       take: 15,
+      select: {
+        id: true,
+        caseId: true,
+        status: true,
+        createdAt: true,
+        image: { id: true, storageKey: true, mimeType: true },
+      },
     });
 
     for (const a of stuck) {
       if (!a.image) continue;
-      const meta = await this.getJobMeta(a.id) ?? {
+      const meta = (await this.getJobMeta(a.id)) ?? {
         analysisId: a.id,
         caseId: a.caseId,
         imageKey: a.image.storageKey,
@@ -376,34 +310,33 @@ export class AiAnalysisService {
         nextAttemptAt: null,
       };
 
-      if (meta.subStatus === 'dispatched' && meta.retryCount >= this.maxRetry
-        && now - (meta.dispatchedAt ?? 0) >= this.resubmitCooldownMs) {
+      if (meta.subStatus === 'dispatched' && meta.retryCount >= this.maxRetry && now - (meta.dispatchedAt ?? 0) >= this.resubmitCooldownMs) {
         await this.markFailed(a.id, `Vượt quá số lần thử lại tối đa (${this.maxRetry} lần)`);
-        await this.deleteJobMeta(a.id);
         continue;
       }
       if (!this.canDispatch(meta, now)) continue;
       if (meta.dispatchedAt === null && meta.retryCount === 0 && !this.inMemoryJobMeta.has(a.id)) {
         await this.saveJobMeta(a.id, meta);
       }
-      return this.jobOf(meta);
+      return { job: this.jobOf(meta), meta };
     }
 
     return null;
   }
 
-  private async dispatchOne(job: AnalysisJob): Promise<{ type: 'accepted' | 'circuit_trip' | 'fatal' | 'skipped'; error?: string }> {
+  private async dispatchOne(job: AnalysisJob, knownMeta?: RedisJobMeta): Promise<{ type: 'accepted' | 'circuit_trip' | 'fatal' | 'skipped'; error?: string }> {
     if (!this.baseUrl || !this.apiKey) {
       await this.markFailed(job.analysisId, 'AI_SERVICE_URL / AI_SERVICE_KEY chưa được cấu hình');
       return { type: 'fatal' };
     }
 
-    const current = await this.repo.findOne({ where: { id: job.analysisId } });
+    const current = await this.repo.findOne({ where: { id: job.analysisId }, select: { id: true, status: true } });
     if (!current || current.status !== AnalysisStatus.PROCESSING) {
+      await this.deleteJobMeta(job.analysisId);
       return { type: 'skipped' };
     }
 
-    const meta = (await this.getJobMeta(job.analysisId)) ?? {
+    const meta = knownMeta ?? (await this.getJobMeta(job.analysisId)) ?? {
       ...job,
       subStatus: 'pending' as const,
       dispatchedAt: null,
@@ -426,23 +359,27 @@ export class AiAnalysisService {
     };
 
     try {
-      this.logger.log(`Gửi job AI ${job.analysisId} đến ${this.baseUrl}/jobs (lần gửi ${meta.retryCount + 1})`);
-      const res = await fetch(`${this.baseUrl}/jobs`, {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json', 'X-AI-Key': this.apiKey },
-        body: JSON.stringify({
-          analysis_id: job.analysisId,
-          case_id: job.caseId,
-          image_key: job.imageKey,
-          mime_type: job.mimeType,
-          gradcam_key: gradcamKeyFor(job.caseId, job.analysisId),
-        }),
-        signal: AbortSignal.timeout(this.submitTimeoutMs),
+      const status = await this.aiPolicy.execute(async () => {
+        this.logger.log(`Gửi job AI ${job.analysisId} đến ${this.baseUrl}/jobs (lần gửi ${meta.retryCount + 1})`);
+        const res = await fetch(`${this.baseUrl}/jobs`, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json', 'X-AI-Key': this.apiKey ?? '' },
+          body: JSON.stringify({
+            analysis_id: job.analysisId,
+            case_id: job.caseId,
+            image_key: job.imageKey,
+            mime_type: job.mimeType,
+            gradcam_key: gradcamKeyFor(job.caseId, job.analysisId),
+          }),
+          signal: AbortSignal.timeout(this.submitTimeoutMs),
+        });
+        this.logger.log(`AI phản hồi job ${job.analysisId}: HTTP ${res.status}`);
+        if (res.status === 202) return res.status;
+        if (res.status >= 400 && res.status < 500 && res.status !== 408 && res.status !== 429) return res.status;
+        throw Object.assign(new Error(`Dịch vụ AI lỗi HTTP ${res.status}`), { status: res.status });
       });
 
-      this.logger.log(`AI phản hồi job ${job.analysisId}: HTTP ${res.status}`);
-
-      if (res.status === 202) {
+      if (status === 202) {
         meta.subStatus = 'dispatched';
         meta.dispatchedAt = Date.now();
         meta.retryCount = 0;
@@ -451,17 +388,14 @@ export class AiAnalysisService {
         return { type: 'accepted' };
       }
 
-      if (res.status === 503 || res.status === 429 || res.status === 408) {
-        return retryable(`Dịch vụ AI trả về HTTP ${res.status}`);
-      }
-
-      if (res.status >= 400 && res.status < 500) {
-        await this.markFailed(job.analysisId, `Dịch vụ AI từ chối job (HTTP ${res.status})`);
-        return { type: 'fatal' };
-      }
-
-      return retryable(`Dịch vụ AI lỗi máy chủ HTTP ${res.status}`);
+      await this.markFailed(job.analysisId, `Dịch vụ AI từ chối job (HTTP ${status})`);
+      return { type: 'fatal' };
     } catch (err) {
+      if (err instanceof CircuitOpenError) {
+        this.logger.warn(`Circuit breaker AI đang mở, xóa yêu cầu AI ${job.analysisId}: ${err.message}`);
+        await this.deleteAiRequest(job.analysisId);
+        return { type: 'circuit_trip' as const, error: err.message };
+      }
       const errorMsg = (err as Error).message;
       this.logger.warn(`Gửi job ${job.analysisId} thất bại: ${errorMsg}`);
       return retryable(errorMsg);
@@ -531,6 +465,16 @@ export class AiAnalysisService {
     await this.refreshCaseScore(analysis.caseId);
   }
 
+  private async deleteAiRequest(analysisId: string): Promise<void> {
+    this.inMemoryQueue = this.inMemoryQueue.filter((id) => id !== analysisId);
+    await this.deleteJobMeta(analysisId);
+    try {
+      await this.repo.delete({ id: analysisId });
+    } catch (err) {
+      this.logger.error(`Không xóa được yêu cầu AI ${analysisId}: ${(err as Error).message}`);
+    }
+  }
+
   private async markFailed(analysisId: string, message: string): Promise<void> {
     try {
       await this.repo.update(
@@ -562,8 +506,6 @@ export class AiAnalysisService {
 
       const pendingCount = await this.repo.count({ where: { status: AnalysisStatus.PROCESSING } });
       if (pendingCount === 0) return;
-
-      if (await this.isCircuitOpen()) return;
 
       void this.triggerWorker();
     } catch (err) {

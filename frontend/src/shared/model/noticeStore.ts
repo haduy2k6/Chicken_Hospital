@@ -6,6 +6,7 @@ export interface Notice {
   id: string;
   tone: NoticeTone;
   message: string;
+  duration: number;
 }
 
 interface NoticeState {
@@ -15,6 +16,13 @@ interface NoticeState {
 }
 
 const nextId = () => `${Date.now()}-${Math.random().toString(36).slice(2, 8)}`;
+
+const DURATION: Record<NoticeTone, number> = {
+  info: 3200,
+  success: 2600,
+  warning: 4200,
+  error: 4800,
+};
 
 export const useNoticeStore = create<NoticeState>((set) => ({
   notices: [],
@@ -27,6 +35,6 @@ export const useNoticeStore = create<NoticeState>((set) => ({
   dismiss: (id) => set((s) => ({ notices: s.notices.filter((n) => n.id !== id) })),
 }));
 
-export const notify = (tone: NoticeTone, message: string): void => {
-  useNoticeStore.getState().push({ tone, message });
+export const notify = (tone: NoticeTone, message: string, duration?: number): void => {
+  useNoticeStore.getState().push({ tone, message, duration: duration ?? DURATION[tone] });
 };

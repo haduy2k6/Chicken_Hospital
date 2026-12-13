@@ -1,0 +1,65 @@
+{
+  "profileOf": "Profile of {name}",
+  "defaultPatient": "Patient",
+  "patientAccount": "Patient Account",
+  "usedQuota": "Used {used}/{max} submissions",
+  "quotaBlocked": "You have used all 4 submissions. Delete an old case from the list below to submit a new one.",
+  "newScreening": "New Screening",
+  "upcomingTitle": "Upcoming Appointments",
+  "recordsTitle": "Medical Records",
+  "confirmed": "Confirmed",
+  "scheduled": "Scheduled",
+  "attendingDoctor": "Attending Doctor",
+  "status": {
+    "pending": "Awaiting Doctor",
+    "reviewed": "Reviewed",
+    "escalated": "Specialist Visit Needed"
+  },
+  "loading": "Loading medical records...",
+  "retry": "Try again",
+  "empty": {
+    "title": "No medical history yet",
+    "body": "You have not submitted any screening or diagnostic images yet. Start your first AI screening today."
+  },
+  "case": {
+    "title": "{specialty} visit #{id}",
+    "defaultSpecialty": "screening"
+  },
+  "pendingNotice": "Your data and diagnostic images are being reviewed by a medical specialist.",
+  "review": {
+    "title": "Specialist opinion",
+    "byDoctor": "by {doctor}",
+    "atHospital": "({hospital})",
+    "concludedAt": "Concluded at {date}"
+  },
+  "ai": {
+    "title": "AI-assisted results",
+    "modelScore": "Model score: {score}%",
+    "viewArea": "View AI focus area",
+    "failed": "Image analysis failed",
+    "queued": "Queued for submission...",
+    "dispatched": "AI is processing the image...",
+    "processing": "Analysing the image...",
+    "disclaimer": "The model score is not the probability of disease; the doctor must assess and conclude independently.",
+    "gradcamAlt": "Grad-CAM image",
+    "imageAlt": "Submitted image"
+  },
+  "followUp": "Follow-up appointment: {date}",
+  "referral": {
+    "to": "Referred to: {target}",
+    "default": "This case has been referred",
+    "confirm": "Confirm referral",
+    "warning": "Once confirmed, this case will be deleted from the system and cannot be restored. Please save the referral details first.",
+    "agree": "Yes, confirm",
+    "cancel": "Cancel"
+  },
+  "delete": {
+    "button": "Delete case",
+    "confirm": "Confirm delete",
+    "cancel": "Cancel",
+    "warning": "This case will be permanently deleted, including its images and analysis results. You will get one submission slot back.",
+    "sensitiveWarning": "This case was referred or already has an appointment. To delete it, type your full name exactly: {name}",
+    "namePlaceholder": "Type your full name",
+    "nameMissing": "No name found on your account. Please update your account profile before deleting."
+  }
+}

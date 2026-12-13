@@ -131,6 +131,19 @@ export class HttpClient {
     try {
       const { data } = await this.rawClient.post<RefreshResponse>(API_ROUTES.AUTH.REFRESH);
       const session = buildSession(data);
+      if (!session.name && !session.email && !session.avatar) {
+        try {
+          const profile = await this.rawClient.get<RefreshResponse>(API_ROUTES.AUTH.PROFILE, {
+            headers: { Authorization: `Bearer ${session.accessToken}` },
+          }).then((r) => r.data);
+          session.name = profile.name;
+          session.email = profile.email;
+          session.avatar = profile.avatar;
+          if (isRole(profile.role)) session.role = profile.role;
+        } catch {
+          // Giữ session tối thiểu; UI sẽ hiển thị theo email/avatar nếu có sau này.
+        }
+      }
       applySession(session);
       this.lastRefreshFailedAt = 0;
       syncBus.broadcast({ type: "AUTH_TOKEN_REFRESHED", payload: { session } });

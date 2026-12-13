@@ -1,0 +1,42 @@
+{
+  "headline": "Tất cả quy trình tầm soát sức khỏe, hoàn toàn tự động.",
+  "subheadline": "Từ phân tích hình ảnh nội soi vòm họng bằng AI đến đánh giá nguy cơ bệnh thận và kết nối bác sĩ chuyên khoa, bảo vệ sức khỏe của bạn với độ chính xác cao và tối ưu thời gian.",
+  "signUpGoogle": "Đăng ký với Google",
+  "signUpMicrosoft": "Đăng ký với Microsoft",
+  "subLink": "Đăng ký nhanh với email • Miễn phí sàng lọc ban đầu",
+  "features": {
+    "speed": {
+      "badge": "Tốc độ chẩn đoán",
+      "title": "Phân tích hình ảnh nội soi dưới 3 giây",
+      "desc": "Mô hình thị giác máy tính tự động quét các vùng niêm mạc bất thường trên ảnh soi vòm họng và trả về mức độ cảnh báo nguy cơ ngay lập tức.",
+      "learnMore": "Khám phá công nghệ →",
+      "mockName": "AI Screening Engine",
+      "mockRole": "Quét ảnh vòm họng tự động"
+    },
+    "assistant": {
+      "badge": "Trợ lý 24/7",
+      "title": "Trợ lý AI sàng lọc & theo dõi sức khỏe 24/7",
+      "desc": "Đồng hành liên tục cùng người bệnh, tự động đối chiếu các triệu chứng lâm sàng và chỉ số sinh hóa máu mà không cần thao tác thủ công phức tạp.",
+      "learnMore": "Bắt đầu sàng lọc →",
+      "mockName": "Dominic Mills",
+      "mockRole": "To: Callie, TM Triaging"
+    },
+    "records": {
+      "badge": "Bệnh án số",
+      "title": "Tự động phân loại hồ sơ & chỉ số eGFR",
+      "desc": "Tích hợp biểu đồ theo dõi chức năng lọc cầu thận và tiền sử bệnh lý theo thời gian thực, đồng bộ liền mạch giữa bệnh nhân và phòng khám.",
+      "learnMore": "Xem hồ sơ mẫu →",
+      "mockName": "Bệnh án điện tử",
+      "mockRole": "Đồng bộ đa chuyên khoa"
+    },
+    "security": {
+      "badge": "Bảo mật HIPAA",
+      "title": "Bảo mật đa tầng & Ẩn danh hóa dữ liệu",
+      "desc": "Dữ liệu hình ảnh và thông tin bệnh nhân được mã hóa đầu cuối 2 chiều, phân vùng bảo mật tuyệt đối và tuân thủ các quy chuẩn y tế nghiêm ngặt.",
+      "learnMore": "Tìm hiểu bảo mật →",
+      "mockName": "Cơ chế bảo mật",
+      "mockRole": "Mã hóa AES-256 & Ẩn danh"
+    }
+  },
+  "videoNotSupported": "Trình duyệt của bạn không hỗ trợ thẻ video."
+}

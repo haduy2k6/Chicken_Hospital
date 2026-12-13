@@ -1,0 +1,36 @@
+{
+  "title": "Khám phá thư viện sức khỏe",
+  "viewMore": "Xem thêm",
+  "columns": {
+    "symptoms": {
+      "title": "Triệu chứng",
+      "items": {
+        "chest_pain": "Đau tức ngực",
+        "palpitations": "Hồi hộp, đánh trống ngực",
+        "swollen_legs": "Phù chân, phù mặt",
+        "flank_pain": "Đau vùng hông lưng",
+        "neck_lump": "Nổi hạch ở cổ"
+      }
+    },
+    "conditions": {
+      "title": "Bệnh lý",
+      "items": {
+        "nasopharyngeal_cancer": "Ung thư vòm họng",
+        "ckd": "Suy thận mạn",
+        "kidney_stones": "Sỏi thận",
+        "nephrotic_syndrome": "Hội chứng thận hư",
+        "hypertension": "Tăng huyết áp"
+      }
+    },
+    "treatments": {
+      "title": "Điều trị & xét nghiệm",
+      "items": {
+        "egfr_test": "Xét nghiệm eGFR",
+        "nasal_endoscopy": "Nội soi vòm họng",
+        "ecg": "Điện tâm đồ (ECG)",
+        "kidney_ultrasound": "Siêu âm thận",
+        "dialysis": "Lọc máu"
+      }
+    }
+  }
+}

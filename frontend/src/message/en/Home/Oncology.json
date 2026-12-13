@@ -1,0 +1,84 @@
+{
+  "title": "Screening & early detection of nasopharyngeal cancer",
+  "description": "Computer-vision AI combined with our Oncology and ENT specialists helps detect nasopharyngeal lesions early, giving patients better chances of successful treatment.",
+  "ctaButton": "Get diagnosed now",
+  "connect": {
+    "title": "Your care, connected",
+    "description": "Upload endoscopic images, get AI analysis results, speak to your specialist, and track your treatment, all in one place.",
+    "learnMore": "Learn more"
+  },
+  "tabs": {
+    "ariaLabel": "Oncology content",
+    "screening": "Examination",
+    "about": "What is oncology?",
+    "signs": "When to see a doctor",
+    "expect": "What to expect",
+    "faq": "FAQ"
+  },
+  "content": {
+    "intro": "At ChickenGuy, our Oncology and ENT specialists work together with AI to support early detection of nasopharyngeal cancer. Every case is reviewed by a doctor before any next step is recommended.",
+    "about": {
+      "title": "What is nasopharyngeal cancer?",
+      "p1": "Oncology is the branch of medicine that studies, diagnoses and treats cancer. Nasopharyngeal carcinoma (NPC) starts in the nasopharynx, the area behind the nose and above the throat.",
+      "p2": "The disease is linked to the Epstein-Barr virus (EBV) and is more common in Southeast Asia, including Vietnam. Early symptoms are easily mistaken for common rhinopharyngitis, so many cases are only found at a late stage.",
+      "riskTitle": "Common risk factors",
+      "risks": {
+        "ebv": "Epstein-Barr virus (EBV) infection with abnormal EBV markers",
+        "family": "A family history of nasopharyngeal cancer",
+        "diet": "Regularly eating salted fish and preserved foods",
+        "smoking": "Smoking"
+      }
+    },
+    "signs": {
+      "title": "When should you see a doctor?",
+      "intro": "Book an appointment if you have one or more of these signs that last for weeks without improving:",
+      "items": {
+        "blood_mucus": "Blood-streaked mucus when coughing or blowing your nose, or repeated nosebleeds",
+        "nasal_block": "A blocked nose on one side that does not clear",
+        "ear": "Ringing, reduced hearing or a feeling of fullness in one ear",
+        "neck_lump": "A lump or swollen gland in the neck",
+        "headache": "Persistent headaches, double vision or numbness in the face"
+      },
+      "note": "These signs can also come from harmless conditions. Seeing a doctor early helps find the cause and gives you peace of mind."
+    },
+    "expect": {
+      "title": "What happens during your visit?",
+      "steps": {
+        "upload": {
+          "title": "Send your endoscopic images and details",
+          "desc": "Upload your nasopharyngeal endoscopic images and share your symptoms and history in the Examination tab."
+        },
+        "ai": {
+          "title": "AI preliminary analysis",
+          "desc": "The NPC-Vision AI model scans the images and gives a reference result. This does not replace a doctor's diagnosis."
+        },
+        "doctor": {
+          "title": "Specialist review",
+          "desc": "Oncology and ENT doctors review the result together with your clinical information."
+        },
+        "visit": {
+          "title": "Book an in-person visit",
+          "desc": "When needed, you are guided to book an appointment and complete any further tests."
+        }
+      }
+    }
+  },
+  "faq": {
+    "what_is_npc": {
+      "question": "What is nasopharyngeal cancer and why is screening important?",
+      "answer": "According to the latest WHO reports, nasopharyngeal carcinoma (NPC) is one of the most common malignancies in Vietnam and Southeast Asia. Early symptoms are easily mistaken for common rhinopharyngitis, so around 70% of cases in Vietnam are diagnosed at a late stage."
+    },
+    "early_detection": {
+      "question": "How does early detection help patients?",
+      "answer": "When detected at the initial localized stage, the 5-year survival rate is around 80% – 90%. Once the cancer has spread to distant sites, it drops to around 15% – 49%, and treatment becomes far more complex and costly."
+    },
+    "ai_model": {
+      "question": "How does the NPC-Vision AI model work?",
+      "answer": "NPC-Vision AI automatically scans high-resolution nasopharyngeal endoscopic images, analyzing multiple mucosal regions and combining epidemiological data with Epstein-Barr Virus (EBV) history. Results are graded using the AJCC-8 standard and validated by a professional review board."
+    },
+    "partnership": {
+      "question": "Does the hospital work with health authorities?",
+      "answer": "Yes. The hospital collaborates with the Ministry of Health to review and deploy an AI model that supports early detection of nasopharyngeal lesions from endoscopic images with high sensitivity."
+    }
+  }
+}

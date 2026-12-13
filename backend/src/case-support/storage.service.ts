@@ -33,7 +33,8 @@ export class StorageService {
   }
 
   async removeMany(keys: Array<string | null | undefined>): Promise<void> {
-    const list = keys.filter((k): k is string => !!k);
+    const list = [...new Set(keys.filter((k): k is string => !!k))];
+    if (!list.length) return;
     for (let i = 0; i < list.length; i += 1000) {
       const chunk = list.slice(i, i + 1000);
       try {

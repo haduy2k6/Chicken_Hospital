@@ -9,7 +9,6 @@ import { User } from '../entities/user.entity.js';
 import { RedisModule } from '../redis/redis.module.js';
 import { AuthController } from './auth.controller.js';
 import { AuthService } from './auth.service.js';
-import { TokenService } from './token.service.js';
 import { oauthLocale } from '../common/middleware/oauth-locale.middleware.js';
 import { AccessTokenStrategy } from './strategies/access.strategy.js';
 import { GoogleStrategy } from './strategies/google.strategy.js';
@@ -28,7 +27,7 @@ import { CaseSupportModule } from '../case-support/case-support.module.js';
     CaseSupportModule,
   ],
   controllers: [AuthController],
-  providers: [AuthService, TokenService, AccessTokenStrategy, GoogleStrategy, RefreshTokenStrategy],
+  providers: [AuthService, AccessTokenStrategy, GoogleStrategy, RefreshTokenStrategy],
   exports: [AuthService],
 })
 export class AuthModule implements NestModule {

@@ -1,0 +1,25 @@
+{
+  "badge": "Cardiology & Vascular Department",
+  "title": "Cardiovascular Risk Screening & ECG Rhythm Analysis",
+  "subtitle": "Advanced AI models evaluate risks of coronary artery disease, myocardial infarction, arrhythmias, and heart failure from blood pressure, lipid panels, and ECG waveform telemetry.",
+  "features": {
+    "cad": {
+      "title": "Coronary Artery Disease & Ischemia",
+      "desc": "Detect arterial stenosis risks, early angina warning signs, and acute myocardial infarction using multi-marker biochemical telemetry and exertional dyspnea tracking."
+    },
+    "arrhythmia": {
+      "title": "Arrhythmia & Atrial Fibrillation",
+      "desc": "Deep learning models automatically segment P-QRS-T waves on electrocardiograms (ECG), identifying atrial fibrillation, premature ventricular contractions, and stroke risk."
+    },
+    "hypertension": {
+      "title": "Hypertension & Heart Failure Progression",
+      "desc": "Longitudinal tracking of systolic/diastolic blood pressure fluctuations, estimating ejection fraction (EF), and predicting left ventricular hypertrophy."
+    }
+  },
+  "ctaButton": "Screen Cardiovascular Health",
+  "stats": {
+    "cases": "45,000+ ECG Traces Analyzed",
+    "speed": "Sub-2-second Diagnostic Output",
+    "verified": "Board-Certified Cardiologist Reviewed"
+  }
+}

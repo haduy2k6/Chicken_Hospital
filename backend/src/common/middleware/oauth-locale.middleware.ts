@@ -1,8 +1,10 @@
 import type { NextFunction, Request, Response } from 'express';
 import type { OAuthRequest } from '../../auth/auth.types.js';
-import { isGoogleCallbackPath } from '../../auth/auth-routes.js';
 import { STATE_COOKIE, unpackState } from '../utils/auth-cookie.util.js';
 import { toLocale } from '../utils/safe-redirect.util.js';
+
+const GOOGLE_CALLBACK_PATH = '/auth/google/callback';
+const isGoogleCallbackPath = (path: string): boolean => path.replace(/\/+$/, '') === GOOGLE_CALLBACK_PATH;
 
 const localeFromReferer = (referer?: string): string | undefined => {
   try {

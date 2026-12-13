@@ -20,6 +20,7 @@ export const API_ROUTES = {
 
     GOOGLE_LOGIN: (locale: string) => `${ENV.apiUrl}/auth/google?locale=${encodeURIComponent(locale)}`,
     REFRESH: "/auth/refresh",
+    PROFILE: "/auth/profile",
     LOGOUT: "/auth/logout",
   },
   PUBLIC_DOCTORS: "/doctors",
@@ -44,4 +45,4 @@ export const API_ROUTES = {
 
 
 export const homeFor = (role: "patient" | "doctor"): string =>
-  role === "doctor" ? APP_ROUTES.DOCTOR : APP_ROUTES.PATIENT;
+  role === "doctor" ? APP_ROUTES.DOCTOR : APP_ROUTES.SPECIALTIES.ONCOLOGY;

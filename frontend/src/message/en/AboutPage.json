@@ -1,0 +1,44 @@
+{
+  "badge": "Digital Healthcare Initiative",
+  "title": "Clinical AI Applied for Community Wellbeing",
+  "subtitle": "A pioneering medical intelligence platform combining high-resolution computer vision and deep learning to support early triage for nasopharyngeal cancer, chronic renal conditions, and cardiovascular risks.",
+  "mission": {
+    "title": "Humane Healthcare Mission",
+    "desc": "Shortening the consultation pathway for remote communities, easing hospital burden, and maximizing early detection of treatable malignant conditions."
+  },
+  "security": {
+    "title": "Hospital-Grade Security",
+    "desc": "Patient clinical records and endoscopy frames are encrypted end-to-end with AES-256, isolated per patient identity, and compliant with strict health data standards."
+  },
+  "doctorCenter": {
+    "title": "Physician-Centered AI",
+    "desc": "AI acts strictly as a clinical assistant and early-warning triaging system. All diagnostic reports, prescriptions, and escalations require verified specialist sign-off."
+  },
+  "standards": {
+    "badge": "Biomedical Scientific Standards",
+    "title": "Closed-Loop 4-Step Screening & Review Pathway",
+    "subtitle": "Ensuring the highest clinical precision and patient safety at every touchpoint."
+  },
+  "steps": {
+    "step1": {
+      "step": "01",
+      "title": "Intake & Upload",
+      "desc": "Patients upload endoscopy imagery or report biochemical and clinical biomarker values."
+    },
+    "step2": {
+      "step": "02",
+      "title": "AI Triaging",
+      "desc": "Models evaluate mucosal lesions and risk scores in sub-3 seconds."
+    },
+    "step3": {
+      "step": "03",
+      "title": "Specialist Consultation",
+      "desc": "Certified physicians review findings, examine Grad-CAM heatmaps, and sign clinical conclusions."
+    },
+    "step4": {
+      "step": "04",
+      "title": "Care Plan & Follow-up",
+      "desc": "Patients receive formal results, lifestyle guidance, and seamless specialist appointment booking."
+    }
+  }
+}

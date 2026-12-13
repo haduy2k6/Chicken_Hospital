@@ -3,6 +3,7 @@ import Image from "next/image";
 import { Link } from "@/src/i18n/routing";
 import { APP_ROUTES } from "@/src/shared/config/routes.config";
 import { Activity, ArrowRight, CheckCircle2 } from "lucide-react";
+import { accentBarSky, badgePillBrand, bodyBrand, bodyMuted, ctaPrimaryLg, headingHero, sectionPad, sectionPy } from "./sectionStyles";
 
 const KEYS = ["ckd", "stone", "nephrotic"] as const;
 const IMAGES = ["/than1.jpg", "/than2.jpg", "/than3.jpg"];
@@ -13,22 +14,22 @@ export default function NephrologySection() {
   return (
     <section
       id="nephrology"
-      className="w-full py-12 sm:py-16 px-4 sm:px-[6%] lg:px-[8%] flex flex-col items-center gap-10 lg:gap-14 bg-linear-to-b from-white via-blue-50/80 to-yellow-50 text-[#003a78]"
+      className={`w-full ${sectionPy} ${sectionPad} flex flex-col items-center gap-10 lg:gap-14 bg-linear-to-b from-white via-blue-50/80 to-yellow-50 text-[#003a78]`}
     >
       <header className="w-full max-w-5xl flex flex-col items-start gap-5">
-        <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-cyan-100 text-[#003a78] text-xs font-semibold tracking-wide uppercase">
+        <div className={badgePillBrand}>
           <Activity className="size-3.5" />
           <span>{t("badge")}</span>
         </div>
 
         <div className="flex flex-col items-start gap-3">
-          <h2 className="text-3xl sm:text-4xl lg:text-5xl font-medium leading-[1.2] tracking-tight">
+          <h2 className={headingHero}>
             {t("title")}
           </h2>
-          <span className="h-1 w-36 rounded-full bg-sky-400" />
+          <span className={accentBarSky} />
         </div>
 
-        <p className="text-sm sm:text-[15px] leading-relaxed max-w-2xl">
+        <p className={`${bodyBrand} max-w-2xl`}>
           {t("subtitle")}
         </p>
       </header>
@@ -71,7 +72,7 @@ export default function NephrologySection() {
                 <h3 className="text-2xl sm:text-3xl lg:text-4xl font-medium text-[#003a78] leading-[1.2] tracking-tight">
                   {t(`cards.${key}.name`)}
                 </h3>
-                <p className="text-sm sm:text-base text-slate-700 leading-relaxed">
+                <p className={bodyMuted}>
                   {t(`cards.${key}.shortDesc`)}
                 </p>
 
@@ -128,7 +129,7 @@ export function InsuranceBanner() {
 
         <Link
           href={APP_ROUTES.SPECIALTIES.NEPHROLOGY}
-          className="shrink-0 inline-flex items-center justify-center rounded-full bg-[#003a78] px-8 py-4 text-sm sm:text-base font-semibold text-white shadow-sm transition-all hover:bg-[#002b5c] hover:shadow-md"
+          className={`shrink-0 ${ctaPrimaryLg}`}
         >
           {t("ctaButton")}
         </Link>

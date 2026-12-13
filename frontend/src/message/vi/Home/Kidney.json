@@ -1,0 +1,125 @@
+{
+  "badge": "Chuyên khoa Thận - Tiết Niệu",
+  "title": "Tầm Soát & Chăm Sóc Sức Khỏe Thận Toàn Diện",
+  "subtitle": "Ứng dụng AI phân tích nguy cơ suy thận, sỏi thận và hội chứng thận hư từ các chỉ số xét nghiệm sinh hóa và triệu chứng lâm sàng.",
+  "cardCta": "Tầm soát eGFR",
+  "tabs": {
+    "ariaLabel": "Thông tin chuyên khoa Thận",
+    "screening": "Khai báo sức khỏe",
+    "about": "Về bệnh thận",
+    "signs": "Dấu hiệu",
+    "expect": "Quy trình",
+    "faq": "Hỏi đáp"
+  },
+  "content": {
+    "intro": "Thận lọc chất thải và dịch thừa khỏi máu, góp phần kiểm soát huyết áp và giữ xương chắc khỏe.",
+    "about": {
+      "title": "Bệnh thận mạn là gì?",
+      "p1": "Bệnh thận mạn là tình trạng thận bị tổn thương hoặc hoạt động kém kéo dài từ 3 tháng trở lên.",
+      "p2": "Bệnh thường tiến triển chậm, ít triệu chứng ở giai đoạn đầu và làm tăng nguy cơ bệnh tim, đột quỵ.",
+      "riskTitle": "Yếu tố nguy cơ",
+      "risks": {
+        "diabetes": "Đái tháo đường",
+        "hypertension": "Tăng huyết áp",
+        "heart": "Bệnh tim mạch",
+        "family": "Gia đình có người mắc bệnh thận",
+        "age": "Tuổi cao",
+        "kidney_injury": "Từng bị tổn thương thận"
+      }
+    },
+    "signs": {
+      "title": "Dấu hiệu cần chú ý",
+      "intro": "Nhiều người không có triệu chứng cho đến khi bệnh đã nặng. Một số biểu hiện có thể gặp:",
+      "items": {
+        "foamy_urine": "Nước tiểu có nhiều bọt",
+        "urination": "Đi tiểu nhiều hơn hoặc ít hơn bình thường",
+        "swelling": "Phù tay, chân hoặc mắt cá",
+        "fatigue": "Mệt mỏi, khó ngủ, buồn nôn",
+        "cramps": "Đau cơ, chuột rút",
+        "breath": "Khó thở"
+      },
+      "note": "Không thể chỉ dựa vào triệu chứng để biết mình có bệnh thận; cần xét nghiệm máu và nước tiểu. Nếu khó thở đột ngột, đau ngực hoặc gần như không đi tiểu được, hãy đi cấp cứu ngay."
+    },
+    "expect": {
+      "title": "Quy trình thăm khám",
+      "steps": {
+        "intake": {
+          "title": "Khai báo sức khỏe",
+          "desc": "Điền thông tin bệnh sử, thuốc đang dùng và kết quả xét nghiệm nếu có."
+        },
+        "tests": {
+          "title": "Xét nghiệm",
+          "desc": "Thường gồm xét nghiệm máu (eGFR) và nước tiểu (uACR)."
+        },
+        "doctor": {
+          "title": "Bác sĩ đánh giá",
+          "desc": "Bác sĩ đọc kết quả, tìm nguyên nhân và có thể chỉ định siêu âm hoặc xét nghiệm thêm."
+        },
+        "followup": {
+          "title": "Điều trị và theo dõi",
+          "desc": "Lập kế hoạch điều trị và hẹn kiểm tra định kỳ."
+        }
+      }
+    }
+  },
+  "cards": {
+    "ckd": {
+      "name": "Suy thận mạn",
+      "tag": "Giai đoạn I - V",
+      "shortDesc": "Chức năng lọc cầu thận (eGFR) suy giảm dần, tiến triển âm thầm qua nhiều năm.",
+      "fullDesc": "Bệnh thận mạn (CKD) hiếm khi có triệu chứng rõ ràng ở giai đoạn đầu. Mô hình AI lâm sàng phân tích creatinin huyết thanh, eGFR và protein niệu để phát hiện sớm tổn thương thận.",
+      "feature1": "Phân tầng nguy cơ theo 5 giai đoạn lâm sàng KDOQI",
+      "feature2": "Cảnh báo sớm thiếu máu thứ phát và tăng huyết áp do thận",
+      "feature3": "Gợi ý chế độ ăn tự động để bảo vệ thận",
+      "mockMessage": "Bệnh nhân nam, 48 tuổi. eGFR: 62 mL/phút/1,73m² (suy thận mạn giai đoạn II, mức độ nhẹ). Duy trì huyết áp mục tiêu < 130/80 mmHg và hẹn tái khám sau 3 tháng."
+    },
+    "stone": {
+      "name": "Sỏi thận",
+      "tag": "Sỏi tiết niệu",
+      "shortDesc": "Các tinh thể khoáng chất lắng đọng gây cơn đau quặn thận cấp và tắc nghẽn đường tiết niệu.",
+      "fullDesc": "Sỏi thận hình thành do rối loạn chuyển hóa khoáng chất hoặc mất nước kéo dài. AI đánh giá khả năng tái phát dựa trên xét nghiệm nước tiểu 24 giờ và tiền sử sinh hoạt.",
+      "feature1": "Nhận diện sớm cơn đau quặn thận và tiểu máu vi thể",
+      "feature2": "Đánh giá kích thước sỏi và phân độ ứ nước thận",
+      "feature3": "Hướng dẫn chỉ định tán sỏi và điều trị nội khoa tống sỏi",
+      "mockMessage": "Sỏi đài dưới thận phải 6mm, không ứ nước thận. Khuyến nghị uống > 2,5 lít nước/ngày, hạn chế natri và oxalat."
+    },
+    "nephrotic": {
+      "name": "Hội chứng thận hư",
+      "tag": "Tổn thương tế bào podocyte",
+      "shortDesc": "Protein niệu lượng lớn gây phù toàn thân và giảm albumin máu.",
+      "fullDesc": "Hội chứng thận hư xảy ra khi tế bào podocyte ở cầu thận bị tổn thương nặng, gây mất protein ồ ạt. Việc phân biệt sớm nguyên nhân nguyên phát hay thứ phát rất quan trọng.",
+      "feature1": "Theo dõi liên tục protein niệu 24 giờ và albumin huyết thanh",
+      "feature2": "Giám sát nguy cơ huyết khối tĩnh mạch và nhiễm trùng",
+      "feature3": "Theo dõi đáp ứng steroid và tình trạng thuyên giảm theo thời gian thực",
+      "mockMessage": "Protein niệu 3,8 g/24 giờ, albumin huyết thanh 24 g/L. Kết quả phù hợp hội chứng thận hư khởi phát. Đã chuyển hội chẩn chuyên khoa Thận."
+    },
+    "dialysis": {
+      "name": "Lọc máu & Ghép thận",
+      "tag": "Giai đoạn cuối (ESRD)",
+      "shortDesc": "Phương pháp thay thế thận suy giai đoạn cuối giúp duy trì sự sống lâu dài.",
+      "fullDesc": "Khi chức năng thận suy giảm dưới 15%, bệnh nhân cần được chuẩn bị lọc máu chu kỳ (chạy thận nhân tạo), lọc màng bụng hoặc đánh giá khả năng ghép thận.",
+      "feature1": "Lập kế hoạch chuẩn bị đường vào mạch máu (AVF) trước lọc",
+      "feature2": "Tối ưu hóa liều lọc máu và kiểm soát cân nặng khô",
+      "feature3": "Hỗ trợ kết nối ngân hàng người hiến tạng & ghép thận",
+      "mockMessage": "Hội chẩn chỉ định tạo cầu thông động tĩnh mạch AVF cẳng tay trái. Chuẩn bị phác đồ lọc máu bảo tồn kết hợp kiểm soát kali huyết thanh."
+    }
+  },
+  "faq": {
+    "what_is_ckd": {
+      "question": "Bệnh thận mạn là gì?",
+      "answer": "Là tình trạng thận bị tổn thương hoặc hoạt động kém kéo dài từ 3 tháng trở lên, khiến chức năng lọc máu suy giảm dần theo thời gian."
+    },
+    "who_should_test": {
+      "question": "Ai nên làm xét nghiệm thận định kỳ?",
+      "answer": "Người bị đái tháo đường, tăng huyết áp, bệnh tim mạch, có người thân mắc bệnh thận, người cao tuổi hoặc từng bị tổn thương thận nên kiểm tra định kỳ."
+    },
+    "which_tests": {
+      "question": "Xét nghiệm thận thường gồm những gì?",
+      "answer": "Thường gồm xét nghiệm máu để tính eGFR (creatinin), xét nghiệm nước tiểu (protein/albumin niệu) và đo huyết áp."
+    },
+    "can_slow": {
+      "question": "Có thể làm chậm tiến trình bệnh thận không?",
+      "answer": "Có. Kiểm soát huyết áp và đường huyết, dùng thuốc đúng chỉ định, ăn nhạt, bỏ thuốc lá và tái khám đúng hẹn giúp làm chậm tiến triển bệnh."
+    }
+  }
+}

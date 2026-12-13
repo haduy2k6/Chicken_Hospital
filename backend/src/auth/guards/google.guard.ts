@@ -1,4 +1,4 @@
-import { randomBytes } from 'node:crypto';
+import { randomBytes, timingSafeEqual } from 'node:crypto';
 import { ExecutionContext, ForbiddenException, Injectable } from '@nestjs/common';
 import { AuthGuard } from '@nestjs/passport';
 import type { Response } from 'express';
@@ -9,9 +9,17 @@ import {
   stateCookieOptions,
   unpackState,
 } from '../../common/utils/auth-cookie.util.js';
-import { safeEqual } from '../../common/utils/crypto.util.js';
-import { isGoogleCallbackPath } from '../auth-routes.js';
 import type { OAuthRequest } from '../auth.types.js';
+
+const GOOGLE_CALLBACK_PATH = '/auth/google/callback';
+const isGoogleCallbackPath = (path: string): boolean => path.replace(/\/+$/, '') === GOOGLE_CALLBACK_PATH;
+
+const safeEqual = (a: unknown, b: unknown): boolean => {
+  if (typeof a !== 'string' || typeof b !== 'string') return false;
+  const left = Buffer.from(a);
+  const right = Buffer.from(b);
+  return left.length === right.length && timingSafeEqual(left, right);
+};
 
 @Injectable()
 export class GoogleGuard extends AuthGuard('google') {

@@ -1,5 +1,6 @@
 import 'reflect-metadata';
 import { afterEach, describe, expect, it, vi } from 'vitest';
+import { CircuitBreakerPolicy } from '@nestjs/resilience';
 import { AnalysisStatus } from '../entities/ai-analysis.entity.js';
 import { AiAnalysisService } from './ai-analysis.service.js';
 
@@ -26,6 +27,7 @@ function setup(configValues: Record<string, unknown> = {}) {
     }),
     count: vi.fn().mockResolvedValue(1),
     update: vi.fn().mockResolvedValue({ affected: 1 }),
+    delete: vi.fn().mockResolvedValue({ affected: 1 }),
     find: vi.fn().mockResolvedValue([]),
   };
   const dataSource = { query: vi.fn().mockResolvedValue(undefined) };
@@ -39,12 +41,25 @@ function setup(configValues: Record<string, unknown> = {}) {
     lpop: vi.fn().mockResolvedValue(null),
     pipeline: vi.fn(() => ({ set: vi.fn(), exec: vi.fn().mockResolvedValue([]) })),
   };
+  const resilience = {
+    create: vi.fn(
+      () =>
+        new CircuitBreakerPolicy({
+          name: 'test-ai-dispatch',
+          minimumCalls: 5,
+          failureRateThreshold: 50,
+          slidingWindow: { type: 'count', size: 10 },
+          openDuration: 60_000,
+        }),
+    ),
+  };
   const service = new AiAnalysisService(
     config as never,
     repo as never,
     dataSource as never,
     storage as never,
     redis as never,
+    resilience as never,
   );
   return { service, config, repo, dataSource, storage, redis };
 }
@@ -130,6 +145,27 @@ describe('AiAnalysisService.dispatchOne', () => {
     expect(meta.retryCount).toBe(1);
     expect(meta.nextAttemptAt).toBeGreaterThan(Date.now());
   });
+
+  it('circuit breaker mở thì xóa yêu cầu AI thay vì retry tiếp', async () => {
+    const fetchMock = vi.fn().mockResolvedValue({ status: 202 });
+    vi.stubGlobal('fetch', fetchMock);
+    const { service, repo } = setup();
+    const meta = {
+      ...baseJob,
+      subStatus: 'dispatched' as const,
+      dispatchedAt: Date.now() - 1_000,
+      retryCount: 0,
+      nextAttemptAt: null,
+    };
+    vi.spyOn(service as any, 'getJobMeta').mockResolvedValue(meta);
+    (service as any).aiPolicy.trip();
+
+    const result = await (service as any).dispatchOne(baseJob);
+
+    expect(result.type).toBe('circuit_trip');
+    expect(fetchMock).not.toHaveBeenCalled();
+    expect(repo.delete).toHaveBeenCalledWith({ id: 'a1' });
+  });
 });
 
 describe('AiAnalysisService.reconcile', () => {
@@ -137,21 +173,18 @@ describe('AiAnalysisService.reconcile', () => {
     const { service, repo } = setup();
     repo.count.mockResolvedValue(0);
     const triggerWorker = vi.spyOn(service as any, 'triggerWorker').mockResolvedValue(undefined);
-    const isCircuitOpen = vi.spyOn(service as any, 'isCircuitOpen').mockResolvedValue(false);
 
     await service.reconcile();
 
     expect(repo.update).toHaveBeenCalled();
     expect(repo.count).toHaveBeenCalledWith({ where: { status: AnalysisStatus.PROCESSING } });
     expect(triggerWorker).not.toHaveBeenCalled();
-    expect(isCircuitOpen).not.toHaveBeenCalled();
   });
 
   it('vẫn đánh thức AI khi còn job PROCESSING', async () => {
     const { service, repo } = setup();
     repo.count.mockResolvedValue(2);
     const triggerWorker = vi.spyOn(service as any, 'triggerWorker').mockResolvedValue(undefined);
-    vi.spyOn(service as any, 'isCircuitOpen').mockResolvedValue(false);
 
     await service.reconcile();
 

@@ -1,0 +1,37 @@
+{
+  "brand": {
+    "logoAlt": "Chicken Guy Group Logo",
+    "badge": "Health AI Suite",
+    "mission": "Pioneering digital healthcare platform applying artificial intelligence to assist in the early screening of nasopharyngeal cancer and chronic kidney disease for community wellness.",
+    "security": "2-Way End-to-End Encryption",
+    "withDoctors": "In Partnership with Clinicians"
+  },
+  "patient": {
+    "title": "Patients",
+    "sendImage": "Upload Endoscopy Image",
+    "warningSigns": "Early Warning Symptoms",
+    "photoGuide": "Image Capture Guide",
+    "anonymity": "Strict Data Anonymization",
+    "schedule": "Appointments & Medical Records"
+  },
+  "doctor": {
+    "title": "Doctors",
+    "caseIntake": "Patient Intake Portal",
+    "aiCompare": "AI Diagnostic Review",
+    "tnm": "TNM Staging (AJCC-8)",
+    "consult": "Inter-hospital Consultation",
+    "team": "Medical Team",
+    "shifts": "On-call & Cases",
+    "nephrology": "Nephrology Consultation",
+    "cardiology": "Cardiology Consultation"
+  },
+  "support": {
+    "title": "Emergency Support",
+    "hotlineLabel": "Toll-Free Health Hotline",
+    "hours": "Hours: 07:00 - 21:00 Daily",
+    "location": "Hanoi & Ho Chi Minh City"
+  },
+  "copyright": "© {year} Chicken Guy Health AI. All rights reserved.",
+  "disclaimerLabel": "Medical Disclaimer:",
+  "disclaimerText": "The Chicken Guy Health AI platform is intended for awareness enhancement and preliminary triage support. Definitive diagnosis and treatment protocols must always be directly determined by qualified ENT, Oncology, or Nephrology specialists."
+}

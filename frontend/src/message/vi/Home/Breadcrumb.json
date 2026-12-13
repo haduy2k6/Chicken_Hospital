@@ -1,0 +1,14 @@
+{
+  "home": "Trang chủ",
+  "segments": {
+    "patient": "Bệnh nhân",
+    "doctor": "Bác sĩ",
+    "doctors": "Đội ngũ bác sĩ",
+    "appointments": "Đặt lịch khám",
+    "about": "Giới thiệu",
+    "specialties": "Chuyên khoa",
+    "oncology": "Ung bướu",
+    "nephrology": "Thận - Tiết niệu",
+    "cardiology": "Tim mạch"
+  }
+}

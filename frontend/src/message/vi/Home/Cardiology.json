@@ -1,0 +1,25 @@
+{
+  "badge": "Chuyên khoa Tim Mạch & Huyết Học",
+  "title": "Tầm Soát Nguy Cơ Tim Mạch & Phân Tích Điện Tâm Đồ (ECG)",
+  "subtitle": "Hệ thống AI tiên tiến phân tích nguy cơ nhồi máu cơ tim, xơ vữa động mạch, rối loạn nhịp và bệnh van tim từ các thông số huyết áp, lipid máu và biểu đồ ECG.",
+  "features": {
+    "cad": {
+      "title": "Bệnh Động Mạch Vành & Thiếu Máu Cơ Tim",
+      "desc": "Tầm soát nguy cơ hẹp tắc mạch vành, cảnh báo sớm cơn đau thắt ngực và nhồi máu cơ tim cấp qua phân tích chỉ số sinh hóa và triệu chứng khó thở khi gắng sức."
+    },
+    "arrhythmia": {
+      "title": "Rối Loạn Nhịp Tim & Rung Nhĩ",
+      "desc": "Mô hình học sâu quét tự động các dạng sóng P-QRS-T trên điện tâm đồ (ECG), phát hiện chính xác rung nhĩ, ngoại tâm thu và nguy cơ đột quỵ do huyết khối."
+    },
+    "hypertension": {
+      "title": "Tăng Huyết Áp & Suy Tim Tiến Triển",
+      "desc": "Theo dõi biến thiên huyết áp tâm thu/tâm trương, đánh giá phân suất tống máu (EF) và dự báo nguy cơ phì đại tâm thất trái."
+    }
+  },
+  "ctaButton": "Sàng lọc tim mạch ngay",
+  "stats": {
+    "cases": "45.000+ Ca phân tích ECG",
+    "speed": "Dưới 2 giây trả kết quả",
+    "verified": "Bác sĩ Tim Mạch thẩm định"
+  }
+}

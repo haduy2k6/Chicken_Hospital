@@ -1,0 +1,10 @@
+{
+  "searchPlaceholder": "Search by doctor name, hospital, specialty...",
+  "specialtyFilter": "Specialty:",
+  "all": "All",
+  "oncology": "Oncology",
+  "nephrology": "Nephrology",
+  "cardiology": "Cardiology",
+  "error": "Unable to load doctors list. Please try again later.",
+  "notFound": "No doctors found matching search criteria."
+}

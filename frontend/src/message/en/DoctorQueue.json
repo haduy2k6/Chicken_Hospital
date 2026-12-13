@@ -1,0 +1,34 @@
+{
+  "filter": {
+    "label": "Filters",
+    "status": "Status:",
+    "specialty": "Specialty:"
+  },
+  "status": {
+    "all": "All",
+    "pending": "Awaiting review",
+    "reviewed": "Approved",
+    "escalated": "Referred"
+  },
+  "specialty": {
+    "all": "All departments",
+    "oncology": "Oncology",
+    "nephrology": "Nephrology & Urology",
+    "cardiology": "Cardiology"
+  },
+  "count": "{count} cases",
+  "caseId": "Case ID: #{id}",
+  "age": "{age} years old",
+  "viewCase": "View case & review",
+  "loading": "Loading case list...",
+  "empty": {
+    "title": "No cases match the current filters",
+    "hint": "Change the status or specialty to see other cases."
+  },
+  "ai": {
+    "processing": "AI is analysing",
+    "failed": "AI analysis failed",
+    "noScore": "No AI score yet",
+    "score": "Model score: {score}%"
+  }
+}
