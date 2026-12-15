@@ -25,7 +25,7 @@ export default function OncologySection() {
         <div>
           {FAQ_KEYS.map((key) => (
             <details key={key} name="oncology-faq" className="group border-b border-slate-200">
-              <summary className="flex cursor-pointer list-none items-center justify-between gap-4 py-6 text-base text-[#003a78] sm:text-lg [&::-webkit-details-marker]:hidden">
+              <summary className="flex cursor-pointer list-none items-center justify-between gap-4 py-6 text-base text-brand sm:text-lg [&::-webkit-details-marker]:hidden">
                 <span className="flex-1">{t(`faq.${key}.question`)}</span>
                 <span className="flex size-7 shrink-0 items-center justify-center rounded-full bg-cyan-100 transition-transform duration-300 group-open:rotate-45">
                   <Plus className="size-4" strokeWidth={2} />
@@ -39,7 +39,7 @@ export default function OncologySection() {
 
       <div className="hidden md:col-start-1 md:row-span-2 md:row-start-1 md:block md:self-stretch">
         <div className="relative aspect-279/546 w-full md:sticky md:top-24">
-          <Image src="/onlogogy1.svg" fill sizes="30vw" loading="lazy" alt={t("connect.title")} className="object-cover" />
+          <Image src="/oncology-phone.webp" fill sizes="30vw" loading="lazy" alt={t("connect.title")} className="object-cover" />
         </div>
       </div>
 

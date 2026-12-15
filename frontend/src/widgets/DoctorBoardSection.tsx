@@ -51,7 +51,7 @@ export default function HealthLibrarySection() {
   return (
     <section
       id="health-library"
-      className={`${sectionPadWide} ${sectionPy} bg-white text-[#003a78]`}
+      className={`${sectionPadWide} ${sectionPy} bg-white text-brand`}
     >
       <div className="mx-auto max-w-7xl flex flex-col gap-8 sm:gap-12">
         <h2 className={headingDisplay}>
@@ -93,7 +93,7 @@ export default function HealthLibrarySection() {
                 className="group mt-auto inline-flex items-center gap-3 px-3 sm:px-5 py-5 text-sm sm:text-[15px] font-semibold"
               >
                 <span className="flex size-6 items-center justify-center rounded-full bg-sky-200 transition-transform duration-300 group-hover:scale-110">
-                  <Play className="size-2.5 fill-[#003a78] text-[#003a78]" />
+                  <Play className="size-2.5 fill-brand text-brand" />
                 </span>
                 <span>{t("viewMore")}</span>
               </Link>

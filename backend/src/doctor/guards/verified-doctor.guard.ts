@@ -4,6 +4,7 @@ import type { Request } from 'express';
 import { Repository } from 'typeorm';
 import type { AuthenticatedUser } from '../../auth/auth.types.js';
 import { DoctorProfile } from '../../entities/doctor.entity.js';
+import { UserRole } from '../../entities/user-role.enum.js';
 import { RedisUser } from '../../redis/redis.service.js';
 import { DOCTOR_CACHE, type DoctorCtx } from '../doctor.types.js';
 
@@ -19,9 +20,12 @@ export class VerifiedDoctorGuard implements CanActivate {
   async canActivate(context: ExecutionContext): Promise<boolean> {
     const request = context.switchToHttp().getRequest<DoctorRequest>();
     const user = request.user;
-    if (!user) throw new UnauthorizedException('Chưa đăng nhập');
+    if (!user?.userId) throw new UnauthorizedException('Chưa đăng nhập');
+    // Phòng thủ nhiều lớp: kể cả khi metadata @Roles bị cấu hình sai, tài khoản
+    // không phải doctor vẫn không đi qua được guard này.
+    if (user.role !== UserRole.DOCTOR) throw new ForbiddenException('Tài khoản không phải bác sĩ');
 
-    user.doctor = await this.redis.remember<DoctorCtx>(DOCTOR_CACHE.ctx(user.userId), DOCTOR_CACHE.ttlSeconds, async () => {
+    const cached = await this.redis.remember<DoctorCtx>(DOCTOR_CACHE.ctx(user.userId), DOCTOR_CACHE.ttlSeconds, async () => {
       const profile = await this.doctors.findOne({
         where: { userId: user.userId },
         select: { id: true, userId: true, isVerified: true, licenseNumber: true, specialties: { id: true } },
@@ -33,6 +37,9 @@ export class VerifiedDoctorGuard implements CanActivate {
       return { id: profile.id, userId: profile.userId, specialtyIds: profile.specialties.map((s) => s.id) };
     });
 
+    // Cache key đã theo userId, kiểm tra thêm để không bao giờ gán nhầm hồ sơ.
+    if (cached.userId !== user.userId) throw new UnauthorizedException('Phiên bác sĩ không hợp lệ');
+    user.doctor = cached;
     return true;
   }
 }

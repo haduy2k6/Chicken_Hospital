@@ -8,9 +8,9 @@ import { AuditService } from '../case-support/audit.service.js';
 import { AuthService } from './auth.service.js';
 import type { OAuthRequest } from './auth.types.js';
 import { CurrentUser } from './decorators/current-user.decorator.js';
+import { Authenticated, Public } from './decorators/roles.decorator.js';
 import { toSiteRole } from './dto/auth.dto.js';
 import type { AuthUserDto } from './dto/auth.dto.js';
-import { AccessGuard } from './guards/access-token.guard.js';
 import { GoogleGuard } from './guards/google.guard.js';
 import { RefreshGuard } from './guards/refresh-token.guard.js';
 
@@ -26,11 +26,13 @@ export class AuthController {
   ) {}
 
   @Get('google')
+  @Public()
   @Throttle({ default: { limit: 20, ttl: 60_000 } })
   @UseGuards(GoogleGuard)
   googleLogin(): void {}
 
   @Get('google/callback')
+  @Public()
   @Throttle({ default: { limit: 20, ttl: 60_000 } })
   @UseGuards(GoogleGuard)
   @UseFilters(GoogleCallbackFilter)
@@ -48,13 +50,14 @@ export class AuthController {
   }
 
   @Post('refresh-token')
+  @Authenticated()
   @Throttle({ default: { limit: 60, ttl: 60_000 } })
-  @UseGuards(AccessGuard)
   async refreshAccess(@CurrentUser() user: AccessUser) {
     return { accessToken: await this.authService.getAccessToken(user.userId, user.sid) };
   }
 
   @Post('refresh')
+  @Public()
   @Throttle({ default: { limit: 30, ttl: 60_000 } })
   @UseGuards(RefreshGuard)
   async refresh(@CurrentUser() user: RefreshUser, @Res({ passthrough: true }) res: Response) {
@@ -68,6 +71,7 @@ export class AuthController {
   }
 
   @Post('logout')
+  @Public()
   @Throttle({ default: { limit: 30, ttl: 60_000 } })
   @HttpCode(204)
   async logout(@Req() request: Request, @Res({ passthrough: true }) res: Response): Promise<void> {
@@ -84,6 +88,7 @@ export class AuthController {
   }
 
   @Post('logout-all')
+  @Public()
   @Throttle({ default: { limit: 10, ttl: 60_000 } })
   @UseGuards(RefreshGuard)
   @HttpCode(204)
@@ -94,8 +99,8 @@ export class AuthController {
   }
 
   @Get('profile')
+  @Authenticated()
   @Throttle({ default: { limit: 60, ttl: 60_000 } })
-  @UseGuards(AccessGuard)
   async getProfile(@CurrentUser() user: AccessUser) {
     return this.authService.getUserProfile(user.userId);
   }

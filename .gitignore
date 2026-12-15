@@ -25,7 +25,6 @@ web-.zip
 
 *.pth
 **/*.pth
-ai-service/A/*.pth
-ai-service/ResultAI/**/runs/
-ai-service/ResultAI/**/*.db
-ai-service/ResultAI/**/*.pth
+
+aiForLocal/
+aiForWeb/

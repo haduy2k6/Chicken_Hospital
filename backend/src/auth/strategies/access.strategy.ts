@@ -5,6 +5,7 @@ import { ExtractJwt, Strategy } from 'passport-jwt';
 import { RedisUser } from '../../redis/redis.service.js';
 import jwtConfig from '../../config/jwt.config.js';
 import { AuthService } from '../auth.service.js';
+import type { AuthUserDto } from '../dto/auth.dto.js';
 
 type AccessPayload = { sub: string; sid?: string; typ?: string };
 
@@ -28,14 +29,23 @@ export class AccessTokenStrategy extends PassportStrategy(Strategy, 'jwt') {
   }
 
   async validate(payload: AccessPayload) {
-    if (payload.typ !== this.tokenType || !payload.sub) {
+    // Token thiếu sid/typ không được coi là hợp lệ: nếu bỏ qua kiểm tra sid thì
+    // token cũ hoặc token bị thu hồi vẫn đi qua được lớp session.
+    if (payload.typ !== this.tokenType || !payload.sub || !payload.sid) {
       throw new UnauthorizedException('Token không hợp lệ');
     }
-    if (payload.sid && !(await this.redisCache.isSessionActive(payload.sub, payload.sid))) {
-      throw new UnauthorizedException('Phiên đăng nhập đã kết thúc');
-    }
 
-    const profile = await this.authService.getUserProfile(payload.sub);
-    return { userId: payload.sub, role: profile.role, sid: payload.sid };
+    const { active, profile } = await this.redisCache.readAccessContext<AuthUserDto>(payload.sub, payload.sid);
+    if (!active) throw new UnauthorizedException('Phiên đăng nhập đã kết thúc');
+
+    const resolved = profile?.userId === payload.sub ? profile : await this.authService.getUserProfile(payload.sub);
+    return {
+      userId: payload.sub,
+      sid: payload.sid,
+      role: resolved.role,
+      name: resolved.name,
+      email: resolved.email,
+      avatar: resolved.avatar,
+    };
   }
 }

@@ -103,9 +103,15 @@ function parseIntake(body: Record<string, unknown>): { code: string; rule: Intak
   return { code, rule, intake };
 }
 
-const ACTIVE_APPT = [AppointmentStatus.SCHEDULED, AppointmentStatus.CONFIRMED];
 const isActive = (a: Appointment) => a.status === AppointmentStatus.SCHEDULED || a.status === AppointmentStatus.CONFIRMED;
-const newest = <T extends { createdAt: Date }>(list?: T[]) => (list?.length ? [...list].sort((a, b) => b.createdAt.getTime() - a.createdAt.getTime())[0] : undefined);
+// Một lượt duyệt thay vì copy + sort toàn bộ mảng cho mỗi ca/ảnh.
+const newest = <T extends { createdAt: Date }>(list?: T[]): T | undefined => {
+  let best: T | undefined;
+  for (const item of list ?? []) {
+    if (!best || item.createdAt > best.createdAt) best = item;
+  }
+  return best;
+};
 const doctorLabel = (doctor: { degree?: string | null; user?: { name?: string | null } | null }): string =>
   `${doctor.degree ? `${doctor.degree} ` : ''}${doctor.user?.name ?? 'Bác sĩ'}`.trim();
 
@@ -127,6 +133,48 @@ export class PatientService {
         referrals: { toDoctor: { user: true }, toSpecialty: true },
         appointments: { doctor: { user: true } },
         images: { analyses: true },
+      },
+      // Chỉ lấy đúng cột cần dùng: tránh kéo raw_output/probabilities (jsonb lớn)
+      // của mọi lần phân tích AI về bộ nhớ.
+      select: {
+        id: true,
+        status: true,
+        createdAt: true,
+        specialty: { code: true, name: true },
+        reviews: {
+          id: true,
+          decision: true,
+          notes: true,
+          createdAt: true,
+          doctor: { degree: true, hospital: true, user: { name: true } },
+        },
+        referrals: {
+          id: true,
+          reason: true,
+          createdAt: true,
+          toDoctor: { degree: true, hospital: true, user: { name: true } },
+          toSpecialty: { name: true },
+        },
+        appointments: {
+          id: true,
+          scheduledAt: true,
+          status: true,
+          note: true,
+          doctor: { degree: true, hospital: true, user: { name: true } },
+        },
+        images: {
+          id: true,
+          storageKey: true,
+          createdAt: true,
+          analyses: {
+            id: true,
+            status: true,
+            riskScore: true,
+            predictedLabel: true,
+            gradcamStorageKey: true,
+            createdAt: true,
+          },
+        },
       },
       order: { createdAt: 'DESC' },
     });

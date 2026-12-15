@@ -1,6 +1,7 @@
 {
   "badge": "Specialist area",
   "title": "Case Queue",
+  "subtitle": "Review pending cases, sign off conclusions and coordinate referrals with other specialists.",
   "doctorLabel": "Doctor:",
   "fallbackDoctor": "Specialist",
   "pendingCount": "{count} cases awaiting review",

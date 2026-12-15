@@ -6,11 +6,16 @@ export const toLocale = (value: unknown): Locale => (LOCALES.includes(value as L
 
 const DEV_FRONT_ORIGIN = 'http://localhost:3002';
 
+// Origin được đọc mỗi request (CORS, trusted-origin, redirect). Cache lại để
+// không phải parse URL và cấp phát chuỗi mới trên mỗi lượt gọi.
+let cachedOrigin: string | undefined;
+
 export function frontOrigin(): string {
-  if (process.env.NODE_ENV !== 'production') return DEV_FRONT_ORIGIN;
+  if (cachedOrigin) return cachedOrigin;
+  if (process.env.NODE_ENV !== 'production') return (cachedOrigin = DEV_FRONT_ORIGIN);
   const front = process.env.FRONT;
   if (!front) throw new Error('Thiếu biến môi trường FRONT');
-  return new URL(front).origin;
+  return (cachedOrigin = new URL(front).origin);
 }
 
 export const isFrontOrigin = (origin: unknown): boolean => !origin || origin === frontOrigin();

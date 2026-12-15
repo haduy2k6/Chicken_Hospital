@@ -15,6 +15,7 @@ import {
   ShieldAlert,
 } from "lucide-react";
 import type { MultiOptions, SingleOptions } from "./Menu";
+import { headerPageMobile } from "./headerStyles";
 
 const getSpecialtyIcon = (href: string) => {
   if (href.includes("oncology")) return ShieldAlert;
@@ -30,7 +31,7 @@ const getSingleIcon = (href: string) => {
 
 const TOGGLE_CLASS =
   "flex size-9 items-center justify-center rounded-xl border border-white/30 bg-white/10 text-white transition-colors hover:bg-white/20 focus-visible:outline-2 focus-visible:outline-white " +
-  "group-data-[variant=page]/header:border-[#003a78]/30 group-data-[variant=page]/header:bg-[#003a78]/5 group-data-[variant=page]/header:text-[#003a78] group-data-[variant=page]/header:hover:bg-[#003a78]/10 group-data-[variant=page]/header:focus-visible:outline-[#003a78]";
+  headerPageMobile;
 
 const LINK_BASE = "flex items-center rounded-xl font-semibold transition-colors";
 

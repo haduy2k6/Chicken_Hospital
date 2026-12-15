@@ -75,6 +75,7 @@ export class AiAnalysisService {
   private inMemoryQueue: string[] = [];
   private inMemoryJobMeta = new Map<string, RedisJobMeta>();
   private reconciling = false;
+  private lastStuckScanAt = 0;
 
   constructor(
     config: ConfigService,
@@ -116,14 +117,6 @@ export class AiAnalysisService {
     );
   }
 
-
-  private async redisPush(key: string, value: string): Promise<void> {
-    try {
-      await this.redis.rpush(key, value);
-    } catch (err) {
-      this.logger.warn(`Lỗi ghi Redis queue: ${(err as Error).message}`);
-    }
-  }
 
   private async redisPop(key: string): Promise<string | null> {
     try {
@@ -208,23 +201,31 @@ export class AiAnalysisService {
     if (!jobs.length) return;
     this.logger.log(`Xếp ${jobs.length} job AI vào hàng đợi tuần tự Redis`);
 
-    void (async () => {
-      for (const job of jobs) {
-        await this.saveJobMeta(job.analysisId, {
-          analysisId: job.analysisId,
-          caseId: job.caseId,
-          imageKey: job.imageKey,
-          mimeType: job.mimeType,
-          subStatus: 'pending',
-          dispatchedAt: null,
-          retryCount: 0,
-          nextAttemptAt: null,
-        });
-        this.inMemoryQueue.push(job.analysisId);
-        await this.redisPush(REDIS_QUEUE_KEY, job.analysisId);
-      }
-      await this.triggerWorker();
-    })().catch((err) => this.logger.error(`submit() lỗi: ${(err as Error).message}`));
+    // Gom toàn bộ SET meta + RPUSH vào một pipeline: trước đây mỗi job là 2
+    // round-trip Upstash, với 10 ảnh sẽ thành 20 round-trip ngay trong request.
+    const pipeline = this.redis.pipeline();
+    for (const job of jobs) {
+      const meta: RedisJobMeta = {
+        analysisId: job.analysisId,
+        caseId: job.caseId,
+        imageKey: job.imageKey,
+        mimeType: job.mimeType,
+        subStatus: 'pending',
+        dispatchedAt: null,
+        retryCount: 0,
+        nextAttemptAt: null,
+      };
+      this.inMemoryJobMeta.set(job.analysisId, meta);
+      this.inMemoryQueue.push(job.analysisId);
+      pipeline.set(`${REDIS_JOB_PREFIX}${job.analysisId}`, JSON.stringify(meta), { ex: 86400 });
+      pipeline.rpush(REDIS_QUEUE_KEY, job.analysisId);
+    }
+
+    void pipeline
+      .exec()
+      .catch((err) => this.logger.warn(`Lỗi ghi Redis queue: ${(err as Error).message}`))
+      .then(() => this.triggerWorker())
+      .catch((err) => this.logger.error(`submit() lỗi: ${(err as Error).message}`));
   }
 
   private async triggerWorker(): Promise<void> {
@@ -283,19 +284,23 @@ export class AiAnalysisService {
       await this.deleteJobMeta(poppedId);
     }
 
-    const stuck = await this.repo.find({
-      where: { status: AnalysisStatus.PROCESSING },
-      relations: { image: true },
-      order: { createdAt: 'ASC' },
-      take: 15,
-      select: {
-        id: true,
-        caseId: true,
-        status: true,
-        createdAt: true,
-        image: { id: true, storageKey: true, mimeType: true },
-      },
-    });
+    let stuck: AiAnalysis[] = [];
+    if (now - this.lastStuckScanAt > 10_000) {
+      this.lastStuckScanAt = now;
+      stuck = await this.repo.find({
+        where: { status: AnalysisStatus.PROCESSING },
+        relations: { image: true },
+        order: { createdAt: 'ASC' },
+        take: 15,
+        select: {
+          id: true,
+          caseId: true,
+          status: true,
+          createdAt: true,
+          image: { id: true, storageKey: true, mimeType: true },
+        },
+      });
+    }
 
     for (const a of stuck) {
       if (!a.image) continue;
@@ -404,7 +409,10 @@ export class AiAnalysisService {
 
 
   async handleResult(dto: AiResult): Promise<void> {
-    const analysis = await this.repo.findOne({ where: { id: dto.analysis_id } });
+    const analysis = await this.repo.findOne({
+      where: { id: dto.analysis_id },
+      select: { id: true, caseId: true, status: true },
+    });
 
     if (!analysis) {
       if (dto.gradcam_key && GRADCAM_KEY_RE.test(dto.gradcam_key)) await this.storage.removeMany([dto.gradcam_key]);

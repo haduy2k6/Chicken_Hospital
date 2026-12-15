@@ -1,11 +1,13 @@
 import { ShieldCheck, Heart, Award, Stethoscope, ArrowRight } from "lucide-react";
 import { getTranslations } from "next-intl/server";
+import { applyLocale } from "@/src/i18n/applyLocale";
 import { Link } from "@/src/i18n/routing";
 import { APP_ROUTES } from "@/src/shared/config/routes.config";
-import { PageHeader } from "@/src/shared/ui/PageHeader";
-import { cardSoft, container6, containerXl, pageShellCenter } from "@/src/shared/ui/styles";
+import { cardSoft, container6, pageSurface } from "@/src/shared/ui/styles";
+import PageBanner from "@/src/widgets/PageBanner";
 
-export default async function AboutPage() {
+export default async function AboutPage({ params }: { params: Promise<{ locale: string }> }) {
+  await applyLocale(params);
   const t = await getTranslations("AboutPage");
   const tOncology = await getTranslations("Home.Oncology");
 
@@ -20,12 +22,10 @@ export default async function AboutPage() {
   ] as const;
 
   return (
-    <main className={pageShellCenter}>
-      <div className="mb-14">
-        <PageHeader icon={Stethoscope} badge={t("badge")} title={t("title")} subtitle={t("subtitle")} />
-      </div>
+    <main className={pageSurface}>
+      <PageBanner title={t("title")} />
 
-      <div className={`${containerXl} space-y-12`}>
+      <div className="mx-auto w-full max-w-5xl space-y-12 px-4 py-12 sm:px-6 sm:py-16 lg:px-8">
         <div className="grid grid-cols-1 gap-6 md:grid-cols-3">
           {pillars.map(({ icon: Icon, iconClass, title, desc, fill }) => (
             <article key={title} className={`${cardSoft} space-y-3.5 p-6 sm:p-8`}>
@@ -38,7 +38,7 @@ export default async function AboutPage() {
           ))}
         </div>
 
-        <section className="space-y-6 rounded-3xl border border-slate-800 bg-[#0F2A4A] p-8 text-white shadow-md sm:p-12">
+        <section className="space-y-6 rounded-3xl border border-slate-800 bg-brand-ink p-8 text-white shadow-md sm:p-12">
           <div className="max-w-2xl space-y-2.5">
             <div className="inline-flex items-center gap-2 rounded-full border border-cyan-700 bg-cyan-900/60 px-3 py-1 text-xs font-bold text-cyan-300">
               <Award className="h-3.5 w-3.5" />

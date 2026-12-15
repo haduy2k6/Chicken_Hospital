@@ -29,7 +29,7 @@ export default function WhyChoose() {
 
         <div className="relative hidden md:block w-full aspect-12/13 self-end">
           <Image
-            src="/s1.svg"
+            src="/why-choose-doctor.webp"
             fill
             sizes="(max-width: 920px) 38vw, 34vw"
             loading="lazy"
@@ -72,7 +72,7 @@ const STATS = [
 
   return (
     <div className="w-full px-4 sm:px-[4%] lg:px-[6%] py-[3%]">
-      <div className="rounded-3xl bg-linear-to-br from-[#002b5c] via-[#003366] to-[#00508f] px-6 py-12 sm:px-10 sm:py-16 lg:py-20">
+      <div className="rounded-3xl bg-linear-to-br from-brand-dark via-brand-deep to-brand-light px-6 py-12 sm:px-10 sm:py-16 lg:py-20">
         <h2 className="mx-auto max-w-3xl text-center text-3xl sm:text-5xl font-medium text-white leading-[1.2] tracking-tight">
           {t("title")}
         </h2>

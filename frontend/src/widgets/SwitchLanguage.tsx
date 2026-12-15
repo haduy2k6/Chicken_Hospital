@@ -1,17 +1,12 @@
 "use client";
 
-import { useTransition, type ComponentType, type Key, type ReactNode } from "react";
-import { Button as HButton, Dropdown, Label as HLabel } from "@heroui/react";
-import { Globe } from "lucide-react";
+import { useTransition } from "react";
+import { useTranslations } from "next-intl";
+import { Check, Globe } from "lucide-react";
 import { useUiStore } from "@/src/shared/model/uiStore";
 import { usePathname, useRouter } from "@/src/i18n/routing";
-
-type AnyProps = { children?: ReactNode; className?: string; [k: string]: unknown };
-const Button = HButton as ComponentType<AnyProps>;
-const Label = HLabel as ComponentType<AnyProps>;
-const DropdownRoot = Dropdown as unknown as ComponentType<AnyProps>;
-const DropdownMenu = Dropdown.Menu as unknown as ComponentType<AnyProps>;
-const DropdownItem = Dropdown.Item as unknown as ComponentType<AnyProps>;
+import { HeaderDropdown } from "./HeaderDropdown";
+import { headerMenuItem, headerPageControl } from "./headerStyles";
 
 type Locale = "vi" | "en";
 const LOCALES = [
@@ -19,42 +14,58 @@ const LOCALES = [
   { id: "en" as const, label: "English" },
 ];
 const TRIGGER_CLASS =
-  "size-10 min-w-10 rounded-full border border-white/25 bg-transparent text-white shadow-none hover:bg-white/15 data-[hovered]:bg-white/15 " +
-  "group-data-[variant=page]/header:border-[#003a78]/30 group-data-[variant=page]/header:text-[#003a78] " +
-  "group-data-[variant=page]/header:hover:bg-sky-50 group-data-[variant=page]/header:data-[hovered]:bg-sky-50";
+  "inline-flex size-10 min-w-10 cursor-pointer items-center justify-center rounded-full border border-white/25 bg-transparent text-white transition-colors hover:bg-white/15 focus-visible:outline-2 focus-visible:outline-white disabled:cursor-not-allowed disabled:opacity-60 " +
+  headerPageControl;
 
 export function SwitchLanguage() {
+  const t = useTranslations("Home.Menu");
   const language = useUiStore((s) => s.language) as Locale;
   const setLanguage = useUiStore((s) => s.setLanguage);
   const router = useRouter();
   const pathname = usePathname();
   const [isPending, startTransition] = useTransition();
 
-  const onAction = (key: Key) => {
-    const next = String(key) as Locale;
+  const onSelect = (next: Locale) => {
     if (next === language) return;
     setLanguage(next);
     startTransition(() => router.replace(pathname, { locale: next }));
   };
 
   return (
-    <DropdownRoot>
-      <Button isIconOnly isDisabled={isPending} aria-label="Switch language" variant="secondary" className={TRIGGER_CLASS}>
-        <Globe className="size-5" />
-      </Button>
-      <Dropdown.Popover placement="bottom end" className="min-w-36 rounded-2xl border border-slate-200/80 bg-white p-1.5 shadow-xl">
-        <DropdownMenu aria-label="Language" selectionMode="single" disallowEmptySelection selectedKeys={[language]} onAction={onAction}>
-          <Dropdown.Section>
-            {LOCALES.map(({ id, label }) => (
-              <DropdownItem key={id} id={id} textValue={label} className="rounded-xl px-3 py-2 text-sm font-medium text-slate-700 data-hovered:bg-sky-50 data-hovered:text-sky-800">
-                <Dropdown.ItemIndicator />
-                <Label>{label}</Label>
-              </DropdownItem>
-            ))}
-          </Dropdown.Section>
-        </DropdownMenu>
-      </Dropdown.Popover>
-    </DropdownRoot>
+    <HeaderDropdown
+      label={t("language")}
+      trigger={({ open, toggle, triggerId }) => (
+        <button
+          id={triggerId}
+          type="button"
+          aria-label={t("language")}
+          aria-haspopup="menu"
+          aria-expanded={open}
+          disabled={isPending}
+          onClick={toggle}
+          className={TRIGGER_CLASS}
+        >
+          <Globe className="size-5" />
+        </button>
+      )}
+    >
+      {LOCALES.map(({ id, label }) => {
+        const active = id === language;
+        return (
+          <button
+            key={id}
+            type="button"
+            role="menuitemradio"
+            aria-checked={active}
+            onClick={() => onSelect(id)}
+            className={`${headerMenuItem} ${active ? "text-sky-800" : ""}`}
+          >
+            <Check className={`size-4 shrink-0 ${active ? "opacity-100" : "opacity-0"}`} />
+            {label}
+          </button>
+        );
+      })}
+    </HeaderDropdown>
   );
 }
 

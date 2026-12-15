@@ -1,12 +1,13 @@
-const TZ = 'Asia/Ho_Chi_Minh';
-const dateFmt = new Intl.DateTimeFormat('en-CA', { timeZone: TZ, year: 'numeric', month: '2-digit', day: '2-digit' });
-const hourFmt = new Intl.DateTimeFormat('en-GB', { timeZone: TZ, hour: '2-digit', hour12: false });
+// Việt Nam cố định UTC+7, không có DST. Dùng phép cộng offset thay cho
+// Intl.DateTimeFormat vì hàm này được gọi trong vòng lặp tính khung giờ và
+// trong mỗi lần đối soát lịch hẹn.
+const VN_OFFSET_MS = 7 * 3600_000;
 
 export type WorkSession = 'morning' | 'afternoon';
 
 export const SESSION_HOURS: Record<WorkSession, number[]> = { morning: [8, 9, 10], afternoon: [14, 15, 16] };
 
-export const toVnDate = (d: Date): string => dateFmt.format(d);
+export const toVnDate = (d: Date): string => new Date(d.getTime() + VN_OFFSET_MS).toISOString().slice(0, 10);
 
 export const isIsoDate = (v: unknown): v is string => {
   if (typeof v !== 'string' || !/^\d{4}-\d{2}-\d{2}$/.test(v)) return false;
@@ -23,4 +24,5 @@ export function addDays(date: string, n: number): string {
   return d.toISOString().slice(0, 10);
 }
 
-export const sessionOf = (d: Date): WorkSession => (Number(hourFmt.format(d)) % 24 < 12 ? 'morning' : 'afternoon');
+export const sessionOf = (d: Date): WorkSession =>
+  new Date(d.getTime() + VN_OFFSET_MS).getUTCHours() < 12 ? 'morning' : 'afternoon';

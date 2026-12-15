@@ -1,28 +1,33 @@
-import { Award, ShieldCheck, Stethoscope } from "lucide-react";
+import Image from "next/image";
 import { getTranslations } from "next-intl/server";
-import { DoctorDirectory } from "@/src/features/doctor/ui/DoctorDirectory";
-import { PageHeader } from "@/src/shared/ui/PageHeader";
-import { pageShellCenter } from "@/src/shared/ui/styles";
+import { applyLocale } from "@/src/i18n/applyLocale";
+import { LazyDoctorDirectory } from "@/src/features/doctor/ui/LazyDoctorDirectory";
+import PageBanner from "@/src/widgets/PageBanner";
+import { pageSurface, contentCentered } from "@/src/shared/ui/styles";
 
-export default async function DoctorsPage() {
+export default async function DoctorsPage({ params }: { params: Promise<{ locale: string }> }) {
+  await applyLocale(params);
   const t = await getTranslations("DoctorsPage");
 
   return (
-    <main className={pageShellCenter}>
-      <div className="mb-10">
-        <PageHeader
-          icon={Award}
-          badge={t("badge")}
-          title={t("title")}
-          subtitle={t("subtitle")}
-          tags={[
-            { icon: ShieldCheck, label: t("badgeCert") },
-            { icon: Stethoscope, label: t("badgeSpec") },
-          ]}
-        />
-      </div>
-      <div className="flex w-full justify-center">
-        <DoctorDirectory />
+    <main className={pageSurface}>
+      <PageBanner
+        title={t("title")}
+        visual={
+          <Image
+            src="/doctors-silhouette.webp"
+            alt=""
+            aria-hidden="true"
+            width={900}
+            height={976}
+            sizes="(max-width: 640px) 128px, (max-width: 768px) 192px, (max-width: 1024px) 256px, (max-width: 1280px) 320px, 380px"
+            loading="eager"
+            className="block h-auto w-full object-contain object-bottom"
+          />
+        }
+      />
+      <div className={contentCentered}>
+        <LazyDoctorDirectory />
       </div>
     </main>
   );

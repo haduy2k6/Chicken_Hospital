@@ -14,7 +14,7 @@ export default function NephrologySection() {
   return (
     <section
       id="nephrology"
-      className={`w-full ${sectionPy} ${sectionPad} flex flex-col items-center gap-10 lg:gap-14 bg-linear-to-b from-white via-blue-50/80 to-yellow-50 text-[#003a78]`}
+      className={`w-full ${sectionPy} ${sectionPad} flex flex-col items-center gap-10 lg:gap-14 bg-linear-to-b from-white via-blue-50/80 to-yellow-50 text-brand`}
     >
       <header className="w-full max-w-5xl flex flex-col items-start gap-5">
         <div className={badgePillBrand}>
@@ -69,7 +69,7 @@ export default function NephrologySection() {
                   reverse ? "md:order-1" : ""
                 }`}
               >
-                <h3 className="text-2xl sm:text-3xl lg:text-4xl font-medium text-[#003a78] leading-[1.2] tracking-tight">
+                <h3 className="text-2xl sm:text-3xl lg:text-4xl font-medium text-brand leading-[1.2] tracking-tight">
                   {t(`cards.${key}.name`)}
                 </h3>
                 <p className={bodyMuted}>
@@ -87,7 +87,7 @@ export default function NephrologySection() {
 
                 <Link
                   href={APP_ROUTES.SPECIALTIES.NEPHROLOGY}
-                  className="group/cta mt-2 inline-flex items-center gap-3 text-sm sm:text-base font-bold text-[#003a78]"
+                  className="group/cta mt-2 inline-flex items-center gap-3 text-sm sm:text-base font-bold text-brand"
                 >
                   <span className="flex size-8 items-center justify-center rounded-full bg-cyan-100 transition-transform duration-300 group-hover/cta:translate-x-1">
                     <ArrowRight className="size-4" />
@@ -118,7 +118,7 @@ export function InsuranceBanner() {
           </span>
 
           <div className="flex flex-col gap-2 max-w-xl">
-            <h2 className="text-2xl sm:text-3xl font-semibold text-[#003a78] leading-tight tracking-tight">
+            <h2 className="text-2xl sm:text-3xl font-semibold text-brand leading-tight tracking-tight">
               {t("title")}
             </h2>
             <p className="text-sm sm:text-[15px] text-slate-800 leading-relaxed">

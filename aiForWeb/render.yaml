@@ -4,9 +4,9 @@ services:
     name: chicken-ai
     region: singapore
     plan: 2c-4g
-    rootDir: ai-service
-    dockerfilePath: ./ai-service/Dockerfile
-    dockerContext: ./ai-service
+    rootDir: aiForWeb
+    dockerfilePath: ./aiForWeb/Dockerfile
+    dockerContext: ./aiForWeb
     maxShutdownDelaySeconds: 120
     envVars:
       - key: PORT

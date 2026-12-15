@@ -4,20 +4,20 @@
     "home": "Trang chủ",
     "specialties": "Chuyên khoa"
   },
-  "findDoctor": "Tìm bác sĩ",
-  "bookAppointment": "Đặt lịch khám",
+  "findDoctor": "Khám ngay",
+  "bookAppointment": "Đặt lịch",
   "items": {
     "oncology": {
       "name": "Ung bướu",
-      "description": "Chăm sóc ung thư từ những xét nghiệm đầu tiên đến theo dõi lâu dài, với tầm soát sớm bằng AI và đội ngũ bác sĩ chuyên khoa."
+      "description": "Tầm soát ung thư sớm bằng AI và đồng hành cùng đội ngũ bác sĩ chuyên khoa."
     },
     "nephrology": {
       "name": "Thận - Tiết niệu",
-      "description": "Tầm soát và điều trị các bệnh lý về thận, từ suy thận mạn, sỏi thận đến hội chứng thận hư, cùng sự hỗ trợ phân tích nguy cơ bằng AI."
+      "description": "Tầm soát và điều trị bệnh lý thận, từ suy thận mạn, sỏi thận đến hội chứng thận hư."
     },
     "cardiology": {
       "name": "Tim mạch",
-      "description": "Chăm sóc sức khỏe tim mạch toàn diện, từ tăng huyết áp, rối loạn nhịp đến bệnh mạch vành, với theo dõi và tư vấn liên tục."
+      "description": "Chăm sóc sức khỏe tim mạch toàn diện, từ tăng huyết áp, rối loạn nhịp đến bệnh mạch vành."
     }
   }
 }

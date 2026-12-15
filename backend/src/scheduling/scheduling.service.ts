@@ -54,11 +54,12 @@ export class SchedulingService {
     m: EntityManager,
     a: { doctorId: string; patientId: string; caseId: string | null; scheduledAt: Date; createdBy: AppointmentCreator; note?: string },
     locked?: DoctorProfile,
+    bookedToday?: number,
   ): Promise<Appointment> {
     const doctor = locked ?? (await this.lockDoctor(m, a.doctorId));
 
     const appointmentDate = toVnDate(a.scheduledAt);
-    const count = await m.count(Appointment, { where: { doctorId: a.doctorId, appointmentDate, status: COUNTED } });
+    const count = bookedToday ?? (await m.count(Appointment, { where: { doctorId: a.doctorId, appointmentDate, status: COUNTED } }));
     if (count >= doctor.maxAppointmentsPerDay) throw slotTaken();
 
     try {
@@ -241,6 +242,7 @@ export class SchedulingService {
         m,
         { doctorId: dto.doctorId, patientId: c.patientId, caseId: c.id, scheduledAt: at, createdBy: AppointmentCreator.PATIENT, note: dto.note },
         doctor,
+        taken.length,
       );
       await this.audit.log(
         { actorUserId: userId, action: 'appointment.booked', entityType: 'appointment', entityId: appt.id, metadata: { caseId: c.id } },

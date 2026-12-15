@@ -17,12 +17,12 @@ export default function CardiologySection() {
   return (
     <section
       id="cardiology"
-      className={`w-full ${sectionPy} px-4 sm:px-[6%] lg:px-[10%] bg-linear-to-br from-sky-200 via-sky-100 to-cyan-50 text-[#003a78]`}
+      className={`w-full ${sectionPy} px-4 sm:px-[6%] lg:px-[10%] bg-linear-to-br from-sky-200 via-sky-100 to-cyan-50 text-brand`}
     >
       <div className="mx-auto max-w-6xl grid grid-cols-1 md:grid-cols-2 items-center gap-8 md:gap-12 lg:gap-16">
         <div className="relative w-full aspect-1257/1091">
           <Image
-            src="/patientS1.svg"
+            src="/cardiology-doctor.webp"
             fill
             sizes="(max-width: 768px) 100vw, 50vw"
             loading="lazy"
@@ -43,7 +43,7 @@ export default function CardiologySection() {
             {FEATURES.map(({ key, Icon }) => (
               <li key={key} className="flex items-start gap-3">
                 <span className={iconBadgeSoft}>
-                  <Icon className="size-4 text-[#003a78]" />
+                  <Icon className="size-4 text-brand" />
                 </span>
                 <div className="space-y-0.5">
                   <h3 className="text-sm sm:text-base font-semibold">

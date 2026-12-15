@@ -4,10 +4,11 @@ import { useEffect, useRef, useState } from "react";
 import { ChevronDown } from "lucide-react";
 import { Link } from "@/src/i18n/routing";
 import type { MenuOption, MultiOptions, SingleOptions } from "./Menu";
+import { headerPageNav } from "./headerStyles";
 
 const itemClass =
   "inline-flex items-center gap-1.5 rounded-full px-3 py-2 text-sm font-semibold text-white/95 transition-colors hover:bg-white/15 hover:text-white focus-visible:outline-2 focus-visible:outline-white lg:px-4 " +
-  "group-data-[variant=page]/header:text-[#003a78] group-data-[variant=page]/header:hover:bg-sky-50 group-data-[variant=page]/header:hover:text-[#003a78] group-data-[variant=page]/header:focus-visible:outline-[#003a78]";
+  headerPageNav;
 
 const dropdownLinkClass =
   "block rounded-xl px-3 py-2.5 text-sm font-semibold text-slate-700 outline-hidden transition-colors [&:is(:hover,:focus-visible)]:bg-sky-50 [&:is(:hover,:focus-visible)]:text-sky-800";

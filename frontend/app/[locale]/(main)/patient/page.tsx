@@ -1,20 +1,20 @@
 import { getTranslations } from "next-intl/server";
-import { UploadStep } from "@/src/features/patient/ui/UploadStep";
+import { applyLocale } from "@/src/i18n/applyLocale";
+import { LazyUploadStep } from "@/src/features/patient/ui/LazyUploadStep";
 import RoleGate from "@/src/features/auth/ui/RoleGate";
-import { containerNarrow, pageShellCenter } from "@/src/shared/ui/styles";
+import PageBanner from "@/src/widgets/PageBanner";
+import { pageSurface, contentNarrowCentered } from "@/src/shared/ui/styles";
 
-export default async function PatientPage() {
+export default async function PatientPage({ params }: { params: Promise<{ locale: string }> }) {
+  await applyLocale(params);
   const t = await getTranslations("PatientPage");
 
   return (
     <RoleGate role="patient" allowDoctor>
-      <main className={pageShellCenter}>
-        <div className={`${containerNarrow} mb-6 space-y-2 text-center`}>
-          <h1 className="text-2xl font-black tracking-tight text-slate-900 sm:text-3xl">{t("title")}</h1>
-          <p className="text-xs font-normal text-slate-600 sm:text-sm">{t("subtitle")}</p>
-        </div>
-        <div className="flex w-full justify-center">
-          <UploadStep />
+      <main className={pageSurface}>
+        <PageBanner title={t("title")} />
+        <div className={contentNarrowCentered}>
+          <LazyUploadStep />
         </div>
       </main>
     </RoleGate>

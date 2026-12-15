@@ -5,6 +5,7 @@ import {
   AlertTriangle, ArrowRight, CalendarCheck, CheckCircle2, Clock, FileText, Loader2,
   PlusCircle, RefreshCw, Share2, ShieldCheck, Stethoscope, Trash2,
 } from "lucide-react";
+import Image from "next/image";
 import { useTranslations } from "next-intl";
 import { Link } from "@/src/i18n/routing";
 import { APP_ROUTES } from "@/src/shared/config/routes.config";
@@ -219,9 +220,12 @@ function CaseCard({
             {item.results.map((result, index) => (
               <div key={`${item.id}-result-${index}`} className="flex gap-3 rounded-xl border border-stone-100 bg-stone-50 p-3">
                 <a href={result.imageUrl} target="_blank" rel="noreferrer" className="shrink-0">
-                  <img
+                  <Image
                     src={result.gradcamUrl ?? result.imageUrl}
                     alt={result.gradcamUrl ? t("ai.gradcamAlt") : t("ai.imageAlt")}
+                    width={80}
+                    height={80}
+                    unoptimized
                     className="h-20 w-20 rounded-lg object-cover"
                   />
                 </a>

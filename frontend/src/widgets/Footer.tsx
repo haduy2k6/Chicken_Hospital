@@ -13,11 +13,11 @@ export default function Footer() {
   const year = new Date().getFullYear();
 
   return (
-    <footer className={`w-full bg-[#003366] text-sky-100/80 pt-16 pb-12 ${sectionPad} border-t border-white/10`}>
+    <footer className={`w-full bg-brand-deep text-sky-100/80 pt-16 pb-12 ${sectionPad} border-t border-white/10`}>
       <div className="max-w-6xl mx-auto grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-10 pb-12 border-b border-white/15">
         <div className="space-y-4">
           <div className="flex items-center gap-2">
-            <Image src="/t.svg" alt={t("brand.logoAlt")} width={160} height={45} className="h-9 w-auto brightness-200" />
+            <Image src="/chicken-guy-logo.webp" alt={t("brand.logoAlt")} width={480} height={270} className="h-9 w-auto brightness-200 sm:h-10" />
             <span className="px-2 py-0.5 rounded-full bg-sky-400/15 text-sky-200 text-[10px] font-bold border border-sky-300/30">
               {t("brand.badge")}
             </span>

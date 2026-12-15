@@ -1,15 +1,13 @@
 import 'multer';
 import {
   BadRequestException, Body, Controller, Delete, Get, HttpCode, Param, ParseUUIDPipe, Post, Query,
-  UploadedFiles, UseFilters, UseGuards, UseInterceptors,
+  UploadedFiles, UseFilters, UseInterceptors,
 } from '@nestjs/common';
 import { FilesInterceptor } from '@nestjs/platform-express';
 import { Throttle } from '@nestjs/throttler';
 import type { AuthenticatedUser } from '../auth/auth.types.js';
 import { CurrentUser } from '../auth/decorators/current-user.decorator.js';
 import { Roles } from '../auth/decorators/roles.decorator.js';
-import { AccessGuard } from '../auth/guards/access-token.guard.js';
-import { RolesGuard } from '../auth/guards/roles.guard.js';
 import { UploadErrorFilter } from '../common/filters/upload-error.filter.js';
 import { isAllowedImageMime } from '../common/utils/image-type.util.js';
 import { UserRole } from '../entities/user-role.enum.js';
@@ -22,7 +20,6 @@ const MAX_FILES = 10;
 const MAX_FILE_BYTES = 4 * 1024 * 1024;
 
 @Controller('patient')
-@UseGuards(AccessGuard, RolesGuard)
 @Roles([UserRole.PATIENT])
 export class PatientController {
   constructor(

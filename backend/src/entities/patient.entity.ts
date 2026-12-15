@@ -4,11 +4,8 @@ import { User } from './user.entity.js';
 import { MedicalCase } from './medical-case.entity.js';
 import { Appointment } from './appointment.entity.js';
 
-export enum Gender {
-  MALE = 'Male',
-  FEMALE = 'Female',
-  OTHER = 'Other',
-}
+import { Gender } from './enums.js';
+export { Gender };
 
 @Entity('patient_profiles')
 export class PatientProfile {

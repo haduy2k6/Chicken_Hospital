@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import Image from "next/image";
 import { useTranslations } from "next-intl";
 import {
   AlertCircle, Calendar as CalendarIcon, ClipboardList, FileIcon, FileText, Image as ImageIcon, Loader2, Maximize2, RefreshCw, Send, X,
@@ -25,6 +26,48 @@ interface Props {
   onAcceptNewVersion: () => void;
   onSubmit: () => void;
   onClose?: () => void;
+}
+
+function LightboxImage({
+  image,
+  alt,
+  loadFailed,
+}: {
+  image: CaseImageDto;
+  alt: string;
+  loadFailed: string;
+}) {
+  const [fullFailed, setFullFailed] = useState(false);
+  const [errored, setErrored] = useState(false);
+  const src = !fullFailed ? image.url : (image.thumbUrl ?? image.url);
+
+  if (errored) {
+    return (
+      <div className="text-stone-300 text-sm flex items-center gap-2">
+        <FileIcon className="w-5 h-5" />
+        {loadFailed}
+      </div>
+    );
+  }
+
+  return (
+    <Image
+      key={src}
+      src={src}
+      alt={alt}
+      width={1600}
+      height={1000}
+      unoptimized
+      onError={() => {
+        if (!fullFailed && image.thumbUrl) {
+          setFullFailed(true);
+          return;
+        }
+        setErrored(true);
+      }}
+      className="h-auto max-h-[80vh] w-auto max-w-full rounded-lg object-contain"
+    />
+  );
 }
 
 export function PatientCaseDetailPanel({
@@ -71,14 +114,6 @@ export function PatientCaseDetailPanel({
   };
 
   const setFollowUp = (date: string, hour: number) => updateDraft({ followUpDate: date ? formatFollowUpInput(date, hour) : "" });
-
-  const LightboxImage = ({ image, alt }: { image: CaseImageDto; alt: string }) => {
-    const [fullFailed, setFullFailed] = useState(false);
-    const [errored, setErrored] = useState(false);
-    const src = !fullFailed ? image.url : (image.thumbUrl ?? image.url);
-    if (errored) return <div className="text-stone-300 text-sm flex items-center gap-2"><FileIcon className="w-5 h-5" />{t("images.loadFailed")}</div>;
-    return <img key={src} src={src} alt={alt} onError={() => { if (!fullFailed && image.thumbUrl) { setFullFailed(true); return; } setErrored(true); }} className="max-w-full max-h-full object-contain rounded-lg" />;
-  };
 
   return (
     <section className="bg-white rounded-3xl border border-stone-200/80 shadow-xs h-full flex flex-col" aria-label={t("title")}>
@@ -151,7 +186,15 @@ export function PatientCaseDetailPanel({
                 <div className="grid grid-cols-2 sm:grid-cols-3 gap-3">
                   {images.map((img, idx) => (
                     <button key={img.id} type="button" aria-label={t("images.viewImageAria", { index: idx + 1 })} onClick={() => setLightboxIndex(idx)} className="group relative aspect-square rounded-xl overflow-hidden border border-stone-200 bg-stone-100 cursor-pointer">
-                      <img src={img.thumbUrl ?? img.url} alt={t("images.alt", { index: idx + 1 })} loading="lazy" decoding="async" className="w-full h-full object-cover group-hover:scale-105 transition-transform" />
+                      <Image
+                        src={img.thumbUrl ?? img.url}
+                        alt={t("images.alt", { index: idx + 1 })}
+                        fill
+                        sizes="(max-width: 640px) 50vw, 33vw"
+                        loading="lazy"
+                        unoptimized
+                        className="object-cover transition-transform group-hover:scale-105"
+                      />
                       <div className="absolute inset-0 bg-black/0 group-hover:bg-black/30 transition-colors flex items-center justify-center"><Maximize2 className="w-4 h-4 text-white opacity-0 group-hover:opacity-100 transition-opacity" /></div>
                       {img.analysis && (
                         <span className="absolute bottom-0 inset-x-0 bg-black/65 text-white text-[10px] font-semibold px-1.5 py-0.5 truncate">
@@ -231,7 +274,7 @@ export function PatientCaseDetailPanel({
           <div className="max-w-5xl w-full max-h-[90vh] flex items-center justify-center gap-3" onClick={(e) => e.stopPropagation()}>
             {images.length > 1 && <button type="button" aria-label={t("images.prevAria")} onClick={() => setLightboxIndex((i) => (i === null ? 0 : (i - 1 + images.length) % images.length))} className="shrink-0 w-10 h-10 rounded-full bg-white/10 hover:bg-white/20 text-white flex items-center justify-center cursor-pointer text-lg font-bold">‹</button>}
             <div className="relative flex-1 min-w-0 max-h-[90vh] flex flex-col items-center justify-center">
-              <LightboxImage image={activeLightbox} alt={t("images.fullAlt")} />
+              <LightboxImage image={activeLightbox} alt={t("images.fullAlt")} loadFailed={t("images.loadFailed")} />
               <div className="absolute bottom-3 left-1/2 -translate-x-1/2 flex items-center gap-2">
                 <a href={activeLightbox.url} target="_blank" rel="noreferrer noopener" className="px-3 py-1.5 rounded-lg bg-white/90 text-stone-900 text-xs font-bold hover:bg-white">{t("images.openOriginal")}</a>
                 {activeLightbox.analysis?.gradcamUrl && <a href={activeLightbox.analysis.gradcamUrl} target="_blank" rel="noreferrer noopener" className="px-3 py-1.5 rounded-lg bg-rose-600/90 text-white text-xs font-bold hover:bg-rose-600">Grad-CAM</a>}

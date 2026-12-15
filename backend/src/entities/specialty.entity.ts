@@ -2,7 +2,7 @@ import { Column, CreateDateColumn, Entity, ManyToMany, PrimaryGeneratedColumn, U
 import type { Relation } from 'typeorm';
 import { DoctorProfile } from './doctor.entity.js';
 import { ImageKind } from './case-image.entity.js';
-import { Gender } from './patient.entity.js';
+import { Gender } from './enums.js';
 
 export type IntakeField =
   | { type: 'int' | 'number'; min: number; max: number }

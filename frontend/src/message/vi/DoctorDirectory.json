@@ -1,10 +1,33 @@
 {
-  "searchPlaceholder": "Tìm theo tên bác sĩ, bệnh viện, chuyên khoa...",
-  "specialtyFilter": "Chuyên khoa:",
-  "all": "Tất cả",
-  "oncology": "Ung bướu",
-  "nephrology": "Thận - Tiết niệu",
-  "cardiology": "Tim mạch",
+  "filter": {
+    "title": "Lọc theo",
+    "hospitals": "Bệnh viện",
+    "specialties": "Chuyên khoa",
+    "experience": "Kinh nghiệm",
+    "clearAll": "Xóa tất cả bộ lọc"
+  },
+  "experienceRange": {
+    "lt5": "Dưới 5 năm",
+    "5to10": "5 – 10 năm",
+    "10to20": "10 – 20 năm",
+    "gt20": "Trên 20 năm"
+  },
+  "sort": {
+    "label": "Sắp xếp",
+    "relevance": "Đề xuất",
+    "nameAsc": "Tên (A–Z)",
+    "experienceDesc": "Kinh nghiệm cao nhất"
+  },
+  "showing": "Hiển thị {from}–{to} trong {total} bác sĩ",
+  "experience": "Kinh nghiệm",
+  "years": "{count, plural, =0 {Chưa cập nhật} other {# năm}}",
+  "bookAppointment": "Đặt lịch khám",
+  "pagination": {
+    "label": "Phân trang danh sách bác sĩ",
+    "prev": "Trang trước",
+    "next": "Trang sau",
+    "page": "Trang {page}"
+  },
   "error": "Không tải được danh sách bác sĩ. Vui lòng thử lại sau.",
   "notFound": "Không tìm thấy bác sĩ phù hợp với tiêu chí tìm kiếm."
 }

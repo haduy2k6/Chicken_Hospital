@@ -1,6 +1,7 @@
 {
   "badge": "Khu vực bác sĩ chuyên khoa",
   "title": "Hàng đợi ca khám",
+  "subtitle": "Xem xét các ca bệnh đang chờ, ký kết luận và phối hợp chuyển tuyến với bác sĩ chuyên khoa khác.",
   "doctorLabel": "Bác sĩ:",
   "fallbackDoctor": "Bác sĩ chuyên khoa",
   "pendingCount": "{count} ca đang chờ đánh giá",

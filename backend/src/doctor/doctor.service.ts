@@ -50,6 +50,14 @@ interface QueueRow {
 const aiStatusOf = (done: number, failed: number, total: number): AiStatus =>
   total > done + failed ? 'processing' : total === 0 || done > 0 ? 'completed' : 'failed';
 
+const newestAnalysis = (list?: AiAnalysis[]): AiAnalysis | undefined => {
+  let best: AiAnalysis | undefined;
+  for (const item of list ?? []) {
+    if (!best || item.createdAt > best.createdAt) best = item;
+  }
+  return best;
+};
+
 const toAiStatus = (raw: string): AiStatus =>
   raw === AnalysisStatus.COMPLETED || raw === AnalysisStatus.FAILED ? raw : 'processing';
 
@@ -117,12 +125,16 @@ export class DoctorService {
   }
 
   private async openCount(d: DoctorCtx): Promise<number> {
-    const count = (kind: QueueKind) => this.scoped(d, kind)
-      .select('COUNT(*)', 'n')
-      .getRawOne<{ n: string }>()
-      .then((r) => Number(r?.n ?? 0));
-    const [pending, escalated] = await Promise.all([count('pending'), count('escalated')]);
-    return pending + escalated;
+    // Gộp 2 COUNT trước đây thành 1 round-trip; WHERE giới hạn theo status để
+    // Postgres vẫn dùng được partial index của hàng đợi.
+    const row = await this.ds.getRepository(MedicalCase)
+      .createQueryBuilder('c')
+      .select('COUNT(*) FILTER (WHERE c.status = :pending AND c.specialty_id IN (:...sp))', 'pending')
+      .addSelect(`COUNT(*) FILTER (WHERE c.status = :escalated AND ${REFERRED_TO_ME})`, 'escalated')
+      .where('c.status IN (:...states)', { states: [CaseStatus.PENDING, CaseStatus.ESCALATED] })
+      .setParameters({ pending: CaseStatus.PENDING, escalated: CaseStatus.ESCALATED, me: d.id, sp: d.specialtyIds })
+      .getRawOne<{ pending: string; escalated: string }>();
+    return Number(row?.pending ?? 0) + Number(row?.escalated ?? 0);
   }
 
   private async aiStatuses(caseIds: string[]): Promise<Map<string, AiStatus>> {
@@ -130,10 +142,11 @@ export class DoctorService {
     const rows = await this.ds.getRepository(AiAnalysis)
       .createQueryBuilder('a')
       .select('a.caseId', 'caseId')
-      .addSelect(`SUM(CASE WHEN a.status = '${AnalysisStatus.COMPLETED}' THEN 1 ELSE 0 END)`, 'done')
-      .addSelect(`SUM(CASE WHEN a.status = '${AnalysisStatus.FAILED}' THEN 1 ELSE 0 END)`, 'failed')
+      .addSelect('COUNT(*) FILTER (WHERE a.status = :completed)', 'done')
+      .addSelect('COUNT(*) FILTER (WHERE a.status = :failed)', 'failed')
       .addSelect('COUNT(*)', 'total')
       .where('a.caseId IN (:...ids)', { ids: caseIds })
+      .setParameters({ completed: AnalysisStatus.COMPLETED, failed: AnalysisStatus.FAILED })
       .groupBy('a.caseId')
       .getRawMany<{ caseId: string; done: string; failed: string; total: string }>();
     return new Map(rows.map((r) => [r.caseId, aiStatusOf(Number(r.done), Number(r.failed), Number(r.total))]));
@@ -197,13 +210,15 @@ export class DoctorService {
     void this.audit.log({ actorUserId: d.userId, action: 'case.viewed', entityType: 'case', entityId: caseId, metadata: { doctorId: d.id } });
 
     const all = images.flatMap((i) => i.analyses);
-    const ai = aiStatusOf(
-      all.filter((a) => a.status === AnalysisStatus.COMPLETED).length,
-      all.filter((a) => a.status === AnalysisStatus.FAILED).length,
-      all.length,
-    );
+    let done = 0;
+    let failed = 0;
+    for (const a of all) {
+      if (a.status === AnalysisStatus.COMPLETED) done++;
+      else if (a.status === AnalysisStatus.FAILED) failed++;
+    }
+    const ai = aiStatusOf(done, failed, all.length);
     const imageDtos = await Promise.all(images.map(async (img) => {
-      const a = img.analyses.reduce<AiAnalysis | undefined>((m, x) => (!m || x.createdAt > m.createdAt ? x : m), undefined);
+      const a = newestAnalysis(img.analyses);
       const [url, gradcamUrl] = await Promise.all([
         this.storage.signedUrl(img.storageKey),
         a?.gradcamStorageKey ? this.storage.signedUrl(a.gradcamStorageKey) : null,

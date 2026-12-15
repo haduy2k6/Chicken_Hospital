@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
+import Image from "next/image";
 import { CloudBackup, X } from "lucide-react";
 import { useTranslations } from "next-intl";
 import { usePatientStore } from "@/src/features/patient/model/patient.store";
@@ -141,7 +142,16 @@ function FileItem({ file, onRemove }: { file: File; onRemove: () => void }) {
 
   return (
     <li className="relative overflow-hidden rounded-lg bg-slate-100 ring-1 ring-slate-200">
-      {url && <img src={url} alt={file.name} className="aspect-square w-full object-cover" />}
+      {url && (
+        <Image
+          src={url}
+          alt={file.name}
+          width={320}
+          height={320}
+          unoptimized
+          className="aspect-square w-full object-cover"
+        />
+      )}
       <button
         type="button"
         onClick={onRemove}

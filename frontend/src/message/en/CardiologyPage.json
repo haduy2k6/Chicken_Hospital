@@ -1,9 +1,0 @@
-{
-  "badge": "Cardiology & Vascular Medicine",
-  "title": "Cardiovascular Risk Screening & ECG Analysis",
-  "subtitle": "Deep learning models evaluating risks of coronary artery disease, myocardial infarction, and arrhythmias through multi-variable risk scoring and electrocardiogram waveform analysis.",
-  "tag1": "Early ischemia recognition",
-  "tag2": "P-QRS-T wave scanning for atrial fibrillation",
-  "tag3": "Stroke risk prevention",
-  "unavailableNotice": "The cardiology intake protocol and diagnostic pipeline are currently in clinical validation. Submissions for this department will open soon."
-}

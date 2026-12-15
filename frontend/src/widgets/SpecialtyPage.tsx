@@ -51,7 +51,7 @@ export async function SpecialtyPage({
             <p className={body}>{t("content.about.p2")}</p>
           </section>
           <section>
-            <h3 className="text-xl font-medium text-[#003a78] sm:text-2xl">{t("content.about.riskTitle")}</h3>
+            <h3 className="text-xl font-medium text-brand sm:text-2xl">{t("content.about.riskTitle")}</h3>
             <ul className={list}>
               {riskKeys.map((key) => <li key={key}>{t(`content.about.risks.${key}`)}</li>)}
             </ul>
@@ -82,9 +82,9 @@ export async function SpecialtyPage({
           <ol className="flex flex-col gap-6">
             {stepKeys.map((key, i) => (
               <li key={key} className="flex gap-4">
-                <span className="flex size-9 shrink-0 items-center justify-center rounded-full bg-cyan-100 text-sm font-bold text-[#003a78]">{i + 1}</span>
+                <span className="flex size-9 shrink-0 items-center justify-center rounded-full bg-cyan-100 text-sm font-bold text-brand">{i + 1}</span>
                 <div className="flex flex-col gap-1">
-                  <h3 className="text-base font-semibold text-[#003a78] sm:text-lg">{t(`content.expect.steps.${key}.title`)}</h3>
+                  <h3 className="text-base font-semibold text-brand sm:text-lg">{t(`content.expect.steps.${key}.title`)}</h3>
                   <p className={body}>{t(`content.expect.steps.${key}.desc`)}</p>
                 </div>
               </li>
@@ -102,7 +102,7 @@ export async function SpecialtyPage({
           <div>
             {faqKeys.map((key) => (
               <details key={key} name={faqName} className="group border-b border-slate-200">
-                <summary className="flex cursor-pointer list-none items-center justify-between gap-4 py-5 text-base text-[#003a78] sm:text-lg [&::-webkit-details-marker]:hidden">
+                <summary className="flex cursor-pointer list-none items-center justify-between gap-4 py-5 text-base text-brand sm:text-lg [&::-webkit-details-marker]:hidden">
                   <span className="flex-1">{t(`faq.${key}.question`)}</span>
                   <span className="flex size-7 shrink-0 items-center justify-center rounded-full bg-cyan-100 transition-transform duration-300 group-open:rotate-45">
                     <Plus className="size-4" strokeWidth={2} />

@@ -1,15 +1,16 @@
 @import "tailwindcss";
-@import "@heroui/styles";
-
-@theme {
-  --animate-wave: wave-item 4s ease-in-out infinite;
-  --animate-marquee: marquee-x 40s linear infinite;
-}
 
 @theme inline {
   --font-sans: var(--font-be-vietnam), ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
 }
-@theme { --color-brand: #003a78; }
+@theme {
+  --color-brand: #003a78;
+  --color-brand-dark: #002b5c;
+  --color-brand-mid: #0b4a86;
+  --color-brand-deep: #003366;
+  --color-brand-light: #00508f;
+  --color-brand-ink: #0F2A4A;
+}
 
 @layer base {
   html,
@@ -22,16 +23,4 @@
   body::-webkit-scrollbar {
     display: none;
   }
-}
-
-@keyframes wave-item {
-  0%, 100% { transform: translateY(0) scale(1); opacity: 0.6; }
-  25%      { transform: translateY(0) scale(1); opacity: 1; }
-  50%      { transform: translateY(12px) translateZ(13px) scale(1.12); opacity: 0.6; }
-  75%      { transform: translateY(0) scale(1); opacity: 1; }
-}
-
-@keyframes marquee-x {
-  from { transform: translate3d(0, 0, 0); }
-  to   { transform: translate3d(-33.3333%, 0, 0); }
 }

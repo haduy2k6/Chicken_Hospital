@@ -48,7 +48,7 @@ const nextConfig: NextConfig = {
   },
   experimental: {
     agentFeedback: true,
-    optimizePackageImports: ["lucide-react", "@heroui/react", "framer-motion", "gsap"],
+    optimizePackageImports: ["lucide-react", "gsap"],
   },
   turbopack: {
     rules: {
@@ -59,6 +59,9 @@ const nextConfig: NextConfig = {
     },
   },
   images: {
+    formats: ["image/avif", "image/webp"],
+    minimumCacheTTL: 2678400,
+    qualities: [75],
     remotePatterns: [
       {
         protocol: "https",

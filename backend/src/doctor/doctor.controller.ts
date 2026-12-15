@@ -2,8 +2,6 @@ import { Body, Controller, Get, Param, ParseUUIDPipe, Post, Put, Query, UseGuard
 import type { AuthenticatedUser } from '../auth/auth.types.js';
 import { CurrentUser } from '../auth/decorators/current-user.decorator.js';
 import { Roles } from '../auth/decorators/roles.decorator.js';
-import { AccessGuard } from '../auth/guards/access-token.guard.js';
-import { RolesGuard } from '../auth/guards/roles.guard.js';
 import { UserRole } from '../entities/user-role.enum.js';
 import { SetAvailabilityDto, WeekQuery } from '../scheduling/dto/scheduling.dto.js';
 import { QueueQueryDto, ReviewCaseDto } from './dto/doctor.dto.js';
@@ -14,7 +12,7 @@ import { VerifiedDoctorGuard } from './guards/verified-doctor.guard.js';
 type DoctorUser = AuthenticatedUser & { doctor: DoctorCtx };
 
 @Controller('doctor')
-@UseGuards(AccessGuard, RolesGuard, VerifiedDoctorGuard)
+@UseGuards(VerifiedDoctorGuard)
 @Roles([UserRole.DOCTOR])
 export class DoctorController {
   constructor(private readonly doctorService: DoctorService) {}
