@@ -11,21 +11,13 @@ import {
 import { headerMenu } from "./headerStyles";
 
 type Props = {
-  /** Nhãn cho trình đọc màn hình của vùng menu. */
   label: string;
-  /** Nội dung nút mở menu. */
   trigger: (state: { open: boolean; toggle: () => void; triggerId: string; menuId: string }) => ReactNode;
   children: ReactNode;
-  /** Căn mép phải (mặc định) hoặc trái so với nút mở. */
   align?: "start" | "end";
   className?: string;
 };
 
-/**
- * Menu thả xuống nhẹ cho header, thay cho @heroui/react.
- * Chỉ dùng state của React + sự kiện DOM nên không kéo thêm thư viện UI/animation
- * vào bundle của mọi trang.
- */
 export function HeaderDropdown({ label, trigger, children, align = "end", className }: Props) {
   const [open, setOpen] = useState(false);
   const rootRef = useRef<HTMLDivElement>(null);

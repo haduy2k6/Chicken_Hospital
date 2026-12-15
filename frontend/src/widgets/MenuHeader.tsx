@@ -5,8 +5,6 @@ import { usePathname } from "@/src/i18n/routing";
 
 export function MenuHeader({ children }: { children: ReactNode }) {
   const pathname = usePathname();
-  // Trang chuyên khoa dùng banner sáng nên header cần chữ xanh đậm;
-  // các trang còn lại dùng banner xanh đậm nên header chữ trắng.
   const lightBanner = pathname.startsWith("/specialties");
 
   return (
